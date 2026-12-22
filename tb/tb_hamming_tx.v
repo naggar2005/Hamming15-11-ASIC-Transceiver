@@ -1,10 +1,5 @@
 `timescale 1ns / 1ps
-//-----------------------------------------------------------------------------
-// Testbench   : tb_hamming_tx
-// Description : Unit-level self-checking testbench for hamming_tx.
-//               Verifies reset, framing, input latching, back-to-back packets,
-//               mid-packet reset recovery, and all 2048 payload encodings.
-//-----------------------------------------------------------------------------
+
 module tb_hamming_tx;
 
     localparam CLK_PERIOD  = 10;

@@ -1,11 +1,5 @@
 `timescale 1ns / 1ps
-//-----------------------------------------------------------------------------
-// Testbench   : tb_hamming_rx
-// Description : Unit-level self-checking testbench for hamming_rx.
-//               Verifies reset, idle silence, clean packets, all 15 single-bit
-//               header errors, all 15 single-bit payload errors, 2-bit errors,
-//               payload == header corner case, back-to-back, and recovery.
-//-----------------------------------------------------------------------------
+
 module tb_hamming_rx;
 
     localparam CLK_PERIOD  = 10;

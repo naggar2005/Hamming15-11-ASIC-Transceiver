@@ -1,14 +1,5 @@
 `timescale 1ns / 1ps
-//-----------------------------------------------------------------------------
-// Testbench   : tb_hamming_transceiver
-// Description : Top-level self-checking testbench supporting:
-//                 - Directed test suite (all 5 mandatory PDF scenarios + reset
-//                   + back-to-back + error recovery)
-//                 - Automated verification against 300 MATLAB golden vectors
-//                   (../matlab/vectors/golden_vectors.txt)
-//                 - VCD waveform generation (../sim/waves/hamming_transceiver.vcd)
-//                 - Conditional SDF annotation for pre-layout & post-layout GLS
-//-----------------------------------------------------------------------------
+
 module tb_hamming_transceiver;
 
     localparam CLK_PERIOD  = 10;
