@@ -1,9 +1,3 @@
-//-----------------------------------------------------------------------------
-// Module      : hamming_syndrome_chk
-// Project     : Hamming (15,11) Error-Detecting Packet Transceiver
-// Description : Combinational Hamming (15,11) syndrome checker for single- and
-//               double-bit error detection (no error correction).
-//-----------------------------------------------------------------------------
 module hamming_syndrome_chk (
     input  wire [14:0] codeword_in,
     output wire [10:0] data_out,

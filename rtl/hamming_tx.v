@@ -1,10 +1,3 @@
-//-----------------------------------------------------------------------------
-// Module      : hamming_tx
-// Project     : Hamming (15,11) Error-Detecting Packet Transceiver
-// Description : Transmitter with fixed 2-word framing (HDR + PAYLOAD),
-//               shared systematic Hamming (15,11) parity generator, and
-//               2-always-block FSM with glitch-free Moore tx_busy output.
-//-----------------------------------------------------------------------------
 module hamming_tx (
     input  wire        clk,
     input  wire        rst_n,
@@ -48,7 +41,7 @@ module hamming_tx (
     end
 
     // 2. Next-State and Output Framing Process (Combinational)
-    always @(CS or tx_start or payload_reg or parity_bits) begin
+    always @(*) begin
         NS          = TX_IDLE;
         tx_link_out = 15'h0000;
 

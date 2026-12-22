@@ -1,9 +1,3 @@
-//-----------------------------------------------------------------------------
-// Module      : hamming_transceiver
-// Project     : Hamming (15,11) Error-Detecting Packet Transceiver
-// Description : Top-level transceiver integrating TX and RX blocks as shown
-//               in Figure 1 of the Project Specification.
-//-----------------------------------------------------------------------------
 module hamming_transceiver (
     input  wire        clk,
     input  wire        rst_n,

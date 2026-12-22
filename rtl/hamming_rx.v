@@ -1,10 +1,3 @@
-//-----------------------------------------------------------------------------
-// Module      : hamming_rx
-// Project     : Hamming (15,11) Error-Detecting Packet Transceiver
-// Description : Receiver with header decoder, Hamming (15,11) syndrome checker,
-//               and 2-state FSM with registered outputs (rx_data, rx_valid,
-//               rx_error) for clean synchronous handoff and zero glitches.
-//-----------------------------------------------------------------------------
 module hamming_rx (
     input  wire        clk,
     input  wire        rst_n,
@@ -49,7 +42,7 @@ module hamming_rx (
     end
 
     // 2. State Function Process (Combinational next-state & output intent)
-    always @(CS or is_header or word_err) begin
+    always @(*) begin
         NS         = RX_IDLE;
         next_valid = 1'b0;
         next_error = 1'b0;
@@ -93,7 +86,7 @@ module hamming_rx (
         endcase
     end
 
-    // 3. Registered Output Stage (prevents glitches on downstream outputs)
+    // 3. Registered Output Stage 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             rx_data  <= 11'h000;
