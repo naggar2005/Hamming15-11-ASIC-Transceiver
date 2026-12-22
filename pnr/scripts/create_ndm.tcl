@@ -6,18 +6,24 @@
 # Run from pnr/ directory: icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log
 #-----------------------------------------------------------------------------
 
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+
 if {[info exists ::env(NANGATE45_DIR)]} {
     set sc_dir $::env(NANGATE45_DIR)
 } else {
-    set sc_dir "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
 }
 
-file mkdir ./ndm ./report
+file mkdir ${proj_dir}/pnr/ndm ${proj_dir}/pnr/report
 
 set tech_file "${sc_dir}/tech/techfile/milkyway/FreePDK45_10m.tf"
 set db_dir    "${sc_dir}/lib/Front_End/Liberty/NLDM"
 set lef_file  "${sc_dir}/lib/Back_End/lef/NangateOpenCellLibrary.lef"
-set out_ndm   "./ndm/nangate45.ndm"
+set out_ndm   "${proj_dir}/pnr/ndm/nangate45.ndm"
 
 if {![file exists $lef_file]} {
     set lef_candidates [lsort [glob -nocomplain "${sc_dir}/lib/Back_End/lef/*.lef"]]

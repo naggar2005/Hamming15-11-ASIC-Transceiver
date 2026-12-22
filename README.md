@@ -151,7 +151,7 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 ## 6. Prerequisites and Tools
 
 - **Local Verification Tools (Executed):** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Tcl `8.6`.
-- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler II (`icc2_shell`, `icc2_lm_shell`), QuestaSim / ModelSim (`vlog`, `vsim`), MATLAB (Communications Toolbox), GNU Make, and **NanGate45 PDK** at `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export NANGATE45_DIR=...`).
+- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler II (`icc2_shell`, `icc2_lm_shell`), QuestaSim / ModelSim (`vlog`, `vsim`), MATLAB (Communications Toolbox), GNU Make, **Repository Path** `/home/ICer/Hamming15-11-ASIC-Transceiver`, and **NanGate45 PDK** at `/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export PROJECT_DIR=...` / `export NANGATE45_DIR=...`).
 
 ---
 

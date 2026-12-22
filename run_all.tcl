@@ -14,7 +14,27 @@ if {$argc >= 1} {
 }
 
 set design "hamming_transceiver"
-set root_dir [pwd]
+
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+
+set ::env(PROJECT_DIR)   $proj_dir
+set ::env(NANGATE45_DIR) $sc_dir
+
+if {[file isdirectory $proj_dir]} {
+    set root_dir $proj_dir
+} else {
+    set root_dir [pwd]
+}
 
 proc make_dirs {} {
     set dir_list [list \

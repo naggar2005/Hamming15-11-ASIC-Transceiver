@@ -6,8 +6,9 @@
 #=============================================================================
 
 DESIGN        := hamming_transceiver
-NANGATE45_DIR ?= /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
-export NANGATE45_DIR
+PROJECT_DIR   ?= /home/ICer/Hamming15-11-ASIC-Transceiver
+NANGATE45_DIR ?= /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+export PROJECT_DIR NANGATE45_DIR
 
 .PHONY: all dirs matlab sim_rtl verify_golden syn ppa formality sta_pre gls_syn \
         ndm pnr sta_post formality_pnr gls_pnr package clean

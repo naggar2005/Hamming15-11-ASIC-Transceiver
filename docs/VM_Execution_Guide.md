@@ -15,10 +15,12 @@ This step-by-step guide explains how to transfer and execute the entire **Hammin
 | Synopsys PrimeTime | Multi-Corner Static Timing Analysis | `pt_shell` |
 | Synopsys IC Compiler II | NDM build, Floorplan, PnR, CTS, Extraction, GDSII | `icc2_shell` / `icc2_lm_shell` |
 | GNU Make / Tclsh | Bonus 2 Flow Automation | `make` / `tclsh` |
-| NanGate45 Open Cell Library | 45 nm Standard Cell PDK | `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` |
+| Project Repository (VM) | Project root used by backend scripts | `/home/ICer/Hamming15-11-ASIC-Transceiver` |
+| NanGate45 Open Cell Library | 45 nm Standard Cell PDK | `/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` |
 
-> If the PDK lives at a different path on your VM, override it once per terminal session:
+> If the paths differ on your VM, override them once per terminal session:
 > ```bash
+> export PROJECT_DIR=/path/to/Hamming15-11-ASIC-Transceiver
 > export NANGATE45_DIR=/path/to/NangateOpenCellLibrary_PDKv1_3_v2010_12
 > ```
 

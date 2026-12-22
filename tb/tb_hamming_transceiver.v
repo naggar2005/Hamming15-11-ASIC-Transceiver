@@ -37,7 +37,7 @@ module tb_hamming_transceiver;
         .rx_error    (rx_error)
     );
 
-    // Conditional SDF Back-Annotation for Gate-Level Simulation (Lecture 05)
+    // Conditional SDF Back-Annotation for Gate-Level Simulation
 `ifdef SDF_SYN
     initial begin
         $display("[GLS] Annotating pre-layout SDF: ../syn/output/hamming_transceiver.sdf");

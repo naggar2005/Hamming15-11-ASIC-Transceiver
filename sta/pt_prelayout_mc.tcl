@@ -1,21 +1,26 @@
 #-----------------------------------------------------------------------------
 # File        : sta/pt_prelayout_mc.tcl
 # Description : PrimeTime Multi-Corner Static Timing Analysis (Pre-Layout).
-#               Follows Lecture 05 Slide 55, scanning all available NanGate45
-#               .db corners on the course VM.
+#               Scans all available NanGate45 .db corners on the course VM.
 # Run from sta/ directory: pt_shell -f pt_prelayout_mc.tcl | tee report/pt_prelayout.log
 #-----------------------------------------------------------------------------
 
 set design hamming_transceiver
 
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+
 if {[info exists ::env(NANGATE45_DIR)]} {
     set sc_dir $::env(NANGATE45_DIR)
 } else {
-    set sc_dir "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
 }
 
 set lib_dir "${sc_dir}/lib/Front_End/Liberty/NLDM"
-file mkdir ./report
+file mkdir ${proj_dir}/sta/report
 
 # Auto-discover all compiled .db PVT corners; fall back to course-standard list
 set db_files [lsort [glob -nocomplain -tails -directory $lib_dir "*.db"]]
@@ -26,7 +31,7 @@ if {[llength $db_files] == 0} {
     ]
 }
 
-set sum_fp [open "./report/prelayout_mc_summary.rpt" w]
+set sum_fp [open "${proj_dir}/sta/report/prelayout_mc_summary.rpt" w]
 puts $sum_fp "=== Pre-Layout Multi-Corner STA Summary (${design}) ==="
 puts $sum_fp [format "%-42s | %-12s | %-12s" "Library Corner" "Setup WNS" "Hold WNS"]
 puts $sum_fp [string repeat "-" 74]
@@ -39,15 +44,15 @@ foreach db $db_files {
     set_app_var target_library $db
     set_app_var link_library   "* $db"
 
-    read_verilog ../syn/output/${design}.v
+    read_verilog ${proj_dir}/syn/output/${design}.v
     current_design $design
     link
-    read_sdc ../syn/output/${design}.sdc
+    read_sdc ${proj_dir}/syn/output/${design}.sdc
     update_timing
 
-    report_timing -delay_type max -max_paths 10 > ./report/pre_${corner}_setup.rpt
-    report_timing -delay_type min -max_paths 10 > ./report/pre_${corner}_hold.rpt
-    report_qor > ./report/pre_${corner}_qor.rpt
+    report_timing -delay_type max -max_paths 10 > ${proj_dir}/sta/report/pre_${corner}_setup.rpt
+    report_timing -delay_type min -max_paths 10 > ${proj_dir}/sta/report/pre_${corner}_hold.rpt
+    report_qor > ${proj_dir}/sta/report/pre_${corner}_qor.rpt
 
     set sp [get_timing_paths -delay_type max -nworst 1]
     set hp [get_timing_paths -delay_type min -nworst 1]
@@ -60,5 +65,5 @@ foreach db $db_files {
 }
 
 close $sum_fp
-puts "=== Pre-layout multi-corner STA complete. Summary: ./report/prelayout_mc_summary.rpt ==="
+puts "=== Pre-layout multi-corner STA complete. Summary: ${proj_dir}/sta/report/prelayout_mc_summary.rpt ==="
 exit
