@@ -1,0 +1,38 @@
+# Simulator scratch and compiled libraries
+work/
+sim/work/
+*.wlf
+transcript
+modelsim.ini
+vsim.wlf
+csrc/
+simv*
+ucli.key
+*.daidir/
+*.key
+
+# Synopsys transient files
+*.pvl
+*.syn
+*.mr
+command.log
+default.svf
+filenames.log
+alifiles*
+dwsvf_*
+FM_WORK/
+formality.log
+formality.lck
+icc_output.txt
+*.svf
+pnr/hamming_transceiver/
+syn/work/
+
+# Python cache
+__pycache__/
+*.pyc
+docs/_report_tmp.html
+
+# OS metadata
+.DS_Store
+Thumbs.db

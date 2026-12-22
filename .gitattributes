@@ -1,0 +1,26 @@
+# Enforce Unix LF line endings across all text, HDL, script, and vector files
+# so files run cleanly on the Linux course VM (bash, make, Synopsys dc_shell/icc_shell, QuestaSim).
+* text=auto eol=lf
+
+*.v text eol=lf
+*.sv text eol=lf
+*.m text eol=lf
+*.py text eol=lf
+*.tcl text eol=lf
+*.sdc text eol=lf
+*.do text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.log text eol=lf
+*.vcd text eol=lf
+*.gitattributes text eol=lf
+*.gitignore text eol=lf
+
+*.pdf binary
+*.zip binary
+*.png binary
+*.gds binary
+*.ddc binary
+*.db binary

@@ -1,0 +1,232 @@
+# Hamming (15,11) ASIC Packet Transceiver
+
+RTL-to-GDSII implementation of a physical-layer, fixed-frame, error-detecting **Hamming (15,11) Packet Transceiver** developed for **Ain Shams University — ASIC Design and Automation (ECE 413s / ECE 418s / ECE 422 / CSE 416s / CSE 419s, Fall 2026)** targeting the **45 nm NanGate Open Cell Library (FreePDK45)** and the **Synopsys ASIC Design Flow**.
+
+---
+
+## 1. Project Title and Overview
+
+- **Project Name:** RTL-to-GDSII Implementation of an Error-Detecting Packet Transceiver (`Hamming15-11-ASIC-Transceiver`)
+- **Objective:** Design, verify, synthesize, and physically implement a synchronous 15-bit physical-layer transceiver that encapsulates an 11-bit payload into a fixed 2-word frame protected by systematic Hamming (15,11) parity bits for single- and double-bit error detection (no error correction).
+- **Methodology:** Strictly follows the course specification (`ASIC_Project.pdf`) and lecture coding conventions (`01–06` slides by Dr. Ahmed Hamza): Verilog-2001 RTL, 2-always-block FSMs, glitch-free Moore/registered outputs, asynchronous active-low reset (`rst_n`), and Synopsys `dc_shell` / `fm_shell` / `pt_shell` / `icc_shell` scripts targeting NanGate45.
+
+---
+
+## 2. Project Specifications
+
+### Systematic Hamming (15,11) Codeword Format
+```text
+Codeword[14:0] = { DATA[10:0], P(3), P(2), P(1), P(0) }
+```
+- `P(3) = D(0) ^ D(1) ^ D(2) ^ D(4) ^ D(6) ^ D(7) ^ D(10)`
+- `P(2) = D(2) ^ D(3) ^ D(4) ^ D(5) ^ D(7) ^ D(9) ^ D(10)`
+- `P(1) = D(1) ^ D(2) ^ D(3) ^ D(4) ^ D(6) ^ D(8) ^ D(9)`
+- `P(0) = D(0) ^ D(1) ^ D(2) ^ D(3) ^ D(5) ^ D(7) ^ D(8)`
+- **RX Syndrome Check:** `S[3:0] = P_calc[3:0] ^ P_rx[3:0]`; `word_err = (S[3:0] != 4'b0000)`. Detects 100% of single-bit (15/15) and double-bit (105/105) errors per codeword (`d_min = 3`).
+
+### Fixed 2-Word Packet Framing
+| Cycle | Field | `Codeword[14:4]` (Data) | `Codeword[3:0]` (Parity) | Full Hex | Description |
+| :---: | :---: | :---: | :---: | :---: | :--- |
+| Idle | `IDLE` | `11'h000` | `4'h0` | `15'h0000` | No active frame |
+| Word 0 | `HDR` | `11'h7EB` | `4'hE` | `15'h7EBE` | Start-of-Frame header |
+| Word 1 | `PAYLOAD` | `tx_data[10:0]` | `P(tx_data)` | `{data, P}` | Single 11-bit user payload |
+
+### Required Modules and Responsibilities
+- `hamming_parity_gen` — Combinational systematic Hamming (15,11) parity generator.
+- `hamming_syndrome_chk` — Combinational syndrome checker reusing `hamming_parity_gen`.
+- `hamming_tx` — 3-state TX FSM (`TX_IDLE`, `TX_HDR`, `TX_PAYLOAD`), payload latch, shared parity generator, and glitch-free `tx_busy` output.
+- `hamming_rx` — 2-state RX FSM (`RX_IDLE`, `RX_PAYLOAD`), header decoder, syndrome checker, and registered `rx_data` / `rx_valid` / `rx_error` outputs.
+- `hamming_transceiver` — Top-level wrapper integrating TX and RX per Figure 1.
+
+---
+
+## 3. Project Hierarchical File Structure
+
+```text
+Hamming15-11-ASIC-Transceiver/
+├── .gitattributes                       # Enforces Unix LF line endings for VM compatibility
+├── .gitignore                           # Excludes EDA/simulator binary scratch files
+├── README.md                            # Main project documentation
+├── Makefile                             # Bonus 2: Master GNU Make flow automation
+├── run_all.tcl                          # Bonus 2: Master TCL flow automation
+├── ASIC_Project_Submission.zip          # LMS submission archive (PDF + ASIC_Project/)
+├── matlab/
+│   ├── hamming15_11_golden.m            # Part I: MATLAB golden model (hammgen + encode)
+│   ├── verify_rtl_against_matlab.m      # Bonus 1: Automated MATLAB post-sim checker
+│   ├── generate_golden_vectors.py       # Bit-identical GF(2^4) Python 3 mirror + --verify
+│   └── vectors/
+│       ├── golden_vectors.txt           # 300 packed 96-bit hex vectors ($readmemh)
+│       └── matlab_reference_log.txt     # Human-readable reference log
+├── rtl/
+│   ├── hamming_parity_gen.v             # Combinational parity generator
+│   ├── hamming_syndrome_chk.v           # Combinational syndrome checker
+│   ├── hamming_tx.v                     # TX FSM + framing + shared parity generator
+│   ├── hamming_rx.v                     # RX FSM + header decoder + registered outputs
+│   └── hamming_transceiver.v            # Top-level transceiver wrapper (Figure 1)
+├── tb/
+│   ├── tb_hamming_tx.v                  # Self-checking TX testbench (4,127 checks)
+│   ├── tb_hamming_rx.v                  # Self-checking RX testbench (746 checks)
+│   └── tb_hamming_transceiver.v         # Top TB (directed + 300 golden + GLS SDF hooks)
+├── sim/
+│   ├── run_rtl_sim.do                   # QuestaSim RTL compilation & execution macro
+│   ├── run_gls_syn.do                   # QuestaSim pre-layout SDF GLS macro
+│   ├── run_gls_pnr.do                   # QuestaSim post-layout SDF GLS macro
+│   ├── wave_transceiver.do              # QuestaSim GUI waveform setup
+│   ├── run_vcs.sh                       # Synopsys VCS helper script (rtl/gls_syn/gls_pnr)
+│   ├── logs/
+│   │   ├── sim_tx.log                   # Verified TX simulation transcript
+│   │   ├── sim_rx.log                   # Verified RX simulation transcript
+│   │   ├── sim_transceiver.log          # Verified top-level simulation transcript
+│   │   └── rtl_vs_matlab_results.txt    # 300-row DUT capture for Bonus 1 verification
+│   └── waves/
+│       └── hamming_transceiver.vcd      # Dumped VCD waveform from QuestaSim
+├── syn/
+│   ├── cons/
+│   │   └── cons.tcl                     # SDC clock, IO delay, uncertainty, set_max_area 0
+│   ├── scripts/
+│   │   ├── syn.tcl                      # Design Compiler synthesis + SVF/SDC/SDF/DDC/V
+│   │   └── syn_ppa_exploration.tcl      # Fmax clock sweep & clock-gated min-power run
+│   ├── report/                          # Synthesis & PPA reports (populated on VM)
+│   └── output/                          # Netlist, SDC, SDF, DDC, SVF (populated on VM)
+├── formality/
+│   ├── fm_rtl_vs_syn.tcl                # Equivalence check: RTL vs post-synthesis netlist
+│   ├── fm_syn_vs_pnr.tcl                # Equivalence check: post-synthesis vs post-layout
+│   └── report/                          # Formality status reports (populated on VM)
+├── sta/
+│   ├── pt_prelayout_mc.tcl              # Pre-layout multi-corner PrimeTime STA
+│   ├── pt_postlayout_mc.tcl             # Post-layout multi-corner PrimeTime STA (SPEF)
+│   └── report/                          # Multi-corner timing summaries (populated on VM)
+├── pnr/
+│   ├── scripts/
+│   │   └── pnr.tcl                      # IC Compiler floorplan, PNS, placement, CTS, route, GDSII
+│   ├── report/                          # DRC/LVS/utilization/timing/power reports (on VM)
+│   └── output/                          # GDSII, PG/no-PG Verilog, SPEF, SDF (on VM)
+└── docs/
+    ├── Part1_Literature_Review.md       # Part I 2-page literature review + IEEE references
+    ├── Test_Strategy_and_FSMs.md        # Timing contract, FSM diagrams, test plan
+    ├── VM_Execution_Guide.md            # Beginner-friendly Linux VM run guide
+    ├── Requirement_Traceability_Matrix.md # Complete requirement-by-requirement audit
+    ├── generate_report_pdf.py           # HTML/SVG-to-PDF report builder (Edge headless)
+    └── ASIC_Project_Report.pdf          # Final compiled submission report PDF
+```
+
+---
+
+## 4. Design Architecture
+
+```text
+                       +----------------------------+
+  tx_start ----------->|       hamming_tx           |-----> tx_busy (Moore: CS[1])
+  tx_data[10:0] ------>|  TX FSM (2-always) +       |
+                       |  payload_reg + framing +   |-----> tx_link_out[14:0]
+                       |  hamming_parity_gen        |
+                       +----------------------------+
+                                     |
+                           Synchronous 15-bit Link
+                          (channel err_mask in TB)
+                                     |
+                       +----------------------------+
+  rx_link_in[14:0] --->|       hamming_rx           |-----> rx_data[10:0] (reg)
+                       |  hamming_syndrome_chk +    |-----> rx_valid      (reg)
+                       |  header_decoder + RX FSM   |-----> rx_error      (reg)
+                       +----------------------------+
+                              Shared: clk, rst_n
+```
+
+- **TX FSM Encoding:** `TX_IDLE = 2'b00`, `TX_HDR = 2'b10`, `TX_PAYLOAD = 2'b11`. Assigning `tx_busy = CS[1]` guarantees a glitch-free Moore output directly from a flip-flop (Lecture 03 Slides 68–69). A single `hamming_parity_gen` instance is time-shared between the header and payload via a multiplexer.
+- **RX FSM Encoding:** `RX_IDLE = 1'b0`, `RX_PAYLOAD = 1'b1`. All three outputs (`rx_data`, `rx_valid`, `rx_error`) are registered, eliminating combinational glitches. When `payload == 11'h7EB` arrives during `RX_PAYLOAD`, it is consumed as data and the FSM returns cleanly to `RX_IDLE` with no false header trigger.
+
+---
+
+## 5. Requirements and Bonus Implementation
+
+All requirements from Parts I–IV plus **both** bonus items are implemented:
+- **Part I:** Literature review (`docs/Part1_Literature_Review.md`) + MATLAB golden model (`matlab/hamming15_11_golden.m`) with explicit `encode()` bit-ordering verification and 300 golden vectors.
+- **Part II:** Complete Verilog-2001 RTL (`rtl/`), 3 self-checking testbenches (`tb/`), QuestaSim & VCS scripts (`sim/`), logs, and VCD waveform.
+- **Part III:** Design Compiler synthesis + Fmax/min-power exploration (`syn/`), Formality (`formality/fm_rtl_vs_syn.tcl`), pre-layout multi-corner PrimeTime STA (`sta/pt_prelayout_mc.tcl`), and SDF-annotated GLS (`sim/run_gls_syn.do`).
+- **Part IV:** IC Compiler physical design flow tuned for high utilization (`0.70`) and compact area (`pnr/scripts/pnr.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
+- **Bonus 1:** Automated RTL-vs-MATLAB verification (`tb_hamming_transceiver.v` + `matlab/verify_rtl_against_matlab.m` + `matlab/generate_golden_vectors.py --verify`) — **300/300 vectors PASS with 0 errors**.
+- **Bonus 2:** Both `Makefile` and `run_all.tcl` single-command orchestration supporting `dirs`, `matlab`, `sim_rtl`, `verify_golden`, `syn`, `ppa`, `formality`, `sta_pre`, `gls_syn`, `pnr`, `sta_post`, `formality_pnr`, `gls_pnr`, `package`, and `clean`.
+
+---
+
+## 6. Prerequisites and Tools
+
+- **Local Verification Tools (Executed):** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Python `3.14`, Tcl `8.6` (via `tkinter`).
+- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler (`icc_shell`), QuestaSim or Synopsys VCS (`vcs`), MATLAB (Communications Toolbox), GNU Make, and **NanGate45 PDK** at `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export NANGATE45_DIR=...`).
+
+---
+
+## 7. How to Run the Project
+
+Full step-by-step instructions are in [docs/VM_Execution_Guide.md](docs/VM_Execution_Guide.md). Quick copy-paste commands:
+
+```bash
+# 1. Generate golden vectors (uses MATLAB if available, else Python mirror)
+make matlab
+
+# 2. Run all 3 RTL testbenches in QuestaSim (or pass SIM_TOOL=vcs)
+make sim_rtl
+
+# 3. Verify RTL output log against the 300 golden vectors (Bonus 1)
+make verify_golden
+
+# 4. Open waveform viewer (GUI)
+cd sim && vsim -do wave_transceiver.do && cd ..
+
+# 5. Run full Synopsys RTL-to-GDSII flow on course Linux VM (Bonus 2)
+make syn && make ppa && make formality && make sta_pre && make gls_syn
+make pnr && make sta_post && make formality_pnr && make gls_pnr
+
+# Or execute everything with one command (Makefile or Master TCL):
+make all
+tclsh run_all.tcl all
+
+# 6. Build submission ZIP or clean generated files
+make package
+make clean
+```
+
+---
+
+## 8. Expected Results
+
+- `tb_hamming_tx`: `4127 checks, 0 errors` (`Errors: 0, Warnings: 0`)
+- `tb_hamming_rx`: `746 checks, 0 errors` (`Errors: 0, Warnings: 0`)
+- `tb_hamming_transceiver`: All directed tests `[PASS]`, `300` golden vectors tested, `directed_errors=0, golden_errors=0, total_errors=0`
+- Golden vector cross-check: `[PASS] 300/300 vectors matched golden reference with 0 errors.`
+- VM Synopsys outputs: `Verification SUCCEEDED` in Formality, clean DRC/LVS reports in `pnr/report/`, positive slack across corners in `sta/report/`, and GDSII/SPEF/SDF files in `pnr/output/`.
+
+---
+
+## 9. Verification Summary
+
+| Stage | Tool | Actual Result | Status |
+| :--- | :--- | :--- | :--- |
+| Golden Reference (GF(2⁴) mirror) | Python 3.14 | 2,048/2,048 codewords match; 15/15 1-bit & 105/105 2-bit errors detected | **Functionally Verified** |
+| RTL Compilation | QuestaSim `vlog 2021.1` | 8 modules compiled; `Errors: 0, Warnings: 0` | **Compiled** |
+| Unit Simulation: TX | QuestaSim `vsim 2021.1` | `4127 checks, 0 errors` (`sim/logs/sim_tx.log`) | **Functionally Verified** |
+| Unit Simulation: RX | QuestaSim `vsim 2021.1` | `746 checks, 0 errors` (`sim/logs/sim_rx.log`) | **Functionally Verified** |
+| Top Simulation + 300 Golden Vectors | QuestaSim `vsim 2021.1` | `directed_errors=0, golden_errors=0, total_errors=0` (`sim/logs/sim_transceiver.log`) | **Functionally Verified** |
+| Automated Cross-Check (Bonus 1) | `generate_golden_vectors.py --verify` | `300/300 vectors matched golden reference with 0 errors` | **Functionally Verified** |
+| TCL / `.do` Syntax & LF Line Endings | Tcl 8.6 + Python | 13/13 `.tcl`/`.do` scripts `info complete` OK; 0 CRLF files | **Syntax Verified** |
+| MATLAB `.m` scripts | MATLAB | Not installed locally | **Pending Course VM Run** |
+| Synthesis, PPA, Formality, STA, GLS, PnR | Synopsys Suite + NanGate45 | Not installed locally | **Pending Course VM Run** |
+
+---
+
+## 10. Troubleshooting
+
+- **Missing `-voptargs="+acc"` in QuestaSim 2021.1:** Running `tb_hamming_transceiver` with `$dumpvars` in `fast` optimization mode can SIGSEGV; always include `-voptargs="+acc"` (already included in all scripts).
+- **Wrong working directory:** Run `vsim` inside `sim/` so relative paths (`../matlab/vectors/golden_vectors.txt`, `../sim/logs/rtl_vs_matlab_results.txt`) resolve correctly.
+- **Custom PDK path on VM:** Set `export NANGATE45_DIR=/your/path/to/NangateOpenCellLibrary_PDKv1_3_v2010_12` before running `make` or Synopsys scripts.
+- **Line endings:** `.gitattributes` enforces Unix LF (`\n`). If Windows editors reintroduce CRLF, run `dos2unix` on affected scripts.
+
+---
+
+## 11. Project Deliverables
+
+All deliverables required by PDF Page 4 are present in this repository and packaged in `ASIC_Project_Submission.zip`:
+- `docs/ASIC_Project_Report.pdf` (consolidated report with Literature Review, FSMs, architecture diagram, VCD-extracted waveform, simulation results, Synopsys flow, PPA summary template, RTM, and IEEE references).
+- `ASIC_Project/` inside `ASIC_Project_Submission.zip` (complete RTL, testbenches, MATLAB scripts & golden vectors, simulation logs & VCD, Synopsys scripts, automation `Makefile` + `run_all.tcl`, and documentation).
+- See [docs/Requirement_Traceability_Matrix.md](docs/Requirement_Traceability_Matrix.md) for the complete item-by-item audit.

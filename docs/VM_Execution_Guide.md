@@ -1,0 +1,209 @@
+# Detailed Virtual Machine Execution Guide
+
+This step-by-step guide explains how to transfer and execute the entire **Hamming (15,11) Error-Detecting Packet Transceiver** RTL-to-GDSII flow on the course Linux Virtual Machine (Synopsys + NanGate45 PDK).
+
+---
+
+## 1. Required Software and Course PDK Paths
+
+| Tool | Purpose | Command / Default Path |
+| :--- | :--- | :--- |
+| QuestaSim / ModelSim (or Synopsys VCS) | RTL & Gate-Level Simulation | `vsim` / `vlog` (or `vcs`) |
+| MATLAB (with Communications Toolbox) | Golden reference model & vector check | `matlab` (Python 3 mirror included) |
+| Synopsys Design Compiler | Logic Synthesis & PPA Sweep | `dc_shell` |
+| Synopsys Formality | Formal Equivalence Verification | `fm_shell` |
+| Synopsys PrimeTime | Multi-Corner Static Timing Analysis | `pt_shell` |
+| Synopsys IC Compiler | Floorplan, PnR, CTS, Extraction, GDSII | `icc_shell` |
+| GNU Make / Tclsh | Bonus 2 Flow Automation | `make` / `tclsh` |
+| NanGate45 Open Cell Library | 45 nm Standard Cell PDK | `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` |
+
+> If the PDK lives at a different path on your VM, override it once per terminal session:
+> ```bash
+> export NANGATE45_DIR=/path/to/NangateOpenCellLibrary_PDKv1_3_v2010_12
+> ```
+
+---
+
+## 2. Transfer and Extract the Project on the VM
+
+1. Copy `ASIC_Project_Submission.zip` (or clone the GitHub repository) into your VM home directory:
+   ```bash
+   git clone https://github.com/naggar2005/Hamming15-11-ASIC-Transceiver.git
+   cd Hamming15-11-ASIC-Transceiver
+   ```
+   Or if using the submitted ZIP archive:
+   ```bash
+   unzip ASIC_Project_Submission.zip
+   cd ASIC_Project
+   ```
+2. Verify executable permissions on the VCS helper script (if using VCS):
+   ```bash
+   chmod +x sim/run_vcs.sh
+   ```
+3. Confirm you are in the project root directory containing `Makefile`, `run_all.tcl`, `rtl/`, `tb/`, `sim/`, `syn/`, `formality/`, `sta/`, `pnr/`, and `matlab/`.
+
+---
+
+## 3. Running Step-by-Step (Exact Course Commands)
+
+### Step A — Part I: MATLAB Golden Reference Model (Optional Regenerate)
+The repository already includes `matlab/vectors/golden_vectors.txt` (300 vectors). To regenerate them using MATLAB's built-in `hammgen(4)` and `encode()` functions:
+```bash
+matlab -batch "run('matlab/hamming15_11_golden.m')"
+```
+Expected output:
+- Bit-ordering check confirming `11'h7EB` maps to `15'h7EBE` (`P = 4'hE`).
+- `[PASS] All 2048 codewords match between MATLAB encode() and PDF equations.`
+- `Generated 300 golden vectors`.
+
+*(If MATLAB is not installed on the VM, run `python3 matlab/generate_golden_vectors.py` instead.)*
+
+### Step B — Part II: RTL Simulation & Waveform Inspection
+Using **QuestaSim / ModelSim** (run all 3 testbenches sequentially):
+```bash
+cd sim
+vlib work && vmap work work
+vlog -work work ../rtl/hamming_parity_gen.v ../rtl/hamming_syndrome_chk.v \
+    ../rtl/hamming_tx.v ../rtl/hamming_rx.v ../rtl/hamming_transceiver.v \
+    ../tb/tb_hamming_tx.v ../tb/tb_hamming_rx.v ../tb/tb_hamming_transceiver.v
+vsim -c -voptargs="+acc" -l logs/sim_tx.log work.tb_hamming_tx -do "run -all; quit -f"
+vsim -c -voptargs="+acc" -l logs/sim_rx.log work.tb_hamming_rx -do "run -all; quit -f"
+vsim -c -voptargs="+acc" -l logs/sim_transceiver.log work.tb_hamming_transceiver -do "run -all; quit -f"
+cd ..
+```
+Or run the single-command helper for `tb_hamming_transceiver` (or any testbench via `TB_TOP`):
+```bash
+cd sim
+vsim -c -do run_rtl_sim.do
+vsim -c -do "set TB_TOP tb_hamming_tx; do run_rtl_sim.do"
+vsim -c -do "set TB_TOP tb_hamming_rx; do run_rtl_sim.do"
+cd ..
+```
+To open the GUI waveform viewer in QuestaSim:
+```bash
+cd sim
+vsim -do wave_transceiver.do
+```
+*(Or using **Synopsys VCS**: `cd sim && bash run_vcs.sh rtl && cd ..`)*
+
+Inspect the generated logs:
+- `sim/logs/sim_tx.log` → `4127 checks, 0 errors`
+- `sim/logs/sim_rx.log` → `0 errors`
+- `sim/logs/sim_transceiver.log` → `directed_errors=0, golden_errors=0, total_errors=0`
+
+### Step C — Bonus 1: Automated RTL vs MATLAB Verification
+```bash
+matlab -batch "run('matlab/verify_rtl_against_matlab.m')"
+```
+Or with Python 3:
+```bash
+python3 matlab/generate_golden_vectors.py --verify
+```
+Expected output:
+```text
+[PASS] 300/300 vectors matched golden reference with 0 errors.
+```
+
+### Step D — Part III: Synthesis (Synopsys Design Compiler)
+```bash
+cd syn
+dc_shell -f scripts/syn.tcl | tee report/syn.log
+cd ..
+```
+Generated outputs in `syn/output/`:
+- `hamming_transceiver.v`, `hamming_transceiver.sdc`, `hamming_transceiver.ddc`, `hamming_transceiver.sdf`, `hamming_transceiver.svf`
+
+Generated reports in `syn/report/`:
+- `synth_area.rpt`, `synth_cells.rpt`, `synth_qor.rpt`, `synth_resources.rpt`, `synth_timing_max.rpt`, `synth_timing_min.rpt`, `synth_power.rpt`, `check_design.rpt`, `check_timing.rpt`
+
+To run the **Fmax & Minimum-Power PPA sweep** (required by Part III):
+```bash
+cd syn
+dc_shell -f scripts/syn_ppa_exploration.tcl | tee report/ppa_explore.log
+cd ..
+```
+Check `syn/report/fmax_summary.rpt` and `syn/report/min_power_summary.rpt`.
+
+### Step E — Part III: Formal Verification (RTL vs Post-Synthesis)
+```bash
+cd formality
+fm_shell -f fm_rtl_vs_syn.tcl | tee report/fm_rtl_vs_syn.log
+cd ..
+```
+Check `formality/report/fm_rtl_vs_syn_status.rpt` for `Verification SUCCEEDED`.
+
+### Step F — Part III: Pre-Layout Multi-Corner STA (PrimeTime)
+```bash
+cd sta
+pt_shell -f pt_prelayout_mc.tcl | tee report/pt_prelayout.log
+cd ..
+```
+Check `sta/report/prelayout_mc_summary.rpt` for Setup/Hold WNS across all `.db` corners.
+
+### Step G — Part III: Pre-Layout Gate-Level Simulation (GLS + SDF)
+```bash
+cd sim
+vsim -c -do run_gls_syn.do
+cd ..
+```
+*(Or with VCS: `cd sim && bash run_vcs.sh gls_syn && cd ..`)*
+Verify `sim/logs/sim_gls_syn.log` shows `total_errors=0`.
+
+### Step H — Part IV: Physical Design / PnR (Synopsys IC Compiler)
+```bash
+cd pnr
+icc_shell -f scripts/pnr.tcl | tee report/pnr.log
+cd ..
+```
+Generated outputs in `pnr/output/`:
+- `hamming_transceiver.gds` (final GDSII layout)
+- `hamming_transceiver_icc.v` (PG netlist)
+- `hamming_transceiver_icc_nopg.v` (no-PG netlist for STA/Formality/GLS)
+- `hamming_transceiver.spef` (extracted RC parasitics)
+- `hamming_transceiver_icc.sdf` (post-layout SDF delays)
+
+Generated reports in `pnr/report/`:
+- `pnr_drc.rpt`, `pnr_lvs.rpt`, `pnr_pg_nets.rpt`, `pnr_legality.rpt`, `pnr_physical_pre_fill.rpt`, `pnr_physical_post_fill.rpt`, `pnr_timing_setup.rpt`, `pnr_timing_hold.rpt`, `pnr_qor.rpt`, `pnr_congestion.rpt`, `pnr_power.rpt`, `pnr_ir_drop.rpt`, `pnr_cts_summary.rpt`
+
+### Step I — Part IV: Post-Layout STA, Formality, and GLS
+```bash
+cd sta && pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log && cd ..
+cd formality && fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log && cd ..
+cd sim && vsim -c -do run_gls_pnr.do && cd ..
+```
+
+To inspect schematics or layouts in GUI:
+- **Synthesis schematic:** `cd syn && design_vision` → open `output/hamming_transceiver.ddc` → *Schematic → New Schematic View*.
+- **IC Compiler layout:** `cd pnr && icc_shell -gui` → open Milkyway library `./hamming_transceiver` → cell `hamming_transceiver_7_signoff_final`.
+
+---
+
+## 4. Bonus 2 — Running the Entire Flow with One Command
+
+Using **Makefile**:
+```bash
+make all       # Full RTL -> GDSII flow
+make ppa       # Fmax & minimum power exploration
+make package   # Build ASIC_Project_Submission.zip
+make clean     # Clean all generated scratch/reports/outputs
+```
+Or using the **Master TCL Script**:
+```bash
+tclsh run_all.tcl all
+tclsh run_all.tcl ppa
+tclsh run_all.tcl clean
+```
+
+---
+
+## 5. Troubleshooting
+
+| Symptom | Cause | Solution |
+| :--- | :--- | :--- |
+| `Error: Cannot read library NangateOpenCellLibrary_ss0p95vn40c.db` | Different PDK directory or `.db` name on VM | Set `export NANGATE45_DIR=<path>` and check `ls $NANGATE45_DIR/lib/Front_End/Liberty/NLDM` |
+| `bad interpreter: /bin/bash^M` | Windows CRLF line endings | Run `dos2unix sim/run_vcs.sh Makefile run_all.tcl` (repo already enforces LF via `.gitattributes`) |
+| `vdel failed: Library 'work' is missing` | Empty `work/` directory | Delete `sim/work` and re-run `vsim -c -do run_rtl_sim.do` (scripts already check `work/_info`) |
+| `Cannot open ../matlab/vectors/golden_vectors.txt` | Running `vsim` from repo root instead of `sim/` | Always `cd sim` before running `vsim -c -do run_rtl_sim.do` |
+| `Formality: Failing points or unmatched registers` | Missing SVF guidance | Confirm `syn/output/hamming_transceiver.svf` was generated during `syn.tcl` |
+| `ICC: Power ring outside die area` | Very small core area | Increase `-left_io2core` / `-right_io2core` / `-top_io2core` / `-bottom_io2core` in `pnr/scripts/pnr.tcl` |
+| `MATLAB: Undefined function 'hammgen'` | Missing Communications Toolbox | Use `python3 matlab/generate_golden_vectors.py` (bit-identical GF(2⁴) implementation) |

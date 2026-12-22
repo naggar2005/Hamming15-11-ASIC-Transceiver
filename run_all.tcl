@@ -1,0 +1,183 @@
+#!/usr/bin/env tclsh
+#-----------------------------------------------------------------------------
+# File        : run_all.tcl
+# Description : Bonus Requirement 2 — Single Master TCL Script to orchestrate
+#               the complete Hamming (15,11) RTL-to-GDSII project flow.
+# Usage       : tclsh run_all.tcl [all|dirs|matlab|sim_rtl|verify_golden|syn|
+#                                  ppa|formality|sta_pre|gls_syn|pnr|sta_post|
+#                                  formality_pnr|gls_pnr|clean]
+#-----------------------------------------------------------------------------
+
+set target "all"
+if {$argc >= 1} {
+    set target [lindex $argv 0]
+}
+
+set design "hamming_transceiver"
+set root_dir [pwd]
+
+proc make_dirs {} {
+    set dir_list [list \
+        "matlab/vectors" \
+        "sim/logs" \
+        "sim/waves" \
+        "syn/report" \
+        "syn/output" \
+        "syn/work" \
+        "formality/report" \
+        "sta/report" \
+        "pnr/report" \
+        "pnr/output" \
+        "docs" \
+    ]
+    foreach d $dir_list {
+        file mkdir $d
+    }
+    puts "\[DIRS\] All project directories ready."
+}
+
+proc run_in_dir {subdir cmd} {
+    global root_dir
+    puts "\n>>> Executing in ${subdir}: ${cmd}"
+    cd [file join $root_dir $subdir]
+    set rc [catch {exec sh -c $cmd >@ stdout 2>@ stderr} err]
+    cd $root_dir
+    if {$rc != 0} {
+        puts stderr "\[ERROR\] Step failed in ${subdir}: ${err}"
+        exit 1
+    }
+}
+
+proc step_matlab {} {
+    make_dirs
+    if {[auto_execok matlab] ne ""} {
+        run_in_dir "." "matlab -batch \"run('matlab/hamming15_11_golden.m')\""
+    } else {
+        puts "\[MATLAB\] MATLAB executable not found; using Python GF(2^4) reference."
+        run_in_dir "." "python3 matlab/generate_golden_vectors.py"
+    }
+}
+
+proc step_sim_rtl {} {
+    make_dirs
+    run_in_dir "sim" "rm -rf work && vlib work && vmap work work && vlog -work work ../rtl/hamming_parity_gen.v ../rtl/hamming_syndrome_chk.v ../rtl/hamming_tx.v ../rtl/hamming_rx.v ../rtl/hamming_transceiver.v ../tb/tb_hamming_tx.v ../tb/tb_hamming_rx.v ../tb/tb_hamming_transceiver.v && vsim -c -voptargs=+acc -l logs/sim_tx.log work.tb_hamming_tx -do \"run -all; quit -f\" && vsim -c -voptargs=+acc -l logs/sim_rx.log work.tb_hamming_rx -do \"run -all; quit -f\" && vsim -c -voptargs=+acc -l logs/sim_transceiver.log work.tb_hamming_transceiver -do \"run -all; quit -f\""
+}
+
+proc step_verify_golden {} {
+    if {[auto_execok matlab] ne ""} {
+        run_in_dir "." "matlab -batch \"run('matlab/verify_rtl_against_matlab.m')\""
+    } else {
+        run_in_dir "." "python3 matlab/generate_golden_vectors.py --verify"
+    }
+}
+
+proc step_syn {} {
+    make_dirs
+    run_in_dir "syn" "dc_shell -f scripts/syn.tcl | tee report/syn.log"
+}
+
+proc step_ppa {} {
+    make_dirs
+    run_in_dir "syn" "dc_shell -f scripts/syn_ppa_exploration.tcl | tee report/ppa_explore.log"
+}
+
+proc step_formality {} {
+    make_dirs
+    run_in_dir "formality" "fm_shell -f fm_rtl_vs_syn.tcl | tee report/fm_rtl_vs_syn.log"
+}
+
+proc step_sta_pre {} {
+    make_dirs
+    run_in_dir "sta" "pt_shell -f pt_prelayout_mc.tcl | tee report/pt_prelayout.log"
+}
+
+proc step_gls_syn {} {
+    make_dirs
+    run_in_dir "sim" "vsim -c -do run_gls_syn.do"
+}
+
+proc step_pnr {} {
+    make_dirs
+    run_in_dir "pnr" "icc_shell -f scripts/pnr.tcl | tee report/pnr.log"
+}
+
+proc step_sta_post {} {
+    make_dirs
+    run_in_dir "sta" "pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log"
+}
+
+proc step_formality_pnr {} {
+    make_dirs
+    run_in_dir "formality" "fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log"
+}
+
+proc step_gls_pnr {} {
+    make_dirs
+    run_in_dir "sim" "vsim -c -do run_gls_pnr.do"
+}
+
+proc step_clean {} {
+    global design
+    set paths [list \
+        "sim/work" "sim/work_gls_syn" "sim/work_gls_pnr" \
+        "sim/modelsim.ini" "sim/transcript" "sim/vsim.wlf" \
+        "syn/work" "syn/command.log" "syn/default.svf" "syn/filenames.log" \
+        "formality/FM_WORK" "formality/formality.log" "formality/formality.lck" "formality/command.log" \
+        "sta/command.log" "pnr/command.log" "pnr/icc_output.txt" "pnr/${design}" \
+    ]
+    foreach p $paths {
+        if {[file exists $p]} {
+            file delete -force $p
+        }
+    }
+    foreach pattern [list \
+        "syn/report/*.rpt" "syn/report/*.log" \
+        "syn/output/*.v" "syn/output/*.sdc" "syn/output/*.ddc" "syn/output/*.sdf" "syn/output/*.svf" \
+        "formality/report/*.rpt" "formality/report/*.log" \
+        "sta/report/*.rpt" "sta/report/*.log" \
+        "pnr/report/*.rpt" "pnr/report/*.log" \
+        "pnr/output/*.gds" "pnr/output/*.v" "pnr/output/*.spef" "pnr/output/*.sdf" \
+    ] {
+        foreach f [glob -nocomplain $pattern] {
+            file delete -force $f
+        }
+    }
+    puts "\[CLEAN\] Removed generated scratch, logs, reports, and EDA outputs."
+}
+
+switch -- $target {
+    dirs          { make_dirs }
+    matlab        { step_matlab }
+    sim_rtl       { step_sim_rtl }
+    verify_golden { step_verify_golden }
+    syn           { step_syn }
+    ppa           { step_ppa }
+    formality     { step_formality }
+    sta_pre       { step_sta_pre }
+    gls_syn       { step_gls_syn }
+    pnr           { step_pnr }
+    sta_post      { step_sta_post }
+    formality_pnr { step_formality_pnr }
+    gls_pnr       { step_gls_pnr }
+    clean         { step_clean }
+    all {
+        make_dirs
+        step_matlab
+        step_sim_rtl
+        step_verify_golden
+        step_syn
+        step_formality
+        step_sta_pre
+        step_gls_syn
+        step_pnr
+        step_sta_post
+        step_formality_pnr
+        step_gls_pnr
+        puts "\n=== Complete RTL-to-GDSII flow finished ==="
+    }
+    default {
+        puts stderr "Unknown target: ${target}"
+        puts stderr "Valid targets: all dirs matlab sim_rtl verify_golden syn ppa formality sta_pre gls_syn pnr sta_post formality_pnr gls_pnr clean"
+        exit 1
+    }
+}
