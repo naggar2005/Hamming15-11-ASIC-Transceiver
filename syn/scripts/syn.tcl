@@ -9,9 +9,9 @@ set design hamming_transceiver
 
 # Allow overriding PDK path via NANGATE45_DIR environment variable
 if {[info exists ::env(NANGATE45_DIR)]} {
-    set sc_dir $::env(NANGATE45_DIR)
+    set sc_dir $::env(NANGATE45_DIR)#####################################################################
 } else {
-    set sc_dir "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+    set sc_dir "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"#######################################
 }
 
 if {[info exists ::env(CLK_PERIOD)]} {
@@ -24,12 +24,12 @@ if {[info exists ::env(CLK_PERIOD)]} {
 file mkdir ./report ./output ./work
 
 # Configure libraries (Lecture 04 Slide 84)
-set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM ../rtl"
-set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"
-set_app_var link_library   "* NangateOpenCellLibrary_ss0p95vn40c.db"
+set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM ../rtl"#########################################################
+set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"################################################################
+set_app_var link_library   "* NangateOpenCellLibrary_ss0p95vn40c.db"####################################################
 define_design_lib work -path ./work
 
-# Record guidance file for Formality equivalence checking (Lecture 05 Slide 57)
+
 set_svf ./output/${design}.svf
 
 # Analyze and elaborate all RTL source files

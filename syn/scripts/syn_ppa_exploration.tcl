@@ -1,25 +1,16 @@
-#-----------------------------------------------------------------------------
-# File        : syn/scripts/syn_ppa_exploration.tcl
-# Description : Automated Fmax and Minimum-Power exploration (Part III).
-#               Sweeps clock periods to find maximum zero-violation frequency,
-#               and compares standard vs clock-gated low-power synthesis
-#               (Lecture 04 Slides 72-74).
-# Run from syn/ directory: dc_shell -f scripts/syn_ppa_exploration.tcl | tee report/ppa_explore.log
-#-----------------------------------------------------------------------------
-
-set design hamming_transceiver
+set design hamming_transceiver##########################################################################
 
 if {[info exists ::env(NANGATE45_DIR)]} {
-    set sc_dir $::env(NANGATE45_DIR)
+    set sc_dir $::env(NANGATE45_DIR)#############################################################################
 } else {
-    set sc_dir "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+    set sc_dir "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"#############################################
 }
 
 file mkdir ./report ./output ./work
 
-set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM ../rtl"
-set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"
-set_app_var link_library   "* NangateOpenCellLibrary_ss0p95vn40c.db"
+set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM ../rtl"###################################################33333
+set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"############################################
+set_app_var link_library   "* NangateOpenCellLibrary_ss0p95vn40c.db"################################################
 define_design_lib work -path ./work
 
 set rtl_files [list \
