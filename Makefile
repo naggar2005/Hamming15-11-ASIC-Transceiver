@@ -2,7 +2,7 @@
 # Master Makefile for Hamming (15,11) Error-Detecting Packet Transceiver
 # Bonus Requirement 2: Single automated entry point for all project steps.
 # Usage: make [all|dirs|matlab|sim_rtl|verify_golden|syn|ppa|formality|
-#              sta_pre|gls_syn|pnr|sta_post|formality_pnr|gls_pnr|package|clean]
+#              sta_pre|gls_syn|ndm|pnr|sta_post|formality_pnr|gls_pnr|package|clean]
 #=============================================================================
 
 DESIGN        := hamming_transceiver
@@ -10,7 +10,7 @@ NANGATE45_DIR ?= /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2
 export NANGATE45_DIR
 
 .PHONY: all dirs matlab sim_rtl verify_golden syn ppa formality sta_pre gls_syn \
-        pnr sta_post formality_pnr gls_pnr package clean
+        ndm pnr sta_post formality_pnr gls_pnr package clean
 
 all: dirs matlab sim_rtl verify_golden syn formality sta_pre gls_syn pnr sta_post formality_pnr gls_pnr
 	@echo "=== Complete RTL-to-GDSII flow finished ==="
@@ -50,8 +50,11 @@ sta_pre: dirs
 gls_syn: dirs
 	cd sim && vsim -c -do run_gls_syn.do
 
+ndm: dirs
+	cd pnr && icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log
+
 pnr: dirs
-	cd pnr && icc_shell -f scripts/pnr.tcl | tee report/pnr.log
+	cd pnr && icc2_shell -f scripts/pnr.tcl | tee report/pnr.log
 
 sta_post: dirs
 	cd sta && pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log
@@ -73,7 +76,8 @@ package:
 	       "$$TMP_DIR/ASIC_Project/sim/work_gls_syn" \
 	       "$$TMP_DIR/ASIC_Project/sim/work_gls_pnr" \
 	       "$$TMP_DIR/ASIC_Project/formality/FM_WORK" \
-	       "$$TMP_DIR/ASIC_Project/pnr/$(DESIGN)" \
+	       "$$TMP_DIR/ASIC_Project/pnr/$(DESIGN).nlib" \
+	       "$$TMP_DIR/ASIC_Project/pnr/ndm" \
 	       "$$TMP_DIR/ASIC_Project/syn/work" \
 	       "$$TMP_DIR/ASIC_Project/ASIC_Project_Submission.zip" \
 	       "$$TMP_DIR/ASIC_Project/sim/modelsim.ini" \
@@ -87,7 +91,7 @@ clean:
 	@rm -rf sim/work sim/work_gls_syn sim/work_gls_pnr sim/modelsim.ini sim/transcript sim/*.wlf
 	@rm -rf syn/work syn/command.log syn/default.svf syn/*.pvl syn/*.syn syn/*.mr syn/filenames.log syn/alifiles*
 	@rm -rf formality/FM_WORK formality/formality.log formality/formality.lck formality/command.log
-	@rm -rf sta/command.log pnr/command.log pnr/icc_output.txt pnr/$(DESIGN)
+	@rm -rf sta/command.log pnr/command.log pnr/icc2_command.log pnr/icc2_output.txt pnr/$(DESIGN).nlib pnr/ndm
 	@rm -rf syn/report/*.rpt syn/report/*.log syn/output/*.v syn/output/*.sdc syn/output/*.ddc syn/output/*.sdf syn/output/*.svf
 	@rm -rf formality/report/*.rpt formality/report/*.log
 	@rm -rf sta/report/*.rpt sta/report/*.log

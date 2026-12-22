@@ -8,7 +8,7 @@ RTL-to-GDSII implementation of a physical-layer, fixed-frame, error-detecting **
 
 - **Project Name:** RTL-to-GDSII Implementation of an Error-Detecting Packet Transceiver (`Hamming15-11-ASIC-Transceiver`)
 - **Objective:** Design, verify, synthesize, and physically implement a synchronous 15-bit physical-layer transceiver that encapsulates an 11-bit payload into a fixed 2-word frame protected by systematic Hamming (15,11) parity bits for single- and double-bit error detection (no error correction).
-- **Methodology:** Strictly follows the course specification (`ASIC_Project.pdf`) and lecture coding conventions (`01–06` slides by Dr. Ahmed Hamza): Verilog-2001 RTL, 2-always-block FSMs, glitch-free Moore/registered outputs, asynchronous active-low reset (`rst_n`), and Synopsys `dc_shell` / `fm_shell` / `pt_shell` / `icc_shell` scripts targeting NanGate45.
+- **Methodology:** Strictly follows the course specification (`ASIC_Project.pdf`) and lecture coding conventions (`01–06` slides by Dr. Ahmed Hamza): Verilog-2001 RTL, 2-always-block FSMs, glitch-free Moore/registered outputs, asynchronous active-low reset (`rst_n`), and Synopsys `dc_shell` / `fm_shell` / `pt_shell` / `icc2_shell` scripts targeting NanGate45.
 
 ---
 
@@ -96,7 +96,8 @@ Hamming15-11-ASIC-Transceiver/
 │   └── report/                          # Multi-corner timing summaries (populated on VM)
 ├── pnr/
 │   ├── scripts/
-│   │   └── pnr.tcl                      # IC Compiler floorplan, PNS, placement, CTS, route, GDSII
+│   │   ├── create_ndm.tcl               # ICC2 Library Manager script (builds NanGate45 NDM)
+│   │   └── pnr.tcl                      # ICC2 floorplan, PNS, placement, CTS, route, GDSII
 │   ├── report/                          # DRC/LVS/utilization/timing/power reports (on VM)
 │   └── output/                          # GDSII, PG/no-PG Verilog, SPEF, SDF (on VM)
 └── docs/
@@ -141,7 +142,7 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 - **Part I:** Literature review (`docs/Part1_Literature_Review.md`) + MATLAB golden model (`matlab/hamming15_11_golden.m`) with explicit `encode()` bit-ordering verification and 300 golden vectors.
 - **Part II:** Complete Verilog-2001 RTL (`rtl/`), 3 self-checking testbenches (`tb/`), QuestaSim scripts (`sim/`), logs, and VCD waveform.
 - **Part III:** Design Compiler synthesis + Fmax/min-power exploration (`syn/`), Formality (`formality/fm_rtl_vs_syn.tcl`), pre-layout multi-corner PrimeTime STA (`sta/pt_prelayout_mc.tcl`), and SDF-annotated GLS (`sim/run_gls_syn.do`).
-- **Part IV:** IC Compiler physical design flow tuned for high utilization (`0.70`) and compact area (`pnr/scripts/pnr.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
+- **Part IV:** IC Compiler II (`icc2_shell`) physical design flow using NDM libraries, tuned for high utilization (`0.70`) and compact area (`pnr/scripts/pnr.tcl`, with helper `pnr/scripts/create_ndm.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
 - **Bonus 1:** Automated RTL-vs-MATLAB verification (`tb_hamming_transceiver.v` + `matlab/verify_rtl_against_matlab.m`) — **300/300 vectors PASS with 0 errors** in QuestaSim.
 - **Bonus 2:** Both `Makefile` and `run_all.tcl` single-command orchestration supporting `dirs`, `matlab`, `sim_rtl`, `verify_golden`, `syn`, `ppa`, `formality`, `sta_pre`, `gls_syn`, `pnr`, `sta_post`, `formality_pnr`, `gls_pnr`, `package`, and `clean`.
 
@@ -150,7 +151,7 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 ## 6. Prerequisites and Tools
 
 - **Local Verification Tools (Executed):** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Tcl `8.6`.
-- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler (`icc_shell`), QuestaSim / ModelSim (`vlog`, `vsim`), MATLAB (Communications Toolbox), GNU Make, and **NanGate45 PDK** at `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export NANGATE45_DIR=...`).
+- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler II (`icc2_shell`, `icc2_lm_shell`), QuestaSim / ModelSim (`vlog`, `vsim`), MATLAB (Communications Toolbox), GNU Make, and **NanGate45 PDK** at `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export NANGATE45_DIR=...`).
 
 ---
 
@@ -173,6 +174,7 @@ cd sim && vsim -do wave_transceiver.do && cd ..
 
 # 5. Run full Synopsys RTL-to-GDSII flow on course Linux VM (Bonus 2)
 make syn && make ppa && make formality && make sta_pre && make gls_syn
+make ndm   # Only needed once if no pre-built NanGate45 .ndm exists on the VM
 make pnr && make sta_post && make formality_pnr && make gls_pnr
 
 # Or execute everything with one command (Makefile or Master TCL):

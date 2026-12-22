@@ -46,8 +46,8 @@ module tb_hamming_transceiver;
 `endif
 `ifdef SDF_PNR
     initial begin
-        $display("[GLS] Annotating post-layout SDF: ../pnr/output/hamming_transceiver_icc.sdf");
-        $sdf_annotate("../pnr/output/hamming_transceiver_icc.sdf", dut);
+        $display("[GLS] Annotating post-layout SDF: ../pnr/output/hamming_transceiver_icc2.sdf");
+        $sdf_annotate("../pnr/output/hamming_transceiver_icc2.sdf", dut);
     end
 `endif
 

@@ -4,8 +4,8 @@
 # Description : Bonus Requirement 2 — Single Master TCL Script to orchestrate
 #               the complete Hamming (15,11) RTL-to-GDSII project flow.
 # Usage       : tclsh run_all.tcl [all|dirs|matlab|sim_rtl|verify_golden|syn|
-#                                  ppa|formality|sta_pre|gls_syn|pnr|sta_post|
-#                                  formality_pnr|gls_pnr|clean]
+#                                  ppa|formality|sta_pre|gls_syn|ndm|pnr|
+#                                  sta_post|formality_pnr|gls_pnr|clean]
 #-----------------------------------------------------------------------------
 
 set target "all"
@@ -87,9 +87,14 @@ proc step_gls_syn {} {
     run_in_dir "sim" "vsim -c -do run_gls_syn.do"
 }
 
+proc step_ndm {} {
+    make_dirs
+    run_in_dir "pnr" "icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log"
+}
+
 proc step_pnr {} {
     make_dirs
-    run_in_dir "pnr" "icc_shell -f scripts/pnr.tcl | tee report/pnr.log"
+    run_in_dir "pnr" "icc2_shell -f scripts/pnr.tcl | tee report/pnr.log"
 }
 
 proc step_sta_post {} {
@@ -114,7 +119,7 @@ proc step_clean {} {
         "sim/modelsim.ini" "sim/transcript" "sim/vsim.wlf" \
         "syn/work" "syn/command.log" "syn/default.svf" "syn/filenames.log" \
         "formality/FM_WORK" "formality/formality.log" "formality/formality.lck" "formality/command.log" \
-        "sta/command.log" "pnr/command.log" "pnr/icc_output.txt" "pnr/${design}" \
+        "sta/command.log" "pnr/command.log" "pnr/icc2_command.log" "pnr/icc2_output.txt" "pnr/${design}.nlib" "pnr/ndm" \
     ]
     foreach p $paths {
         if {[file exists $p]} {
@@ -146,6 +151,7 @@ switch -- $target {
     formality     { step_formality }
     sta_pre       { step_sta_pre }
     gls_syn       { step_gls_syn }
+    ndm           { step_ndm }
     pnr           { step_pnr }
     sta_post      { step_sta_post }
     formality_pnr { step_formality_pnr }
@@ -168,7 +174,7 @@ switch -- $target {
     }
     default {
         puts stderr "Unknown target: ${target}"
-        puts stderr "Valid targets: all dirs matlab sim_rtl verify_golden syn ppa formality sta_pre gls_syn pnr sta_post formality_pnr gls_pnr clean"
+        puts stderr "Valid targets: all dirs matlab sim_rtl verify_golden syn ppa formality sta_pre gls_syn ndm pnr sta_post formality_pnr gls_pnr clean"
         exit 1
     }
 }

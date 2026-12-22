@@ -1,5 +1,5 @@
 # QuestaSim / ModelSim Post-Layout Gate-Level Simulation (GLS) Script
-# Annotates ../pnr/output/hamming_transceiver_icc.sdf
+# Annotates ../pnr/output/hamming_transceiver_icc2.sdf
 # Run from sim/ directory: vsim -c -do run_gls_pnr.do
 onerror {quit -code 1}
 file mkdir logs waves
@@ -19,9 +19,9 @@ vmap work work_gls_pnr
 
 vlog -work work_gls_pnr +define+SDF_PNR \
     $pdk_verilog \
-    ../pnr/output/hamming_transceiver_icc_nopg.v \
+    ../pnr/output/hamming_transceiver_icc2_nopg.v \
     ../tb/tb_hamming_transceiver.v
 
-vsim -c -voptargs="+acc" -l logs/sim_gls_pnr.log -t 1ps +maxdelays -sdftyp /tb_hamming_transceiver/dut=../pnr/output/hamming_transceiver_icc.sdf work_gls_pnr.tb_hamming_transceiver
+vsim -c -voptargs="+acc" -l logs/sim_gls_pnr.log -t 1ps +maxdelays -sdftyp /tb_hamming_transceiver/dut=../pnr/output/hamming_transceiver_icc2.sdf work_gls_pnr.tb_hamming_transceiver
 run -all
 quit -f

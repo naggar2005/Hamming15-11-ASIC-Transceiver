@@ -13,7 +13,7 @@ This step-by-step guide explains how to transfer and execute the entire **Hammin
 | Synopsys Design Compiler | Logic Synthesis & PPA Sweep | `dc_shell` |
 | Synopsys Formality | Formal Equivalence Verification | `fm_shell` |
 | Synopsys PrimeTime | Multi-Corner Static Timing Analysis | `pt_shell` |
-| Synopsys IC Compiler | Floorplan, PnR, CTS, Extraction, GDSII | `icc_shell` |
+| Synopsys IC Compiler II | NDM build, Floorplan, PnR, CTS, Extraction, GDSII | `icc2_shell` / `icc2_lm_shell` |
 | GNU Make / Tclsh | Bonus 2 Flow Automation | `make` / `tclsh` |
 | NanGate45 Open Cell Library | 45 nm Standard Cell PDK | `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` |
 
@@ -137,21 +137,28 @@ cd ..
 ```
 Verify `sim/logs/sim_gls_syn.log` shows `total_errors=0`.
 
-### Step H — Part IV: Physical Design / PnR (Synopsys IC Compiler)
+### Step H — Part IV: Physical Design / PnR (Synopsys IC Compiler II)
+If a pre-built NanGate45 `.ndm` reference library is not already present on the VM (or set `export NANGATE45_NDM=/path/to/nangate45.ndm`), build it once with ICC2 Library Manager:
 ```bash
 cd pnr
-icc_shell -f scripts/pnr.tcl | tee report/pnr.log
+icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log
+cd ..
+```
+Then run ICC2 physical design:
+```bash
+cd pnr
+icc2_shell -f scripts/pnr.tcl | tee report/pnr.log
 cd ..
 ```
 Generated outputs in `pnr/output/`:
 - `hamming_transceiver.gds` (final GDSII layout)
-- `hamming_transceiver_icc.v` (PG netlist)
-- `hamming_transceiver_icc_nopg.v` (no-PG netlist for STA/Formality/GLS)
-- `hamming_transceiver.spef` (extracted RC parasitics)
-- `hamming_transceiver_icc.sdf` (post-layout SDF delays)
+- `hamming_transceiver_icc2.v` (PG netlist)
+- `hamming_transceiver_icc2_nopg.v` (no-PG netlist for STA/Formality/GLS)
+- `hamming_transceiver*.spef` (extracted RC parasitics)
+- `hamming_transceiver_icc2.sdf` (post-layout SDF delays)
 
 Generated reports in `pnr/report/`:
-- `pnr_drc.rpt`, `pnr_lvs.rpt`, `pnr_pg_nets.rpt`, `pnr_legality.rpt`, `pnr_physical_pre_fill.rpt`, `pnr_physical_post_fill.rpt`, `pnr_timing_setup.rpt`, `pnr_timing_hold.rpt`, `pnr_qor.rpt`, `pnr_congestion.rpt`, `pnr_power.rpt`, `pnr_ir_drop.rpt`, `pnr_cts_summary.rpt`
+- `pnr_drc.rpt`, `pnr_lvs.rpt`, `pnr_pg_drc_final.rpt`, `pnr_pg_connectivity_final.rpt`, `pnr_legality.rpt`, `pnr_physical_pre_fill.rpt`, `pnr_physical_post_fill.rpt`, `pnr_timing_setup.rpt`, `pnr_timing_hold.rpt`, `pnr_qor.rpt`, `pnr_design.rpt`, `pnr_congestion.rpt`, `pnr_power.rpt`, `pnr_cts_summary.rpt`
 
 ### Step I — Part IV: Post-Layout STA, Formality, and GLS
 ```bash
@@ -162,7 +169,7 @@ cd sim && vsim -c -do run_gls_pnr.do && cd ..
 
 To inspect schematics or layouts in GUI:
 - **Synthesis schematic:** `cd syn && design_vision` → open `output/hamming_transceiver.ddc` → *Schematic → New Schematic View*.
-- **IC Compiler layout:** `cd pnr && icc_shell -gui` → open Milkyway library `./hamming_transceiver` → cell `hamming_transceiver_7_signoff_final`.
+- **IC Compiler II layout:** `cd pnr && icc2_shell -gui` → open NDM library `./hamming_transceiver.nlib` → block `hamming_transceiver_7_signoff_final`.
 
 ---
 
@@ -193,5 +200,6 @@ tclsh run_all.tcl clean
 | `vdel failed: Library 'work' is missing` | Empty `work/` directory | Delete `sim/work` and re-run `vsim -c -do run_rtl_sim.do` (scripts already check `work/_info`) |
 | `Cannot open ../matlab/vectors/golden_vectors.txt` | Running `vsim` from repo root instead of `sim/` | Always `cd sim` before running `vsim -c -do run_rtl_sim.do` |
 | `Formality: Failing points or unmatched registers` | Missing SVF guidance | Confirm `syn/output/hamming_transceiver.svf` was generated during `syn.tcl` |
-| `ICC: Power ring outside die area` | Very small core area | Increase `-left_io2core` / `-right_io2core` / `-top_io2core` / `-bottom_io2core` in `pnr/scripts/pnr.tcl` |
+| `ICC2: No NanGate45 .ndm reference library found` | Pre-built NDM missing on VM | Run `make ndm` (`icc2_lm_shell -f scripts/create_ndm.tcl`) or set `export NANGATE45_NDM=<path>` |
+| `ICC2: PG ring outside core offset` | Very small core area | Increase `-core_offset` in `initialize_floorplan` inside `pnr/scripts/pnr.tcl` |
 | `MATLAB: Undefined function 'hammgen'` | Missing Communications Toolbox | Install/enable Communications Toolbox in MATLAB, or reuse pre-generated `matlab/vectors/golden_vectors.txt` |

@@ -37,12 +37,19 @@ foreach db $db_files {
     set_app_var target_library $db
     set_app_var link_library   "* $db"
 
-    read_verilog ../pnr/output/${design}_icc_nopg.v
+    read_verilog ../pnr/output/${design}_icc2_nopg.v
     current_design $design
     link
     read_sdc ../syn/output/${design}.sdc
     set_propagated_clock [all_clocks]
-    read_parasitics -format spef ../pnr/output/${design}.spef
+    set spef_file "../pnr/output/${design}.spef"
+    if {![file exists $spef_file]} {
+        set spef_candidates [lsort [glob -nocomplain "../pnr/output/${design}*.spef*"]]
+        if {[llength $spef_candidates] > 0} {
+            set spef_file [lindex $spef_candidates 0]
+        }
+    }
+    read_parasitics -format spef $spef_file
     update_timing
 
     report_timing -delay_type max -max_paths 10 -crosstalk_delta > ./report/post_${corner}_setup.rpt
