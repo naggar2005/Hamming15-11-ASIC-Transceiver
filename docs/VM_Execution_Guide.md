@@ -8,7 +8,7 @@ This step-by-step guide explains how to transfer and execute the entire **Hammin
 
 | Tool | Purpose | Command / Default Path |
 | :--- | :--- | :--- |
-| QuestaSim / ModelSim (or Synopsys VCS) | RTL & Gate-Level Simulation | `vsim` / `vlog` (or `vcs`) |
+| QuestaSim / ModelSim | RTL & Gate-Level Simulation | `vsim` / `vlog` |
 | MATLAB (with Communications Toolbox) | Golden reference model & vector check | `matlab` |
 | Synopsys Design Compiler | Logic Synthesis & PPA Sweep | `dc_shell` |
 | Synopsys Formality | Formal Equivalence Verification | `fm_shell` |
@@ -36,11 +36,7 @@ This step-by-step guide explains how to transfer and execute the entire **Hammin
    unzip ASIC_Project_Submission.zip
    cd ASIC_Project
    ```
-2. Verify executable permissions on the VCS helper script (if using VCS):
-   ```bash
-   chmod +x sim/run_vcs.sh
-   ```
-3. Confirm you are in the project root directory containing `Makefile`, `run_all.tcl`, `rtl/`, `tb/`, `sim/`, `syn/`, `formality/`, `sta/`, `pnr/`, and `matlab/`.
+2. Confirm you are in the project root directory containing `Makefile`, `run_all.tcl`, `rtl/`, `tb/`, `sim/`, `syn/`, `formality/`, `sta/`, `pnr/`, and `matlab/`.
 
 ---
 
@@ -82,7 +78,6 @@ To open the GUI waveform viewer in QuestaSim:
 cd sim
 vsim -do wave_transceiver.do
 ```
-*(Or using **Synopsys VCS**: `cd sim && bash run_vcs.sh rtl && cd ..`)*
 
 Inspect the generated logs:
 - `sim/logs/sim_tx.log` → `4127 checks, 0 errors`
@@ -140,7 +135,6 @@ cd sim
 vsim -c -do run_gls_syn.do
 cd ..
 ```
-*(Or with VCS: `cd sim && bash run_vcs.sh gls_syn && cd ..`)*
 Verify `sim/logs/sim_gls_syn.log` shows `total_errors=0`.
 
 ### Step H — Part IV: Physical Design / PnR (Synopsys IC Compiler)
@@ -195,7 +189,7 @@ tclsh run_all.tcl clean
 | Symptom | Cause | Solution |
 | :--- | :--- | :--- |
 | `Error: Cannot read library NangateOpenCellLibrary_ss0p95vn40c.db` | Different PDK directory or `.db` name on VM | Set `export NANGATE45_DIR=<path>` and check `ls $NANGATE45_DIR/lib/Front_End/Liberty/NLDM` |
-| `bad interpreter: /bin/bash^M` | Windows CRLF line endings | Run `dos2unix sim/run_vcs.sh Makefile run_all.tcl` (repo already enforces LF via `.gitattributes`) |
+| `bad interpreter: /bin/bash^M` | Windows CRLF line endings | Run `dos2unix Makefile run_all.tcl` (repo already enforces LF via `.gitattributes`) |
 | `vdel failed: Library 'work' is missing` | Empty `work/` directory | Delete `sim/work` and re-run `vsim -c -do run_rtl_sim.do` (scripts already check `work/_info`) |
 | `Cannot open ../matlab/vectors/golden_vectors.txt` | Running `vsim` from repo root instead of `sim/` | Always `cd sim` before running `vsim -c -do run_rtl_sim.do` |
 | `Formality: Failing points or unmatched registers` | Missing SVF guidance | Confirm `syn/output/hamming_transceiver.svf` was generated during `syn.tcl` |

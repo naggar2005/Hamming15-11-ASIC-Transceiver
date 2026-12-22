@@ -71,7 +71,6 @@ Hamming15-11-ASIC-Transceiver/
 │   ├── run_gls_syn.do                   # QuestaSim pre-layout SDF GLS macro
 │   ├── run_gls_pnr.do                   # QuestaSim post-layout SDF GLS macro
 │   ├── wave_transceiver.do              # QuestaSim GUI waveform setup
-│   ├── run_vcs.sh                       # Synopsys VCS helper script (rtl/gls_syn/gls_pnr)
 │   ├── logs/
 │   │   ├── sim_tx.log                   # Verified TX simulation transcript
 │   │   ├── sim_rx.log                   # Verified RX simulation transcript
@@ -140,7 +139,7 @@ Hamming15-11-ASIC-Transceiver/
 
 All requirements from Parts I–IV plus **both** bonus items are implemented:
 - **Part I:** Literature review (`docs/Part1_Literature_Review.md`) + MATLAB golden model (`matlab/hamming15_11_golden.m`) with explicit `encode()` bit-ordering verification and 300 golden vectors.
-- **Part II:** Complete Verilog-2001 RTL (`rtl/`), 3 self-checking testbenches (`tb/`), QuestaSim & VCS scripts (`sim/`), logs, and VCD waveform.
+- **Part II:** Complete Verilog-2001 RTL (`rtl/`), 3 self-checking testbenches (`tb/`), QuestaSim scripts (`sim/`), logs, and VCD waveform.
 - **Part III:** Design Compiler synthesis + Fmax/min-power exploration (`syn/`), Formality (`formality/fm_rtl_vs_syn.tcl`), pre-layout multi-corner PrimeTime STA (`sta/pt_prelayout_mc.tcl`), and SDF-annotated GLS (`sim/run_gls_syn.do`).
 - **Part IV:** IC Compiler physical design flow tuned for high utilization (`0.70`) and compact area (`pnr/scripts/pnr.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
 - **Bonus 1:** Automated RTL-vs-MATLAB verification (`tb_hamming_transceiver.v` + `matlab/verify_rtl_against_matlab.m`) — **300/300 vectors PASS with 0 errors** in QuestaSim.
@@ -151,7 +150,7 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 ## 6. Prerequisites and Tools
 
 - **Local Verification Tools (Executed):** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Tcl `8.6`.
-- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler (`icc_shell`), QuestaSim or Synopsys VCS (`vcs`), MATLAB (Communications Toolbox), GNU Make, and **NanGate45 PDK** at `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export NANGATE45_DIR=...`).
+- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler (`icc_shell`), QuestaSim / ModelSim (`vlog`, `vsim`), MATLAB (Communications Toolbox), GNU Make, and **NanGate45 PDK** at `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export NANGATE45_DIR=...`).
 
 ---
 
@@ -163,7 +162,7 @@ Full step-by-step instructions are in [docs/VM_Execution_Guide.md](docs/VM_Execu
 # 1. Generate golden vectors in MATLAB
 make matlab
 
-# 2. Run all 3 RTL testbenches in QuestaSim (or pass SIM_TOOL=vcs)
+# 2. Run all 3 RTL testbenches in QuestaSim
 make sim_rtl
 
 # 3. Verify RTL output log against the 300 golden vectors (Bonus 1)

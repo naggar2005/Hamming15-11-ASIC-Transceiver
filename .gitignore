@@ -5,11 +5,6 @@ sim/work/
 transcript
 modelsim.ini
 vsim.wlf
-csrc/
-simv*
-ucli.key
-*.daidir/
-*.key
 
 # Synopsys transient files
 *.pvl

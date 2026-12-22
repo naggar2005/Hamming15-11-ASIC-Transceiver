@@ -6,7 +6,6 @@
 #=============================================================================
 
 DESIGN        := hamming_transceiver
-SIM_TOOL      ?= questa
 NANGATE45_DIR ?= /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
 export NANGATE45_DIR
 
@@ -25,17 +24,13 @@ matlab: dirs
 	matlab -batch "run('matlab/hamming15_11_golden.m')"
 
 sim_rtl: dirs
-	@if [ "$(SIM_TOOL)" = "vcs" ]; then \
-		cd sim && bash run_vcs.sh rtl; \
-	else \
-		cd sim && rm -rf work && vlib work && vmap work work && \
-		vlog -work work ../rtl/hamming_parity_gen.v ../rtl/hamming_syndrome_chk.v \
-		    ../rtl/hamming_tx.v ../rtl/hamming_rx.v ../rtl/hamming_transceiver.v \
-		    ../tb/tb_hamming_tx.v ../tb/tb_hamming_rx.v ../tb/tb_hamming_transceiver.v && \
-		vsim -c -voptargs="+acc" -l logs/sim_tx.log work.tb_hamming_tx -do "run -all; quit -f" && \
-		vsim -c -voptargs="+acc" -l logs/sim_rx.log work.tb_hamming_rx -do "run -all; quit -f" && \
-		vsim -c -voptargs="+acc" -l logs/sim_transceiver.log work.tb_hamming_transceiver -do "run -all; quit -f"; \
-	fi
+	cd sim && rm -rf work && vlib work && vmap work work && \
+	vlog -work work ../rtl/hamming_parity_gen.v ../rtl/hamming_syndrome_chk.v \
+	    ../rtl/hamming_tx.v ../rtl/hamming_rx.v ../rtl/hamming_transceiver.v \
+	    ../tb/tb_hamming_tx.v ../tb/tb_hamming_rx.v ../tb/tb_hamming_transceiver.v && \
+	vsim -c -voptargs="+acc" -l logs/sim_tx.log work.tb_hamming_tx -do "run -all; quit -f" && \
+	vsim -c -voptargs="+acc" -l logs/sim_rx.log work.tb_hamming_rx -do "run -all; quit -f" && \
+	vsim -c -voptargs="+acc" -l logs/sim_transceiver.log work.tb_hamming_transceiver -do "run -all; quit -f"
 
 verify_golden:
 	matlab -batch "run('matlab/verify_rtl_against_matlab.m')"
@@ -53,11 +48,7 @@ sta_pre: dirs
 	cd sta && pt_shell -f pt_prelayout_mc.tcl | tee report/pt_prelayout.log
 
 gls_syn: dirs
-	@if [ "$(SIM_TOOL)" = "vcs" ]; then \
-		cd sim && bash run_vcs.sh gls_syn; \
-	else \
-		cd sim && vsim -c -do run_gls_syn.do; \
-	fi
+	cd sim && vsim -c -do run_gls_syn.do
 
 pnr: dirs
 	cd pnr && icc_shell -f scripts/pnr.tcl | tee report/pnr.log
@@ -69,11 +60,7 @@ formality_pnr: dirs
 	cd formality && fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log
 
 gls_pnr: dirs
-	@if [ "$(SIM_TOOL)" = "vcs" ]; then \
-		cd sim && bash run_vcs.sh gls_pnr; \
-	else \
-		cd sim && vsim -c -do run_gls_pnr.do; \
-	fi
+	cd sim && vsim -c -do run_gls_pnr.do
 
 package:
 	@rm -f ASIC_Project_Submission.zip
@@ -85,7 +72,6 @@ package:
 	       "$$TMP_DIR/ASIC_Project/sim/work" \
 	       "$$TMP_DIR/ASIC_Project/sim/work_gls_syn" \
 	       "$$TMP_DIR/ASIC_Project/sim/work_gls_pnr" \
-	       "$$TMP_DIR/ASIC_Project/sim/csrc" \
 	       "$$TMP_DIR/ASIC_Project/formality/FM_WORK" \
 	       "$$TMP_DIR/ASIC_Project/pnr/$(DESIGN)" \
 	       "$$TMP_DIR/ASIC_Project/syn/work" \
@@ -98,7 +84,7 @@ package:
 	echo "Packaged: $(CURDIR)/ASIC_Project_Submission.zip"
 
 clean:
-	@rm -rf sim/work sim/work_gls_syn sim/work_gls_pnr sim/modelsim.ini sim/transcript sim/*.wlf sim/csrc sim/simv* sim/ucli.key
+	@rm -rf sim/work sim/work_gls_syn sim/work_gls_pnr sim/modelsim.ini sim/transcript sim/*.wlf
 	@rm -rf syn/work syn/command.log syn/default.svf syn/*.pvl syn/*.syn syn/*.mr syn/filenames.log syn/alifiles*
 	@rm -rf formality/FM_WORK formality/formality.log formality/formality.lck formality/command.log
 	@rm -rf sta/command.log pnr/command.log pnr/icc_output.txt pnr/$(DESIGN)
