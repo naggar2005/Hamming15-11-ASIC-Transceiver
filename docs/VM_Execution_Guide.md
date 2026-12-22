@@ -9,7 +9,7 @@ This step-by-step guide explains how to transfer and execute the entire **Hammin
 | Tool | Purpose | Command / Default Path |
 | :--- | :--- | :--- |
 | QuestaSim / ModelSim (or Synopsys VCS) | RTL & Gate-Level Simulation | `vsim` / `vlog` (or `vcs`) |
-| MATLAB (with Communications Toolbox) | Golden reference model & vector check | `matlab` (Python 3 mirror included) |
+| MATLAB (with Communications Toolbox) | Golden reference model & vector check | `matlab` |
 | Synopsys Design Compiler | Logic Synthesis & PPA Sweep | `dc_shell` |
 | Synopsys Formality | Formal Equivalence Verification | `fm_shell` |
 | Synopsys PrimeTime | Multi-Corner Static Timing Analysis | `pt_shell` |
@@ -56,8 +56,6 @@ Expected output:
 - `[PASS] All 2048 codewords match between MATLAB encode() and PDF equations.`
 - `Generated 300 golden vectors`.
 
-*(If MATLAB is not installed on the VM, run `python3 matlab/generate_golden_vectors.py` instead.)*
-
 ### Step B — Part II: RTL Simulation & Waveform Inspection
 Using **QuestaSim / ModelSim** (run all 3 testbenches sequentially):
 ```bash
@@ -95,13 +93,9 @@ Inspect the generated logs:
 ```bash
 matlab -batch "run('matlab/verify_rtl_against_matlab.m')"
 ```
-Or with Python 3:
-```bash
-python3 matlab/generate_golden_vectors.py --verify
-```
 Expected output:
 ```text
-[PASS] 300/300 vectors matched golden reference with 0 errors.
+[PASS] 300 / 300 vectors matched MATLAB golden model with 0 errors.
 ```
 
 ### Step D — Part III: Synthesis (Synopsys Design Compiler)
@@ -206,4 +200,4 @@ tclsh run_all.tcl clean
 | `Cannot open ../matlab/vectors/golden_vectors.txt` | Running `vsim` from repo root instead of `sim/` | Always `cd sim` before running `vsim -c -do run_rtl_sim.do` |
 | `Formality: Failing points or unmatched registers` | Missing SVF guidance | Confirm `syn/output/hamming_transceiver.svf` was generated during `syn.tcl` |
 | `ICC: Power ring outside die area` | Very small core area | Increase `-left_io2core` / `-right_io2core` / `-top_io2core` / `-bottom_io2core` in `pnr/scripts/pnr.tcl` |
-| `MATLAB: Undefined function 'hammgen'` | Missing Communications Toolbox | Use `python3 matlab/generate_golden_vectors.py` (bit-identical GF(2⁴) implementation) |
+| `MATLAB: Undefined function 'hammgen'` | Missing Communications Toolbox | Install/enable Communications Toolbox in MATLAB, or reuse pre-generated `matlab/vectors/golden_vectors.txt` |

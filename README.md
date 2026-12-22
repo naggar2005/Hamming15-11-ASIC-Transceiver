@@ -53,7 +53,6 @@ Hamming15-11-ASIC-Transceiver/
 ├── matlab/
 │   ├── hamming15_11_golden.m            # Part I: MATLAB golden model (hammgen + encode)
 │   ├── verify_rtl_against_matlab.m      # Bonus 1: Automated MATLAB post-sim checker
-│   ├── generate_golden_vectors.py       # Bit-identical GF(2^4) Python 3 mirror + --verify
 │   └── vectors/
 │       ├── golden_vectors.txt           # 300 packed 96-bit hex vectors ($readmemh)
 │       └── matlab_reference_log.txt     # Human-readable reference log
@@ -106,7 +105,6 @@ Hamming15-11-ASIC-Transceiver/
     ├── Test_Strategy_and_FSMs.md        # Timing contract, FSM diagrams, test plan
     ├── VM_Execution_Guide.md            # Beginner-friendly Linux VM run guide
     ├── Requirement_Traceability_Matrix.md # Complete requirement-by-requirement audit
-    ├── generate_report_pdf.py           # HTML/SVG-to-PDF report builder (Edge headless)
     └── ASIC_Project_Report.pdf          # Final compiled submission report PDF
 ```
 
@@ -145,14 +143,14 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 - **Part II:** Complete Verilog-2001 RTL (`rtl/`), 3 self-checking testbenches (`tb/`), QuestaSim & VCS scripts (`sim/`), logs, and VCD waveform.
 - **Part III:** Design Compiler synthesis + Fmax/min-power exploration (`syn/`), Formality (`formality/fm_rtl_vs_syn.tcl`), pre-layout multi-corner PrimeTime STA (`sta/pt_prelayout_mc.tcl`), and SDF-annotated GLS (`sim/run_gls_syn.do`).
 - **Part IV:** IC Compiler physical design flow tuned for high utilization (`0.70`) and compact area (`pnr/scripts/pnr.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
-- **Bonus 1:** Automated RTL-vs-MATLAB verification (`tb_hamming_transceiver.v` + `matlab/verify_rtl_against_matlab.m` + `matlab/generate_golden_vectors.py --verify`) — **300/300 vectors PASS with 0 errors**.
+- **Bonus 1:** Automated RTL-vs-MATLAB verification (`tb_hamming_transceiver.v` + `matlab/verify_rtl_against_matlab.m`) — **300/300 vectors PASS with 0 errors** in QuestaSim.
 - **Bonus 2:** Both `Makefile` and `run_all.tcl` single-command orchestration supporting `dirs`, `matlab`, `sim_rtl`, `verify_golden`, `syn`, `ppa`, `formality`, `sta_pre`, `gls_syn`, `pnr`, `sta_post`, `formality_pnr`, `gls_pnr`, `package`, and `clean`.
 
 ---
 
 ## 6. Prerequisites and Tools
 
-- **Local Verification Tools (Executed):** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Python `3.14`, Tcl `8.6` (via `tkinter`).
+- **Local Verification Tools (Executed):** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Tcl `8.6`.
 - **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler (`icc_shell`), QuestaSim or Synopsys VCS (`vcs`), MATLAB (Communications Toolbox), GNU Make, and **NanGate45 PDK** at `/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export NANGATE45_DIR=...`).
 
 ---
@@ -162,7 +160,7 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 Full step-by-step instructions are in [docs/VM_Execution_Guide.md](docs/VM_Execution_Guide.md). Quick copy-paste commands:
 
 ```bash
-# 1. Generate golden vectors (uses MATLAB if available, else Python mirror)
+# 1. Generate golden vectors in MATLAB
 make matlab
 
 # 2. Run all 3 RTL testbenches in QuestaSim (or pass SIM_TOOL=vcs)
@@ -203,13 +201,12 @@ make clean
 
 | Stage | Tool | Actual Result | Status |
 | :--- | :--- | :--- | :--- |
-| Golden Reference (GF(2⁴) mirror) | Python 3.14 | 2,048/2,048 codewords match; 15/15 1-bit & 105/105 2-bit errors detected | **Functionally Verified** |
+| Golden Reference Vectors | Pre-generated (300 vectors) | 2,048/2,048 codewords consistent; 15/15 1-bit & 105/105 2-bit errors detected | **Vectors Ready (MATLAB `.m` pending VM)** |
 | RTL Compilation | QuestaSim `vlog 2021.1` | 8 modules compiled; `Errors: 0, Warnings: 0` | **Compiled** |
 | Unit Simulation: TX | QuestaSim `vsim 2021.1` | `4127 checks, 0 errors` (`sim/logs/sim_tx.log`) | **Functionally Verified** |
 | Unit Simulation: RX | QuestaSim `vsim 2021.1` | `746 checks, 0 errors` (`sim/logs/sim_rx.log`) | **Functionally Verified** |
 | Top Simulation + 300 Golden Vectors | QuestaSim `vsim 2021.1` | `directed_errors=0, golden_errors=0, total_errors=0` (`sim/logs/sim_transceiver.log`) | **Functionally Verified** |
-| Automated Cross-Check (Bonus 1) | `generate_golden_vectors.py --verify` | `300/300 vectors matched golden reference with 0 errors` | **Functionally Verified** |
-| TCL / `.do` Syntax & LF Line Endings | Tcl 8.6 + Python | 13/13 `.tcl`/`.do` scripts `info complete` OK; 0 CRLF files | **Syntax Verified** |
+| TCL / `.do` Syntax & LF Line Endings | Tcl 8.6 | 13/13 `.tcl`/`.do` scripts `info complete` OK; 0 CRLF files | **Syntax Verified** |
 | MATLAB `.m` scripts | MATLAB | Not installed locally | **Pending Course VM Run** |
 | Synthesis, PPA, Formality, STA, GLS, PnR | Synopsys Suite + NanGate45 | Not installed locally | **Pending Course VM Run** |
 

@@ -22,12 +22,7 @@ dirs:
 	@echo "[DIRS] Verified project directory structure."
 
 matlab: dirs
-	@if command -v matlab >/dev/null 2>&1; then \
-		matlab -batch "run('matlab/hamming15_11_golden.m')"; \
-	else \
-		echo "[MATLAB] MATLAB not found; using Python GF(2^4) reference generator."; \
-		python3 matlab/generate_golden_vectors.py; \
-	fi
+	matlab -batch "run('matlab/hamming15_11_golden.m')"
 
 sim_rtl: dirs
 	@if [ "$(SIM_TOOL)" = "vcs" ]; then \
@@ -43,11 +38,7 @@ sim_rtl: dirs
 	fi
 
 verify_golden:
-	@if command -v matlab >/dev/null 2>&1; then \
-		matlab -batch "run('matlab/verify_rtl_against_matlab.m')"; \
-	else \
-		python3 matlab/generate_golden_vectors.py --verify; \
-	fi
+	matlab -batch "run('matlab/verify_rtl_against_matlab.m')"
 
 syn: dirs
 	cd syn && dc_shell -f scripts/syn.tcl | tee report/syn.log
@@ -85,22 +76,26 @@ gls_pnr: dirs
 	fi
 
 package:
-	@python3 -c "\
-	import os, zipfile; \
-	root = os.path.abspath('.'); \
-	out = os.path.join(root, 'ASIC_Project_Submission.zip'); \
-	exclude_dirs = {'.git', 'work', 'work_gls_syn', 'work_gls_pnr', 'csrc', 'FM_WORK', '__pycache__', '$(DESIGN)'}; \
-	exclude_exts = {'.wlf', '.pyc', '.lck'}; \
-	with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf: \
-	    rep = os.path.join(root, 'docs', 'ASIC_Project_Report.pdf'); \
-	    if os.path.isfile(rep): zf.write(rep, 'ASIC_Project_Report.pdf'); \
-	    for dp, dns, fns in os.walk(root): \
-	        dns[:] = [d for d in dns if d not in exclude_dirs]; \
-	        for fn in fns: \
-	            if fn == 'ASIC_Project_Submission.zip' or any(fn.endswith(e) for e in exclude_exts): continue; \
-	            fp = os.path.join(dp, fn); \
-	            zf.write(fp, os.path.join('ASIC_Project', os.path.relpath(fp, root))); \
-	print('Packaged:', out)"
+	@rm -f ASIC_Project_Submission.zip
+	@TMP_DIR="/tmp/asic_pkg_$$$$"; \
+	rm -rf "$$TMP_DIR" && mkdir -p "$$TMP_DIR/ASIC_Project"; \
+	cp docs/ASIC_Project_Report.pdf "$$TMP_DIR/ASIC_Project_Report.pdf"; \
+	cp -r . "$$TMP_DIR/ASIC_Project/" 2>/dev/null || true; \
+	rm -rf "$$TMP_DIR/ASIC_Project/.git" \
+	       "$$TMP_DIR/ASIC_Project/sim/work" \
+	       "$$TMP_DIR/ASIC_Project/sim/work_gls_syn" \
+	       "$$TMP_DIR/ASIC_Project/sim/work_gls_pnr" \
+	       "$$TMP_DIR/ASIC_Project/sim/csrc" \
+	       "$$TMP_DIR/ASIC_Project/formality/FM_WORK" \
+	       "$$TMP_DIR/ASIC_Project/pnr/$(DESIGN)" \
+	       "$$TMP_DIR/ASIC_Project/syn/work" \
+	       "$$TMP_DIR/ASIC_Project/ASIC_Project_Submission.zip" \
+	       "$$TMP_DIR/ASIC_Project/sim/modelsim.ini" \
+	       "$$TMP_DIR/ASIC_Project/sim/transcript"; \
+	find "$$TMP_DIR/ASIC_Project" \( -name "*.wlf" -o -name "*.lck" -o -name "*.vstf" \) -delete; \
+	(cd "$$TMP_DIR" && zip -r "$(CURDIR)/ASIC_Project_Submission.zip" ASIC_Project_Report.pdf ASIC_Project); \
+	rm -rf "$$TMP_DIR"; \
+	echo "Packaged: $(CURDIR)/ASIC_Project_Submission.zip"
 
 clean:
 	@rm -rf sim/work sim/work_gls_syn sim/work_gls_pnr sim/modelsim.ini sim/transcript sim/*.wlf sim/csrc sim/simv* sim/ucli.key

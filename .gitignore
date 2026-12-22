@@ -28,11 +28,6 @@ icc_output.txt
 pnr/hamming_transceiver/
 syn/work/
 
-# Python cache
-__pycache__/
-*.pyc
-docs/_report_tmp.html
-
 # OS metadata
 .DS_Store
 Thumbs.db

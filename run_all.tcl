@@ -50,12 +50,7 @@ proc run_in_dir {subdir cmd} {
 
 proc step_matlab {} {
     make_dirs
-    if {[auto_execok matlab] ne ""} {
-        run_in_dir "." "matlab -batch \"run('matlab/hamming15_11_golden.m')\""
-    } else {
-        puts "\[MATLAB\] MATLAB executable not found; using Python GF(2^4) reference."
-        run_in_dir "." "python3 matlab/generate_golden_vectors.py"
-    }
+    run_in_dir "." "matlab -batch \"run('matlab/hamming15_11_golden.m')\""
 }
 
 proc step_sim_rtl {} {
@@ -64,11 +59,7 @@ proc step_sim_rtl {} {
 }
 
 proc step_verify_golden {} {
-    if {[auto_execok matlab] ne ""} {
-        run_in_dir "." "matlab -batch \"run('matlab/verify_rtl_against_matlab.m')\""
-    } else {
-        run_in_dir "." "python3 matlab/generate_golden_vectors.py --verify"
-    }
+    run_in_dir "." "matlab -batch \"run('matlab/verify_rtl_against_matlab.m')\""
 }
 
 proc step_syn {} {

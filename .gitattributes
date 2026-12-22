@@ -5,7 +5,6 @@
 *.v text eol=lf
 *.sv text eol=lf
 *.m text eol=lf
-*.py text eol=lf
 *.tcl text eol=lf
 *.sdc text eol=lf
 *.do text eol=lf
