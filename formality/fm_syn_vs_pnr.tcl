@@ -1,7 +1,7 @@
 #-----------------------------------------------------------------------------
 # File        : formality/fm_syn_vs_pnr.tcl
 # Description : Formal Equivalence Verification (Post-Synthesis vs Post-Layout)
-#               Compares synthesized netlist against ICC no-PG netlist.
+#               Compares synthesized netlist against ICC2 no-PG netlist.
 # Run from formality/ directory: fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log
 #-----------------------------------------------------------------------------
 
@@ -23,7 +23,7 @@ read_verilog -container r ../syn/output/${design}.v
 set_top r:/WORK/${design}
 
 # Implementation container (post-layout netlist without PG pins)
-read_verilog -container i ../pnr/output/${design}_icc_nopg.v
+read_verilog -container i ../pnr/output/${design}_icc2_nopg.v
 set_top i:/WORK/${design}
 
 match

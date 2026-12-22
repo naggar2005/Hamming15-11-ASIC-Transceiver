@@ -18,9 +18,11 @@ dwsvf_*
 FM_WORK/
 formality.log
 formality.lck
-icc_output.txt
+icc2_output.txt
+icc2_command.log
 *.svf
-pnr/hamming_transceiver/
+pnr/hamming_transceiver.nlib/
+pnr/ndm/
 syn/work/
 
 # OS metadata

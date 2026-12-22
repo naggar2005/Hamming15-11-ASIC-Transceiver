@@ -68,7 +68,7 @@ report_timing -delay_type max -max_paths 10 > ./report/synth_timing_max.rpt
 report_timing -delay_type min -max_paths 10 > ./report/synth_timing_min.rpt
 report_power -hierarchy > ./report/synth_power.rpt
 
-# Normalize names for downstream Verilog/PT/ICC/Formality flows
+# Normalize names for downstream Verilog/PT/ICC2/Formality flows
 define_name_rules no_case -case_insensitive
 change_names -rule no_case -hierarchy
 change_names -rule verilog -hierarchy

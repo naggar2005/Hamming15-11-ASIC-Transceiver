@@ -1,9 +1,9 @@
 #-----------------------------------------------------------------------------
 # File        : pnr/scripts/pnr.tcl
-# Description : Synopsys IC Compiler Physical Design flow (RTL-to-GDSII).
-#               Follows Lecture 06 Slides 102-107, tuned for minimum area and
-#               high utilization on the compact Hamming (15,11) transceiver.
-# Run from pnr/ directory: icc_shell -f scripts/pnr.tcl | tee report/pnr.log
+# Description : Synopsys IC Compiler II (icc2_shell) Physical Design flow
+#               (RTL-to-GDSII) using NDM libraries, tuned for minimum area
+#               and high utilization on the Hamming (15,11) transceiver.
+# Run from pnr/ directory: icc2_shell -f scripts/pnr.tcl | tee report/pnr.log
 #-----------------------------------------------------------------------------
 
 set design hamming_transceiver
@@ -17,209 +17,232 @@ if {[info exists ::env(NANGATE45_DIR)]} {
 file mkdir ./report ./output
 
 #-----------------------------------------------------------------------------
-# 1. Design Setup & Milkyway Library Creation
+# 1. Design Setup, NDM Library Creation & Parasitic Tech Setup
 #-----------------------------------------------------------------------------
-set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM"
-set_app_var link_library   "* NangateOpenCellLibrary_ss0p95vn40c.db"
-set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"
+set tech_file "${sc_dir}/tech/techfile/milkyway/FreePDK45_10m.tf"
 
-if {[file exists ./${design}]} {
-    file delete -force ./${design}
+# Locate NDM reference library (env override -> local build -> PDK directory)
+if {[info exists ::env(NANGATE45_NDM)] && [file exists $::env(NANGATE45_NDM)]} {
+    set ndm_lib $::env(NANGATE45_NDM)
+} elseif {[file exists ./ndm/nangate45.ndm]} {
+    set ndm_lib "./ndm/nangate45.ndm"
+} else {
+    set ndm_candidates [lsort [glob -nocomplain "${sc_dir}/lib/Back_End/ndm/*.ndm"]]
+    if {[llength $ndm_candidates] > 0} {
+        set ndm_lib [lindex $ndm_candidates 0]
+    } else {
+        puts stderr "\[ERROR\] No NanGate45 .ndm reference library found."
+        puts stderr "        Run: icc2_lm_shell -f scripts/create_ndm.tcl  (or set NANGATE45_NDM)"
+        exit 1
+    }
 }
 
-create_mw_lib ./${design} \
-    -technology ${sc_dir}/tech/techfile/milkyway/FreePDK45_10m.tf \
-    -mw_reference_library ${sc_dir}/lib/Back_End/mdb \
-    -open
+puts "\[ICC2\] Using tech file : ${tech_file}"
+puts "\[ICC2\] Using NDM lib   : ${ndm_lib}"
 
-set tlupmax "${sc_dir}/tech/rcxt/FreePDK45_10m_Cmax.tlup"
-set tlupmin "${sc_dir}/tech/rcxt/FreePDK45_10m_Cmin.tlup"
+if {[file exists ./${design}.nlib]} {
+    file delete -force ./${design}.nlib
+}
+
+create_lib ./${design}.nlib \
+    -technology $tech_file \
+    -ref_libs [list $ndm_lib]
+
+read_verilog -top ${design} ../syn/output/${design}.v
+link_block
+
+# Load post-synthesis SDC constraints (fallback to cons.tcl if SDC missing)
+if {[file exists ../syn/output/${design}.sdc]} {
+    read_sdc ../syn/output/${design}.sdc
+} else {
+    source ../syn/cons/cons.tcl
+}
+
+# Read TLU+ parasitic RC models and attach early/late specs
+set tlupmax  "${sc_dir}/tech/rcxt/FreePDK45_10m_Cmax.tlup"
+set tlupmin  "${sc_dir}/tech/rcxt/FreePDK45_10m_Cmin.tlup"
 set tech2itf "${sc_dir}/tech/rcxt/FreePDK45_10m.map"
-set_tlu_plus_files -max_tluplus $tlupmax \
-                   -min_tluplus $tlupmin \
-                   -tech2itf_map $tech2itf
 
-import_designs ../syn/output/${design}.v -format verilog -top ${design} -cel ${design}
-source ../syn/cons/cons.tcl
+read_parasitic_tech -name max_tlu -tlup $tlupmax -layermap $tech2itf
+read_parasitic_tech -name min_tlu -tlup $tlupmin -layermap $tech2itf
+set_parasitic_parameters -early_spec min_tlu -late_spec max_tlu
+
 set_propagated_clock [get_clocks clk]
-save_mw_cel -as ${design}_1_imported
+save_block -as ${design}_1_imported
 
 #-----------------------------------------------------------------------------
-# 2. Floorplanning (Minimize Area & Maximize Utilization — Part IV)
+# 2. Floorplanning & Pin Placement (Minimize Area & Maximize Utilization)
 #-----------------------------------------------------------------------------
-create_floorplan -core_utilization 0.70 \
-    -core_aspect_ratio 1.0 \
-    -start_first_row -flip_first_row \
-    -left_io2core 5.0 -bottom_io2core 5.0 \
-    -right_io2core 5.0 -top_io2core 5.0
-save_mw_cel -as ${design}_2_fp
+initialize_floorplan \
+    -core_utilization 0.70 \
+    -side_ratio {1 1} \
+    -core_offset {5.0 5.0 5.0 5.0} \
+    -flip_first_row true
+
+set_block_pin_constraints -self -allowed_layers {metal3 metal4}
+place_pins -self
+
+save_block -as ${design}_2_fp
 
 #-----------------------------------------------------------------------------
-# 3. Power Network Planning (Sized proportionally to compact die boundary)
+# 3. Power Network Synthesis (Rings, Mesh & Standard-Cell Rails)
 #-----------------------------------------------------------------------------
-derive_pg_connection -power_net VDD -ground_net VSS \
-    -power_pin VDD -ground_pin VSS
+create_net -power VDD
+create_net -ground VSS
+create_port -direction inout VDD
+create_port -direction inout VSS
+connect_net -net VDD [get_ports VDD]
+connect_net -net VSS [get_ports VSS]
+connect_pg_net -automatic
 
-set_fp_rail_constraints -set_ring -nets {VDD VSS} \
-    -horizontal_ring_layer { metal7 metal9 } \
-    -vertical_ring_layer   { metal8 metal10 } \
-    -ring_spacing 0.5 -ring_width 1.0 -ring_offset 0.5 \
-    -extend_strap core_ring
+create_pg_ring_pattern core_ring_pat \
+    -horizontal_layer metal7 -horizontal_width 1.0 -horizontal_spacing 0.5 \
+    -vertical_layer   metal8 -vertical_width   1.0 -vertical_spacing   0.5
 
-set_fp_rail_constraints -add_layer -layer metal10 -direction vertical   -max_strap 8 -min_strap 2 -min_width 0.8 -spacing minimum
-set_fp_rail_constraints -add_layer -layer metal9  -direction horizontal -max_strap 8 -min_strap 2 -min_width 0.8 -spacing minimum
-set_fp_rail_constraints -add_layer -layer metal8  -direction vertical   -max_strap 8 -min_strap 2 -min_width 0.8 -spacing minimum
-set_fp_rail_constraints -add_layer -layer metal7  -direction horizontal -max_strap 8 -min_strap 2 -min_width 0.8 -spacing minimum
-set_fp_rail_constraints -add_layer -layer metal6  -direction vertical   -max_strap 8 -min_strap 2 -min_width 0.8 -spacing minimum
-
-# Compute virtual power pads dynamically from die bounding box
-set die_bbox [get_attribute [current_mw_cel] bbox]
-set x0 [lindex [lindex $die_bbox 0] 0]
-set y0 [lindex [lindex $die_bbox 0] 1]
-set x1 [lindex [lindex $die_bbox 1] 0]
-set y1 [lindex [lindex $die_bbox 1] 1]
-set xm [expr {($x0 + $x1) / 2.0}]
-set ym [expr {($y0 + $y1) / 2.0}]
-
-create_fp_virtual_pad -net VDD -point [list $x0 $ym]
-create_fp_virtual_pad -net VDD -point [list $x1 $ym]
-create_fp_virtual_pad -net VSS -point [list $xm $y0]
-create_fp_virtual_pad -net VSS -point [list $xm $y1]
-
-synthesize_fp_rail -nets {VDD VSS} -synthesize_power_plan \
-    -target_voltage_drop 22 -voltage_supply 1.1 -power_budget 50 -use_pins_as_pads
-commit_fp_rail
-
-set_preroute_drc_strategy -max_layer metal6
-preroute_standard_cells -fill_empty_rows -remove_floating_pieces
-analyze_fp_rail -nets {VDD VSS} -power_budget 50 -voltage_supply 1.1 > ./report/pnr_ir_drop.rpt
-
-create_fp_placement -incremental all
-# Add tap cells if TAP cell exists in the Milkyway reference library
-if {[sizeof_collection [get_lib_cells -quiet */TAP]] > 0} {
-    add_tap_cell_array -master TAP -distance 30 -pattern stagger_every_other_row
+create_pg_mesh_pattern core_mesh_pat -layers {
+    {{vertical_layer: metal6}   {width: 0.6} {spacing: interleaving} {pitch: 6.0}}
+    {{horizontal_layer: metal7} {width: 0.6} {spacing: interleaving} {pitch: 6.0}}
 }
-save_mw_cel -as ${design}_3_power
+
+create_pg_std_cell_conn_pattern std_rail_pat -layers {metal1}
+
+set_pg_strategy core_ring_strat -core \
+    -pattern {{name: core_ring_pat} {nets: {VDD VSS}} {offset: {0.5 0.5}}} \
+    -extension {{stop: innermost_ring}}
+
+set_pg_strategy core_mesh_strat -core \
+    -pattern {{name: core_mesh_pat} {nets: {VDD VSS}}} \
+    -extension {{stop: outermost_ring}}
+
+set_pg_strategy std_rail_strat -core \
+    -pattern {{name: std_rail_pat} {nets: {VDD VSS}}}
+
+compile_pg -strategies {core_ring_strat core_mesh_strat std_rail_strat}
+
+# Add tap cells if TAP cell exists in the NDM reference library
+set tap_cells [get_lib_cells -quiet */TAP*]
+if {[sizeof_collection $tap_cells] > 0} {
+    create_tap_cells -lib_cell [index_collection $tap_cells 0] \
+        -distance 30 -pattern stagger_every_other_row
+}
+
+check_pg_drc > ./report/pnr_pg_drc.rpt
+check_pg_connectivity > ./report/pnr_pg_connectivity.rpt
+save_block -as ${design}_3_power
 
 #-----------------------------------------------------------------------------
 # 4. Placement & Physical Optimization
 #-----------------------------------------------------------------------------
-check_physical_design -stage pre_place_opt > ./report/pnr_pre_place_check.rpt
-check_physical_constraints > ./report/pnr_constraints_check.rpt
+set_app_options -name place.coarse.continue_on_missing_scandef -value true
+set_app_options -name opt.area.effort -value high
+set_app_options -name place_opt.final_place.effort -value high
 
-place_opt -area_recovery -effort high
-psynopt
+check_design -checks pre_placement_stage > ./report/pnr_pre_place_check.rpt
+place_opt
+connect_pg_net -automatic
 check_legality > ./report/pnr_place_legality.rpt
-derive_pg_connection -power_net VDD -ground_net VSS \
-    -power_pin VDD -ground_pin VSS
-save_mw_cel -as ${design}_4_placed
+save_block -as ${design}_4_placed
 
 #-----------------------------------------------------------------------------
 # 5. Clock Tree Synthesis (CTS)
 #-----------------------------------------------------------------------------
-check_physical_design -stage pre_clock_opt > ./report/pnr_pre_cts_check.rpt
-check_clock_tree
+check_design -checks pre_clock_tree_stage > ./report/pnr_pre_cts_check.rpt
 
-set_driving_cell -lib_cell BUF_X16 -pin Z [get_ports clk]
-set_clock_tree_options -clock_trees clk -target_early_delay 0.1 \
-    -target_skew 0.5 -max_capacitance 300 \
-    -max_fanout 10 -max_transition 0.3
-set_clock_tree_options -clock_trees clk -buffer_relocation true \
-    -buffer_sizing true -gate_relocation true -gate_sizing true
-set_clock_tree_references -references [get_lib_cells */CLKBUF*]
+set clk_buf_cells [get_lib_cells -quiet */CLKBUF*]
+if {[sizeof_collection $clk_buf_cells] > 0} {
+    set_lib_cell_purpose -include cts $clk_buf_cells
+}
 
-define_routing_rule my_route_rule \
+create_routing_rule clock_ndr \
     -widths   {metal3 0.14 metal4 0.28 metal5 0.28} \
     -spacings {metal3 0.14 metal4 0.28 metal5 0.28}
-set_clock_tree_options -clock_trees clk \
-    -routing_rule my_route_rule \
-    -layer_list "metal3 metal4 metal5" \
-    -use_default_routing_for_sinks 1
 
-clock_opt -only_cts -no_clock_route
-report_clock_tree -summary > ./report/pnr_cts_summary.rpt
+set_clock_routing_rules -clocks [get_clocks clk] \
+    -rules clock_ndr \
+    -min_routing_layer metal3 \
+    -max_routing_layer metal5
+
+set_clock_tree_options -clocks [get_clocks clk] -target_skew 0.5
+
+clock_opt
+connect_pg_net -automatic
+report_clock_qor -type summary > ./report/pnr_cts_summary.rpt
 report_clock_timing -type summary > ./report/pnr_cts_timing.rpt
-clock_opt -only_psyn -no_clock_route
-route_group -all_clock_nets
-derive_pg_connection -power_net VDD -ground_net VSS \
-    -power_pin VDD -ground_pin VSS
-save_mw_cel -as ${design}_5_cts
+save_block -as ${design}_5_cts
 
 #-----------------------------------------------------------------------------
 # 6. Signal Routing & Hold Fixing
 #-----------------------------------------------------------------------------
-check_physical_design -stage pre_route_opt > ./report/pnr_pre_route_check.rpt
-check_routeability > ./report/pnr_routeability.rpt
+check_design -checks pre_route_stage > ./report/pnr_pre_route_check.rpt
 
-set_delay_calculation_options -arnoldi_effort low
-set_route_options -groute_timing_driven true -groute_incremental true \
-    -track_assign_timing_driven true -same_net_notch check_and_fix
-set_si_options -route_xtalk_prevention true -delta_delay true \
-    -min_delta_delay true -static_noise true -timing_window true
-set_fix_hold [all_clocks]
-set_prefer -min [get_lib_cells "*/BUF_X2 */BUF_X1"]
-set_fix_hold_options -preferred_buffer
+set_app_options -name route.global.timing_driven -value true
+set_app_options -name route.track.timing_driven -value true
+set_app_options -name route.detail.timing_driven -value true
+set_app_options -name route.global.crosstalk_driven -value true
+set_app_options -name route.track.crosstalk_driven -value true
+set_app_options -name time.si_enable_analysis -value true
+set_app_options -name opt.common.enable_hold_fix -value true
 
-route_opt -area_recovery
-psynopt -only_hold_time -congestion
-derive_pg_connection -power_net VDD -ground_net VSS \
-    -power_pin VDD -ground_pin VSS
-save_mw_cel -as ${design}_6_routed
+set hold_bufs [get_lib_cells -quiet {*/BUF_X2 */BUF_X1}]
+if {[sizeof_collection $hold_bufs] > 0} {
+    set_lib_cell_purpose -include hold $hold_bufs
+}
+
+route_auto
+route_opt
+connect_pg_net -automatic
+save_block -as ${design}_6_routed
 
 # Report physical utilization BEFORE filler insertion (true logic utilization)
-report_design -physical > ./report/pnr_physical_pre_fill.rpt
+report_utilization > ./report/pnr_physical_pre_fill.rpt
 
 #-----------------------------------------------------------------------------
 # 7. Chip Finishing (Filler Cells & ECO Cleanup)
 #-----------------------------------------------------------------------------
-insert_stdcell_filler -cell_without_metal {FILLCELL_X32 FILLCELL_X16 FILLCELL_X8 FILLCELL_X4 FILLCELL_X2 FILLCELL_X1} \
-    -connect_to_power VDD -connect_to_ground VSS
-derive_pg_connection -power_net VDD -ground_net VSS \
-    -power_pin VDD -ground_pin VSS
-route_zrt_eco -open_net_driven true
-insert_zrt_redundant_vias
-route_zrt_detail -incremental true -initial_drc_from_input true
+create_stdcell_fillers -lib_cells {*/FILLCELL_X32 */FILLCELL_X16 */FILLCELL_X8 */FILLCELL_X4 */FILLCELL_X2 */FILLCELL_X1}
+connect_pg_net -automatic
+route_eco -open_net_driven true
+remove_stdcell_fillers_with_violation
 
 #-----------------------------------------------------------------------------
 # 8. Post-Layout Verification & Sign-Off Reports
 #-----------------------------------------------------------------------------
-verify_zrt_route > ./report/pnr_drc.rpt
-verify_lvs -ignore_floating_port -ignore_floating_net \
-    -check_open_locator -check_short_locator > ./report/pnr_lvs.rpt
-verify_pg_nets > ./report/pnr_pg_nets.rpt
+check_routes > ./report/pnr_drc.rpt
+check_lvs -open_reporting detailed -short_reporting detailed > ./report/pnr_lvs.rpt
+check_pg_drc > ./report/pnr_pg_drc_final.rpt
+check_pg_connectivity > ./report/pnr_pg_connectivity_final.rpt
 check_legality -verbose > ./report/pnr_legality.rpt
 
 report_timing -delay_type max -crosstalk_delta -max_paths 10 > ./report/pnr_timing_setup.rpt
 report_timing -delay_type min -crosstalk_delta -max_paths 10 > ./report/pnr_timing_hold.rpt
 report_qor > ./report/pnr_qor.rpt
-report_design -physical > ./report/pnr_physical_post_fill.rpt
+report_utilization > ./report/pnr_physical_post_fill.rpt
+report_design -all > ./report/pnr_design.rpt
 report_congestion > ./report/pnr_congestion.rpt
 report_power -hierarchy > ./report/pnr_power.rpt
 
-save_mw_cel -as ${design}_7_signoff_final
+save_block -as ${design}_7_signoff_final
 
 #-----------------------------------------------------------------------------
-# 9. Stream-Out GDSII, Netlists, RC Extraction (SPEF), and SDF
+# 9. Stream-Out GDSII, Netlists, Parasitics (SPEF), and SDF
 #-----------------------------------------------------------------------------
-set_write_stream_options -map_layer ${sc_dir}/tech/strmout/FreePDK45_10m_gdsout.map \
-    -output_filling fill -child_depth 20 -output_outdated_fill \
-    -output_pin {text geometry}
-write_stream -lib $design -format gds -cells $design ./output/${design}.gds
+write_gds -layer_map ${sc_dir}/tech/strmout/FreePDK45_10m_gdsout.map \
+    -hierarchy all -fill include ./output/${design}.gds
 
-define_name_rules no_case -case_insensitive
-change_names -rule no_case -hierarchy
-change_names -rule verilog -hierarchy
-set verilogout_no_tri true
-set verilogout_equation false
-write_verilog -pg -no_physical_only_cells ./output/${design}_icc.v
-write_verilog -no_physical_only_cells ./output/${design}_icc_nopg.v
+change_names -rules verilog -hierarchy
+write_verilog -include {pg_netlist} \
+    -exclude {leaf_module_declarations physical_only_cells filler_cells} \
+    ./output/${design}_icc2.v
+write_verilog \
+    -exclude {pg_objects leaf_module_declarations physical_only_cells filler_cells} \
+    ./output/${design}_icc2_nopg.v
 
-extract_rc
-write_parasitics -format SPEF -output ./output/${design}.spef
-write_sdf -version 3.0 ./output/${design}_icc.sdf
+write_parasitics -output ./output/${design}
+write_sdf -version 3.0 ./output/${design}_icc2.sdf
 
-close_mw_cel
-close_mw_lib
+save_lib
+close_blocks -force
+close_lib
 
-puts "=== Physical design complete for ${design}. Outputs in ./output/, reports in ./report/ ==="
+puts "=== ICC2 physical design complete for ${design}. Outputs in ./output/, reports in ./report/ ==="
 exit

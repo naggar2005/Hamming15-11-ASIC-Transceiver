@@ -1,5 +1,5 @@
 # Enforce Unix LF line endings across all text, HDL, script, and vector files
-# so files run cleanly on the Linux course VM (bash, make, Synopsys dc_shell/icc_shell, QuestaSim).
+# so files run cleanly on the Linux course VM (bash, make, Synopsys dc_shell/icc2_shell, QuestaSim).
 * text=auto eol=lf
 
 *.v text eol=lf
