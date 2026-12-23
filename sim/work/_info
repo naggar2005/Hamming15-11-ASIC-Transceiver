@@ -1,0 +1,207 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/ICer/Hamming15-11-ASIC-Transceiver/sim
+T_opt
+!s110 1798027086
+V5AX:?LgF>1OeNKcdN<`Ci1
+04 13 4 work tb_hamming_tx fast 0
+=1-000c2967fe8c-6b2bb74e-8b97e-33c8
+Z1 o-quiet -auto_acc_if_foreign -work work +acc
+Z2 tCvgOpt 0
+n@_opt
+Z3 OL;O;10.7c;67
+R0
+T_opt1
+!s110 1798027090
+VU1D4dmIcV:]kdTKI_RCAh3
+04 13 4 work tb_hamming_rx fast 0
+=1-000c2967fe8c-6b2bb752-3793c-33e0
+R1
+R2
+n@_opt1
+R3
+R0
+T_opt2
+!s110 1798027092
+V8Z9U8XT<5D;6im@R2<8A>1
+04 22 4 work tb_hamming_transceiver fast 0
+=1-000c2967fe8c-6b2bb754-d5dac-33f7
+R1
+R2
+n@_opt2
+R3
+vhamming_parity_gen
+Z4 !s110 1798027083
+!i10b 1
+!s100 WoE]V7cnZbU88BIc?`=Mz3
+I7@2zEYXVWAg=G7Y6cBgS:1
+Z5 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z6 w1797972682
+8../rtl/hamming_parity_gen.v
+F../rtl/hamming_parity_gen.v
+L0 1
+Z7 OL;L;10.7c;67
+r1
+!s85 0
+31
+Z8 !s108 1798027083.000000
+Z9 !s107 ../tb/tb_hamming_transceiver.v|../tb/tb_hamming_rx.v|../tb/tb_hamming_tx.v|../rtl/hamming_transceiver.v|../rtl/hamming_rx.v|../rtl/hamming_tx.v|../rtl/hamming_syndrome_chk.v|../rtl/hamming_parity_gen.v|
+Z10 !s90 -work|work|../rtl/hamming_parity_gen.v|../rtl/hamming_syndrome_chk.v|../rtl/hamming_tx.v|../rtl/hamming_rx.v|../rtl/hamming_transceiver.v|../tb/tb_hamming_tx.v|../tb/tb_hamming_rx.v|../tb/tb_hamming_transceiver.v|
+!i113 0
+Z11 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R2
+vhamming_rx
+R4
+!i10b 1
+!s100 XO8j`XMZGX==Rcm:[9JC;1
+IVL;8=SJ1]7AXlS?0eW_1[3
+R5
+R0
+R6
+8../rtl/hamming_rx.v
+F../rtl/hamming_rx.v
+L0 1
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R2
+vhamming_syndrome_chk
+R4
+!i10b 1
+!s100 =`UGSPmQ3S1dTmOL`c:Uj2
+IdHKWhWcE_OMZozHd7=35[0
+R5
+R0
+R6
+8../rtl/hamming_syndrome_chk.v
+F../rtl/hamming_syndrome_chk.v
+L0 1
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R2
+vhamming_transceiver
+R4
+!i10b 1
+!s100 @6e7BAKd04@OcX^EigAb93
+IdB;<Uj^C8;FcQ@PfbZiSj2
+R5
+R0
+R6
+8../rtl/hamming_transceiver.v
+F../rtl/hamming_transceiver.v
+L0 1
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R2
+vhamming_tx
+R4
+!i10b 1
+!s100 ?H2VS45hA;;UcS7l5JFTa2
+IoU[10df]TCCP?PHcCXSGQ2
+R5
+R0
+R6
+8../rtl/hamming_tx.v
+F../rtl/hamming_tx.v
+L0 1
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R2
+vtb_hamming_rx
+R4
+!i10b 1
+!s100 ^JM[G@KjSEVZ0;di67=6J2
+IkAW^4_FUjZH^j?k<;U?;93
+R5
+R0
+R6
+8../tb/tb_hamming_rx.v
+F../tb/tb_hamming_rx.v
+L0 3
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R2
+vtb_hamming_transceiver
+R4
+!i10b 1
+!s100 ^VP7STPBO_UaUfPUKBbcS2
+IeicC96^@UzEFiHkbd_oYf3
+R5
+R0
+w1797974486
+8../tb/tb_hamming_transceiver.v
+F../tb/tb_hamming_transceiver.v
+L0 3
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R2
+vtb_hamming_tx
+R4
+!i10b 1
+!s100 RBM;l:mKgi6?8:9LP1:N@3
+IS3^I?L8Q=a`6kcbGaP2Qi0
+R5
+R0
+R6
+8../tb/tb_hamming_tx.v
+F../tb/tb_hamming_tx.v
+L0 3
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!i113 0
+R11
+R2

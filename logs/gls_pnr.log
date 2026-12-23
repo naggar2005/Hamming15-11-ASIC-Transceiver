@@ -1,0 +1,385 @@
+Reading pref.tcl
+
+# 10.7c
+
+# do run_gls_pnr.do
+# /home/ICer/Hamming15-11-ASIC-Transceiver
+# /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+# /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Verilog/NangateOpenCellLibrary.v
+# /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf
+# 0
+# 1
+# QuestaSim-64 vmap 10.7c Lib Mapping Utility 2018.08 Aug 17 2018
+# vmap work work_gls_pnr 
+# Modifying modelsim.ini
+# work_gls_pnr/NangateOpenCellLibrary_gls.v
+[GLS] SDF contains RECREM/REMOVAL checks; compiling with +define+NTC +define+RECREM
+# QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
+# Start time: 21:12:01 on Dec 23,2026
+# vlog -work work_gls_pnr -timescale 1ns/1ps "+define+NTC" "+define+RECREM" work_gls_pnr/NangateOpenCellLibrary_gls.v /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v 
+# -- Compiling module AND2_X1
+# -- Compiling module AND2_X2
+# -- Compiling module AND2_X4
+# -- Compiling module AND3_X1
+# -- Compiling module AND3_X2
+# -- Compiling module AND3_X4
+# -- Compiling module AND4_X1
+# -- Compiling module AND4_X2
+# -- Compiling module AND4_X4
+# -- Compiling module ANTENNA_X1
+# -- Compiling module AOI211_X1
+# -- Compiling module AOI211_X2
+# -- Compiling module AOI211_X4
+# -- Compiling module AOI21_X1
+# -- Compiling module AOI21_X2
+# -- Compiling module AOI21_X4
+# -- Compiling module AOI221_X1
+# -- Compiling module AOI221_X2
+# -- Compiling module AOI221_X4
+# -- Compiling module AOI222_X1
+# -- Compiling module AOI222_X2
+# -- Compiling module AOI222_X4
+# -- Compiling module AOI22_X1
+# -- Compiling module AOI22_X2
+# -- Compiling module AOI22_X4
+# -- Compiling module BUF_X1
+# -- Compiling module BUF_X16
+# -- Compiling module BUF_X2
+# -- Compiling module BUF_X32
+# -- Compiling module BUF_X4
+# -- Compiling module BUF_X8
+# -- Compiling module CLKBUF_X1
+# -- Compiling module CLKBUF_X2
+# -- Compiling module CLKBUF_X3
+# -- Compiling UDP seq_CLKGATETST_X1
+# -- Compiling module CLKGATETST_X1
+# -- Compiling UDP seq_CLKGATETST_X2
+# -- Compiling module CLKGATETST_X2
+# -- Compiling UDP seq_CLKGATETST_X4
+# -- Compiling module CLKGATETST_X4
+# -- Compiling UDP seq_CLKGATETST_X8
+# -- Compiling module CLKGATETST_X8
+# -- Compiling UDP seq_CLKGATE_X1
+# -- Compiling module CLKGATE_X1
+# -- Compiling UDP seq_CLKGATE_X2
+# -- Compiling module CLKGATE_X2
+# -- Compiling UDP seq_CLKGATE_X4
+# -- Compiling module CLKGATE_X4
+# -- Compiling UDP seq_CLKGATE_X8
+# -- Compiling module CLKGATE_X8
+# -- Compiling UDP seq_DFFRS_X1
+# -- Compiling module DFFRS_X1
+# -- Compiling UDP seq_DFFRS_X2
+# -- Compiling module DFFRS_X2
+# -- Compiling UDP seq_DFFR_X1
+# -- Compiling module DFFR_X1
+# -- Compiling UDP seq_DFFR_X2
+# -- Compiling module DFFR_X2
+# -- Compiling UDP seq_DFFS_X1
+# -- Compiling module DFFS_X1
+# -- Compiling UDP seq_DFFS_X2
+# -- Compiling module DFFS_X2
+# -- Compiling UDP seq_DFF_X1
+# -- Compiling module DFF_X1
+# -- Compiling UDP seq_DFF_X2
+# -- Compiling module DFF_X2
+# -- Compiling UDP seq_DLH_X1
+# -- Compiling module DLH_X1
+# -- Compiling UDP seq_DLH_X2
+# -- Compiling module DLH_X2
+# -- Compiling UDP seq_DLL_X1
+# -- Compiling module DLL_X1
+# -- Compiling UDP seq_DLL_X2
+# -- Compiling module DLL_X2
+# -- Compiling module FA_X1
+# -- Compiling module FILLCELL_X1
+# -- Compiling module FILLCELL_X2
+# -- Compiling module FILLCELL_X4
+# -- Compiling module FILLCELL_X8
+# -- Compiling module FILLCELL_X16
+# -- Compiling module FILLCELL_X32
+# -- Compiling module HA_X1
+# -- Compiling module INV_X1
+# -- Compiling module INV_X16
+# -- Compiling module INV_X2
+# -- Compiling module INV_X32
+# -- Compiling module INV_X4
+# -- Compiling module INV_X8
+# -- Compiling module LOGIC0_X1
+# -- Compiling module LOGIC1_X1
+# -- Compiling module MUX2_X1
+# -- Compiling module MUX2_X2
+# -- Compiling module NAND2_X1
+# -- Compiling module NAND2_X2
+# -- Compiling module NAND2_X4
+# -- Compiling module NAND3_X1
+# -- Compiling module NAND3_X2
+# -- Compiling module NAND3_X4
+# -- Compiling module NAND4_X1
+# -- Compiling module NAND4_X2
+# -- Compiling module NAND4_X4
+# -- Compiling module NOR2_X1
+# -- Compiling module NOR2_X2
+# -- Compiling module NOR2_X4
+# -- Compiling module NOR3_X1
+# -- Compiling module NOR3_X2
+# -- Compiling module NOR3_X4
+# -- Compiling module NOR4_X1
+# -- Compiling module NOR4_X2
+# -- Compiling module NOR4_X4
+# -- Compiling module OAI211_X1
+# -- Compiling module OAI211_X2
+# -- Compiling module OAI211_X4
+# -- Compiling module OAI21_X1
+# -- Compiling module OAI21_X2
+# -- Compiling module OAI21_X4
+# -- Compiling module OAI221_X1
+# -- Compiling module OAI221_X2
+# -- Compiling module OAI221_X4
+# -- Compiling module OAI222_X1
+# -- Compiling module OAI222_X2
+# -- Compiling module OAI222_X4
+# -- Compiling module OAI22_X1
+# -- Compiling module OAI22_X2
+# -- Compiling module OAI22_X4
+# -- Compiling module OAI33_X1
+# -- Compiling module OR2_X1
+# -- Compiling module OR2_X2
+# -- Compiling module OR2_X4
+# -- Compiling module OR3_X1
+# -- Compiling module OR3_X2
+# -- Compiling module OR3_X4
+# -- Compiling module OR4_X1
+# -- Compiling module OR4_X2
+# -- Compiling module OR4_X4
+# -- Compiling UDP seq_SDFFRS_X1
+# -- Compiling module SDFFRS_X1
+# -- Compiling UDP seq_SDFFRS_X2
+# -- Compiling module SDFFRS_X2
+# -- Compiling UDP seq_SDFFR_X1
+# -- Compiling module SDFFR_X1
+# -- Compiling UDP seq_SDFFR_X2
+# -- Compiling module SDFFR_X2
+# -- Compiling UDP seq_SDFFS_X1
+# -- Compiling module SDFFS_X1
+# -- Compiling UDP seq_SDFFS_X2
+# -- Compiling module SDFFS_X2
+# -- Compiling UDP seq_SDFF_X1
+# -- Compiling module SDFF_X1
+# -- Compiling UDP seq_SDFF_X2
+# -- Compiling module SDFF_X2
+# -- Compiling module TBUF_X1
+# -- Compiling module TBUF_X16
+# -- Compiling module TBUF_X2
+# -- Compiling module TBUF_X4
+# -- Compiling module TBUF_X8
+# -- Compiling module TINV_X1
+# -- Compiling UDP seq_TLAT_X1
+# -- Compiling module TLAT_X1
+# -- Compiling module XNOR2_X1
+# -- Compiling module XNOR2_X2
+# -- Compiling module XOR2_X1
+# -- Compiling module XOR2_X2
+# -- Compiling UDP ng_xbuf
+# -- Compiling module hamming_parity_gen_1
+# -- Compiling module hamming_syndrome_chk
+# -- Compiling module hamming_rx
+# -- Compiling module hamming_parity_gen_0
+# -- Compiling module hamming_tx
+# -- Compiling module hamming_transceiver
+# -- Compiling module tb_hamming_transceiver
+# 
+# Top level modules:
+# 	AND2_X2
+# 	AND2_X4
+# 	AND3_X1
+# 	AND3_X2
+# 	AND3_X4
+# 	AND4_X1
+# 	AND4_X2
+# 	AND4_X4
+# 	ANTENNA_X1
+# 	AOI211_X1
+# 	AOI211_X2
+# 	AOI211_X4
+# 	AOI21_X1
+# 	AOI21_X2
+# 	AOI21_X4
+# 	AOI221_X1
+# 	AOI221_X2
+# 	AOI221_X4
+# 	AOI222_X1
+# 	AOI222_X2
+# 	AOI222_X4
+# 	AOI22_X1
+# 	AOI22_X2
+# 	AOI22_X4
+# 	BUF_X1
+# 	BUF_X16
+# 	BUF_X2
+# 	BUF_X32
+# 	BUF_X4
+# 	BUF_X8
+# 	CLKBUF_X1
+# 	CLKBUF_X2
+# 	CLKBUF_X3
+# 	CLKGATETST_X1
+# 	CLKGATETST_X2
+# 	CLKGATETST_X4
+# 	CLKGATETST_X8
+# 	CLKGATE_X1
+# 	CLKGATE_X2
+# 	CLKGATE_X4
+# 	CLKGATE_X8
+# 	DFFRS_X1
+# 	DFFRS_X2
+# 	DFFR_X2
+# 	DFFS_X1
+# 	DFFS_X2
+# 	DFF_X1
+# 	DFF_X2
+# 	DLH_X1
+# 	DLH_X2
+# 	DLL_X1
+# 	DLL_X2
+# 	FA_X1
+# 	FILLCELL_X1
+# 	FILLCELL_X2
+# 	FILLCELL_X4
+# 	FILLCELL_X8
+# 	FILLCELL_X16
+# 	FILLCELL_X32
+# 	HA_X1
+# 	INV_X16
+# 	INV_X2
+# 	INV_X32
+# 	INV_X4
+# 	INV_X8
+# 	LOGIC0_X1
+# 	LOGIC1_X1
+# 	MUX2_X1
+# 	MUX2_X2
+# 	NAND2_X2
+# 	NAND2_X4
+# 	NAND3_X2
+# 	NAND3_X4
+# 	NAND4_X1
+# 	NAND4_X2
+# 	NAND4_X4
+# 	NOR2_X2
+# 	NOR2_X4
+# 	NOR3_X2
+# 	NOR3_X4
+# 	NOR4_X2
+# 	NOR4_X4
+# 	OAI211_X1
+# 	OAI211_X2
+# 	OAI211_X4
+# 	OAI21_X2
+# 	OAI21_X4
+# 	OAI221_X1
+# 	OAI221_X2
+# 	OAI221_X4
+# 	OAI222_X1
+# 	OAI222_X2
+# 	OAI222_X4
+# 	OAI22_X2
+# 	OAI22_X4
+# 	OAI33_X1
+# 	OR2_X1
+# 	OR2_X2
+# 	OR2_X4
+# 	OR3_X1
+# 	OR3_X2
+# 	OR3_X4
+# 	OR4_X2
+# 	OR4_X4
+# 	SDFFRS_X1
+# 	SDFFRS_X2
+# 	SDFFR_X1
+# 	SDFFR_X2
+# 	SDFFS_X1
+# 	SDFFS_X2
+# 	SDFF_X1
+# 	SDFF_X2
+# 	TBUF_X1
+# 	TBUF_X16
+# 	TBUF_X2
+# 	TBUF_X4
+# 	TBUF_X8
+# 	TINV_X1
+# 	TLAT_X1
+# 	XNOR2_X2
+# 	XOR2_X2
+# 	tb_hamming_transceiver
+# End time: 21:12:01 on Dec 23,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -voptargs=""+acc"" -l logs/sim_gls_pnr.log -t 1ps -sdfmax "/tb_hamming_transceiver/dut=/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf" work_gls_pnr.tb_hamming_transceiver 
+# Start time: 21:12:21 on Dec 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_hamming_transceiver(fast)
+# Loading work.hamming_transceiver(fast)
+# Loading work.hamming_tx(fast)
+# Loading work.hamming_parity_gen_0(fast)
+# Loading work.XOR2_X1(fast)
+# Loading work.XNOR2_X1(fast)
+# Loading work.DFFR_X1(fast)
+# Loading work.INV_X1(fast)
+# Loading work.NAND2_X1(fast)
+# Loading work.AND2_X1(fast)
+# Loading work.OAI21_X1(fast)
+# Loading work.NOR2_X1(fast)
+# Loading work.OAI22_X1(fast)
+# Loading work.hamming_rx(fast)
+# Loading work.hamming_syndrome_chk(fast)
+# Loading work.hamming_parity_gen_1(fast)
+# Loading work.OR4_X1(fast)
+# Loading work.NAND3_X1(fast)
+# Loading work.NOR4_X1(fast)
+# Loading work.NOR3_X1(fast)
+# Loading instances from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf
+# Loading timing data from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_hamming_transceiver File: /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v
+# ============================================================
+#   Starting tb_hamming_transceiver
+# ============================================================
+#   [PASS] RESET_VALUES                       | tx_busy=0 tx_link=0000 rx_v=0 rx_e=0 rx_d=000
+# 
+# --- Phase 1: Directed Test Suite ---
+#   [PASS] 1_CLEAN_PACKET_0x3A5               | TX=(7ebe,3a5b) | W0(v=1,e=0) W1(v=1,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_DATA_BIT10          | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_PARITY_BIT0         | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 3_PAY_1BIT_ERR_DATA_BIT4           | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cd)
+#   [PASS] 3_PAY_1BIT_ERR_PARITY_BIT3         | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cc)
+#   [PASS] 4_HDR_2BIT_ERR_BITS_0_14           | TX=(7ebe,4b21) | W0(v=0,e=1) W1(v=0,e=0,d=2cc)
+#   [PASS] 4_PAY_2BIT_ERR_BITS_2_9            | TX=(7ebe,4b21) | W0(v=1,e=0) W1(v=0,e=1,d=492)
+#   [PASS] 5_PAYLOAD_EQ_HDR_NO_FALSE_TRIG     | TX=(7ebe,7ebe) | W0(v=1,e=0) W1(v=1,e=0,d=7eb)
+#   [PASS] 5b_POST_PAYLOAD_EQ_HDR_SILENT      | rx_valid=0 rx_error=0 tx_busy=0
+#   [PASS] 6_RECOVERY_CLEAN_0x7FF             | TX=(7ebe,7fff) | W0(v=1,e=0) W1(v=1,e=0,d=7ff)
+#   [PASS] 7_BACK_TO_BACK_PACKETS             | Pkt1=0x111, Pkt2=0x222 received cleanly
+# 
+# --- Phase 2: Automated Verification vs 300 MATLAB Golden Vectors ---
+#   Golden vectors tested : 300
+#   Golden vector errors  : 0
+# ------------------------------------------------------------
+#   tb_hamming_transceiver COMPLETE: directed_errors=0, golden_errors=0, total_errors=0
+# ============================================================
+# ** Note: $finish    : /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v(308)
+#    Time: 12470 ns  Iteration: 1  Instance: /tb_hamming_transceiver
+# End time: 21:12:22 on Dec 23,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

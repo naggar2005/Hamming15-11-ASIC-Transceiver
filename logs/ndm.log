@@ -1,0 +1,233 @@
+
+                      IC Compiler II Library Manager (TM)
+
+             Version O-2018.06-SP1 for linux64 - Jul 17, 2018 -SLE
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+#-----------------------------------------------------------------------------
+# File        : pnr/scripts/create_ndm.tcl
+# Description : Synopsys IC Compiler II Library Manager (icc2_lm_shell) script
+#               to build the NanGate45 NDM reference library when a pre-built
+#               .ndm library is not already present on the course VM.
+# Run from pnr/ directory: icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log
+#-----------------------------------------------------------------------------
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+file mkdir ${proj_dir}/pnr/ndm ${proj_dir}/pnr/report
+set tech_file      "${sc_dir}/tech/techfile/milkyway/FreePDK45_10m.tf"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/techfile/milkyway/FreePDK45_10m.tf
+set icc2_tech_file "${proj_dir}/pnr/ndm/FreePDK45_10m_icc2.tf"
+/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/ndm/FreePDK45_10m_icc2.tf
+set db_dir         "${sc_dir}/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set lef_file       "${sc_dir}/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef
+set out_ndm        "${proj_dir}/pnr/ndm/nangate45.ndm"
+/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/ndm/nangate45.ndm
+proc prepare_icc2_techfile {src_tf dst_tf} {
+    set lbrace [format %c 123]
+    set rbrace [format %c 125]
+
+    set fp [open $src_tf r]
+    set raw [read $fp]
+    close $fp
+
+    set has_color_60 [regexp -line {^\s*Color\s+60([^0-9]|$)} $raw]
+    set lines [split [string map {"\r\n" "\n" "\r" "\n"} $raw] "\n"]
+    set out_lines [list]
+    set depth 0
+    set in_color_59 0
+    set inserted_color_60 0
+
+    foreach line $lines {
+        set stripped [regsub {#.*$} $line ""]
+        if {$depth > 0 && [regexp {^\s*(Technology|Color|Stipple|Tile|Layer|ContactCode|DesignRule|DensityRule|PRRule)([^A-Za-z0-9_]|$)} $stripped]} {
+            while {$depth > 0} {
+                lappend out_lines $rbrace
+                incr depth -1
+            }
+        }
+
+        if {!$has_color_60 && [regexp {^\s*Color\s+59([^0-9]|$)} $stripped]} {
+            set in_color_59 1
+        }
+
+        lappend out_lines $line
+
+        set opens  [expr {[llength [split $stripped $lbrace]] - 1}]
+        set closes [expr {[llength [split $stripped $rbrace]] - 1}]
+        set depth  [expr {$depth + $opens - $closes}]
+        if {$depth < 0} {
+            set depth 0
+        }
+
+        if {$in_color_59 && !$inserted_color_60 && $depth == 0} {
+            lappend out_lines ""
+            lappend out_lines "Color\t\t60 $lbrace"
+            lappend out_lines "\t\tname\t\t\t\t= \"60\""
+            lappend out_lines "\t\trgbDefined\t\t\t= 1"
+            lappend out_lines "\t\tredIntensity\t\t\t= 255"
+            lappend out_lines "\t\tgreenIntensity\t\t\t= 200"
+            lappend out_lines "\t\tblueIntensity\t\t\t= 150"
+            lappend out_lines $rbrace
+            set in_color_59 0
+            set inserted_color_60 1
+        }
+    }
+
+    while {$depth > 0} {
+        lappend out_lines $rbrace
+        incr depth -1
+    }
+
+    file mkdir [file dirname $dst_tf]
+    set out_fp [open $dst_tf w]
+    fconfigure $out_fp -translation lf
+    puts -nonewline $out_fp [join $out_lines "\n"]
+    close $out_fp
+    return $dst_tf
+}
+prepare_icc2_techfile $tech_file $icc2_tech_file
+/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/ndm/FreePDK45_10m_icc2.tf
+if {![file exists $lef_file]} {
+    set fallback_lef "${sc_dir}/lib/Back_End/lef/NangateOpenCellLibrary.lef"
+    if {[file exists $fallback_lef]} {
+        set lef_file $fallback_lef
+    } else {
+        set lef_candidates [lsort [glob -nocomplain "${sc_dir}/lib/Back_End/lef/*.lef"]]
+        if {[llength $lef_candidates] > 0} {
+            set lef_file [lindex $lef_candidates 0]
+        }
+    }
+}
+set db_files [lsort [glob -nocomplain "${db_dir}/NangateOpenCellLibrary_*.db"]]
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db
+if {[llength $db_files] == 0} {
+    set db_files [list         "${db_dir}/NangateOpenCellLibrary_ff1p25v0c.db"         "${db_dir}/NangateOpenCellLibrary_ff1p25vn40c.db"         "${db_dir}/NangateOpenCellLibrary_ss0p95v125c.db"         "${db_dir}/NangateOpenCellLibrary_ss0p95vn40c.db"         "${db_dir}/NangateOpenCellLibrary_tt1p1v25c.db"     ]
+}
+puts "\[NDM\] Source techfile : ${tech_file}"
+[NDM] Source techfile : /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/techfile/milkyway/FreePDK45_10m.tf
+puts "\[NDM\] ICC2 techfile   : ${icc2_tech_file}"
+[NDM] ICC2 techfile   : /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/ndm/FreePDK45_10m_icc2.tf
+puts "\[NDM\] LEF file        : ${lef_file}"
+[NDM] LEF file        : /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef
+puts "\[NDM\] DB files        : ${db_files}"
+[NDM] DB files        : /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db
+# Create library workspace and load timing + physical views
+create_workspace nangate45 -flow normal -technology $icc2_tech_file
+Warning: FreePDK45_10m_icc2.tf line 1103, ContactCode 'VIA45' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_icc2.tf line 1120, ContactCode 'VIA56' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_icc2.tf line 1154, ContactCode 'VIA78' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_icc2.tf line 1171, ContactCode 'VIA89' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_icc2.tf line 1188, ContactCode 'VIA910' has undefined or zero-enclosures. (TECH-250)
+Information: Loading technology file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/ndm/FreePDK45_10m_icc2.tf' (FILE-007)
+... created workspace nangate45
+set_attribute [get_site_defs unit] is_default true
+{unit}
+set_attribute [get_site_defs unit] symmetry Y
+{unit}
+set_attribute [get_layers {metal1 metal3 metal5 metal7 metal9}] routing_direction horizontal
+{metal1 metal3 metal5 metal7 metal9}
+set_attribute [get_layers {metal2 metal4 metal6 metal8 metal10}] routing_direction vertical
+{metal2 metal4 metal6 metal8 metal10}
+foreach db $db_files {
+    read_db $db
+}
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db' (FILE-007)
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db' (FILE-007)
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db' (FILE-007)
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db' (FILE-007)
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db' (FILE-007)
+read_lef -convert_sites {{FreePDK45_38x28_10R_NP_162NW_34O unit}} $lef_file
+warning: To preserve converted LEF cell site, please also specify “-preserve_lef_cell_site” or tool will match the cell site automatically.
+Information: The default value of lib.workspace.library_developer_mode will be 'true' in future release. (LMUI-054)
+Information: Loading LEF file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef' (FILE-007)
+Information: Read LEF into a new library 'NangateOpenCellLibrary.macro'. (LEFR-022)
+{NangateOpenCellLibrary.macro}
+check_workspace
+Checking libraries...
+Using NangateOpenCellLibrary_ff1p25v0c as the base library.
+Information: Combined 134 physical designs:134 with a design view (44 had ports reordered); (LM-034)
+Information: Skipped 1 physical design (LM-052)
+... creating frames for nangate45
+Warning: Block AND2_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND2_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND3_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND3_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND3_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND4_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND4_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND4_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AOI222_X4.frame has a very large regular routing blockage RB_3 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block BUF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block BUF_X16.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block BUF_X32.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block CLKBUF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block CLKGATE_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block CLKGATE_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block DFFS_X1.frame has a very large regular routing blockage RB_3 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block DFFS_X2.frame has a very large regular routing blockage RB_4 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block DFF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block FA_X1.frame has a very large regular routing blockage RB_3 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: There is no via region created in block 'FILLCELL_X1.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X2.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X4.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X8.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X16.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X32.frame'. Please check your design and settings. (FRAM-069)
+Warning: Block MUX2_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block MUX2_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block MUX2_X2.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OAI221_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OAI222_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR2_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR2_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR3_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR3_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR3_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR4_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR4_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR4_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block SDFFS_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X1.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X8.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X16.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X16.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TINV_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+... created 134 frames
+
+Workspace check succeeded!
+# Commit unified NDM reference library for icc2_shell
+commit_workspace -force -output $out_ndm
+... wrote /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/ndm/nangate45.ndm
+... removing library 'NangateOpenCellLibrary_ff1p25v0c'
+... removing library 'NangateOpenCellLibrary_ff1p25vn40c'
+... removing library 'NangateOpenCellLibrary_ss0p95v125c'
+... removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+... removing library 'NangateOpenCellLibrary_tt1p1v25c'
+... removing library 'NangateOpenCellLibrary.macro'
+... lib workspace removed!
+puts "=== ICC2 NDM reference library generated: ${out_ndm} ==="
+=== ICC2 NDM reference library generated: /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/ndm/nangate45.ndm ===
+exit
+Maximum memory usage for this session: 197.84 MB
+CPU usage for this session:      9 seconds (  0.00 hours)
+Elapsed time for this session:     13 seconds (  0.00 hours)
+Thank you for using IC Compiler II Library Manager.

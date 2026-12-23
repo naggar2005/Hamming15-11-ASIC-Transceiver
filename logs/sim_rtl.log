@@ -1,0 +1,151 @@
+QuestaSim-64 vmap 10.7c Lib Mapping Utility 2018.08 Aug 17 2018
+vmap work work 
+Modifying modelsim.ini
+QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
+Start time: 19:58:03 on Dec 23,2026
+vlog -work work ../rtl/hamming_parity_gen.v ../rtl/hamming_syndrome_chk.v ../rtl/hamming_tx.v ../rtl/hamming_rx.v ../rtl/hamming_transceiver.v ../tb/tb_hamming_tx.v ../tb/tb_hamming_rx.v ../tb/tb_hamming_transceiver.v 
+-- Compiling module hamming_parity_gen
+-- Compiling module hamming_syndrome_chk
+-- Compiling module hamming_tx
+-- Compiling module hamming_rx
+-- Compiling module hamming_transceiver
+-- Compiling module tb_hamming_tx
+-- Compiling module tb_hamming_rx
+-- Compiling module tb_hamming_transceiver
+
+Top level modules:
+	tb_hamming_tx
+	tb_hamming_rx
+	tb_hamming_transceiver
+End time: 19:58:03 on Dec 23,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 10.7c
+
+# vsim -c -voptargs="+acc" -l logs/sim_tx.log work.tb_hamming_tx -do "run -all; quit -f" 
+# Start time: 19:58:06 on Dec 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "hamming_tx(fast)".
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_hamming_tx(fast)
+# Loading work.hamming_tx(fast)
+# Loading work.hamming_parity_gen(fast)
+# run -all
+# ============================================================
+#   Starting tb_hamming_tx
+# ============================================================
+#   Running exhaustive 2048-word parity encoding check...
+# ------------------------------------------------------------
+#   tb_hamming_tx COMPLETE: 4127 checks, 0 errors
+# ============================================================
+# ** Note: $finish    : ../tb/tb_hamming_tx.v(166)
+#    Time: 61850 ns  Iteration: 1  Instance: /tb_hamming_tx
+# End time: 19:58:07 on Dec 23,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 10.7c
+
+# vsim -c -voptargs="+acc" -l logs/sim_rx.log work.tb_hamming_rx -do "run -all; quit -f" 
+# Start time: 19:58:10 on Dec 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_hamming_rx(fast)
+# Loading work.hamming_rx(fast)
+# Loading work.hamming_syndrome_chk(fast)
+# Loading work.hamming_parity_gen(fast)
+# run -all
+# ============================================================
+#   Starting tb_hamming_rx
+# ============================================================
+# ------------------------------------------------------------
+#   tb_hamming_rx COMPLETE: 746 checks, 0 errors
+# ============================================================
+# ** Note: $finish    : ../tb/tb_hamming_rx.v(182)
+#    Time: 9940 ns  Iteration: 1  Instance: /tb_hamming_rx
+# End time: 19:58:11 on Dec 23,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+Reading pref.tcl
+
+# 10.7c
+
+# vsim -c -voptargs="+acc" -l logs/sim_transceiver.log work.tb_hamming_transceiver -do "run -all; quit -f" 
+# Start time: 19:58:12 on Dec 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "hamming_tx(fast)".
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_hamming_transceiver(fast)
+# Loading work.hamming_transceiver(fast)
+# Loading work.hamming_tx(fast)
+# Loading work.hamming_parity_gen(fast)
+# Loading work.hamming_rx(fast)
+# Loading work.hamming_syndrome_chk(fast)
+# run -all
+# ============================================================
+#   Starting tb_hamming_transceiver
+# ============================================================
+#   [PASS] RESET_VALUES                       | tx_busy=0 tx_link=0000 rx_v=0 rx_e=0 rx_d=000
+# 
+# --- Phase 1: Directed Test Suite ---
+#   [PASS] 1_CLEAN_PACKET_0x3A5               | TX=(7ebe,3a5b) | W0(v=1,e=0) W1(v=1,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_DATA_BIT10          | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_PARITY_BIT0         | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 3_PAY_1BIT_ERR_DATA_BIT4           | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cd)
+#   [PASS] 3_PAY_1BIT_ERR_PARITY_BIT3         | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cc)
+#   [PASS] 4_HDR_2BIT_ERR_BITS_0_14           | TX=(7ebe,4b21) | W0(v=0,e=1) W1(v=0,e=0,d=2cc)
+#   [PASS] 4_PAY_2BIT_ERR_BITS_2_9            | TX=(7ebe,4b21) | W0(v=1,e=0) W1(v=0,e=1,d=492)
+#   [PASS] 5_PAYLOAD_EQ_HDR_NO_FALSE_TRIG     | TX=(7ebe,7ebe) | W0(v=1,e=0) W1(v=1,e=0,d=7eb)
+#   [PASS] 5b_POST_PAYLOAD_EQ_HDR_SILENT      | rx_valid=0 rx_error=0 tx_busy=0
+#   [PASS] 6_RECOVERY_CLEAN_0x7FF             | TX=(7ebe,7fff) | W0(v=1,e=0) W1(v=1,e=0,d=7ff)
+#   [PASS] 7_BACK_TO_BACK_PACKETS             | Pkt1=0x111, Pkt2=0x222 received cleanly
+# 
+# --- Phase 2: Automated Verification vs 300 MATLAB Golden Vectors ---
+#   Golden vectors tested : 300
+#   Golden vector errors  : 0
+# ------------------------------------------------------------
+#   tb_hamming_transceiver COMPLETE: directed_errors=0, golden_errors=0, total_errors=0
+# ============================================================
+# ** Note: $finish    : ../tb/tb_hamming_transceiver.v(308)
+#    Time: 12470 ns  Iteration: 1  Instance: /tb_hamming_transceiver
+# End time: 19:58:13 on Dec 23,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
