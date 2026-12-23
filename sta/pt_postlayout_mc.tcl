@@ -22,9 +22,12 @@ if {[info exists ::env(NANGATE45_DIR)]} {
 set lib_dir "${sc_dir}/lib/Front_End/Liberty/NLDM"
 file mkdir ${proj_dir}/sta/report
 
-set db_files [lsort [glob -nocomplain -tails -directory $lib_dir "*.db"]]
+set db_files [lsort [glob -nocomplain -tails -directory $lib_dir "NangateOpenCellLibrary_*.db"]]
 if {[llength $db_files] == 0} {
     set db_files [list \
+        "NangateOpenCellLibrary_ff1p25v0c.db" \
+        "NangateOpenCellLibrary_ff1p25vn40c.db" \
+        "NangateOpenCellLibrary_ss0p95v125c.db" \
         "NangateOpenCellLibrary_ss0p95vn40c.db" \
         "NangateOpenCellLibrary_tt1p1v25c.db" \
     ]

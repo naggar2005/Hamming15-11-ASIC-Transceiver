@@ -20,30 +20,93 @@ if {[info exists ::env(NANGATE45_DIR)]} {
     set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
 }
 
-file mkdir ${proj_dir}/pnr/report ${proj_dir}/pnr/output
+file mkdir ${proj_dir}/pnr/ndm ${proj_dir}/pnr/report ${proj_dir}/pnr/output
 
 #-----------------------------------------------------------------------------
 # 1. Design Setup, NDM Library Creation & Parasitic Tech Setup
 #-----------------------------------------------------------------------------
-set tech_file "${sc_dir}/tech/techfile/milkyway/FreePDK45_10m.tf"
+set tech_file      "${sc_dir}/tech/techfile/milkyway/FreePDK45_10m.tf"
+set icc2_tech_file "${proj_dir}/pnr/ndm/FreePDK45_10m_icc2.tf"
 
-# Locate NDM reference library (env override -> local build -> PDK directory)
+proc prepare_icc2_techfile {src_tf dst_tf} {
+    set lbrace [format %c 123]
+    set rbrace [format %c 125]
+
+    set fp [open $src_tf r]
+    set raw [read $fp]
+    close $fp
+
+    set has_color_60 [regexp -line {^\s*Color\s+60([^0-9]|$)} $raw]
+    set lines [split [string map {"\r\n" "\n" "\r" "\n"} $raw] "\n"]
+    set out_lines [list]
+    set depth 0
+    set in_color_59 0
+    set inserted_color_60 0
+
+    foreach line $lines {
+        set stripped [regsub {#.*$} $line ""]
+        if {$depth > 0 && [regexp {^\s*(Technology|Color|Stipple|Tile|Layer|ContactCode|DesignRule|DensityRule|PRRule)([^A-Za-z0-9_]|$)} $stripped]} {
+            while {$depth > 0} {
+                lappend out_lines $rbrace
+                incr depth -1
+            }
+        }
+
+        if {!$has_color_60 && [regexp {^\s*Color\s+59([^0-9]|$)} $stripped]} {
+            set in_color_59 1
+        }
+
+        lappend out_lines $line
+
+        set opens  [expr {[llength [split $stripped $lbrace]] - 1}]
+        set closes [expr {[llength [split $stripped $rbrace]] - 1}]
+        set depth  [expr {$depth + $opens - $closes}]
+        if {$depth < 0} {
+            set depth 0
+        }
+
+        if {$in_color_59 && !$inserted_color_60 && $depth == 0} {
+            lappend out_lines ""
+            lappend out_lines "Color\t\t60 $lbrace"
+            lappend out_lines "\t\tname\t\t\t\t= \"60\""
+            lappend out_lines "\t\trgbDefined\t\t\t= 1"
+            lappend out_lines "\t\tredIntensity\t\t\t= 255"
+            lappend out_lines "\t\tgreenIntensity\t\t\t= 200"
+            lappend out_lines "\t\tblueIntensity\t\t\t= 150"
+            lappend out_lines $rbrace
+            set in_color_59 0
+            set inserted_color_60 1
+        }
+    }
+
+    while {$depth > 0} {
+        lappend out_lines $rbrace
+        incr depth -1
+    }
+
+    file mkdir [file dirname $dst_tf]
+    set out_fp [open $dst_tf w]
+    fconfigure $out_fp -translation lf
+    puts -nonewline $out_fp [join $out_lines "\n"]
+    close $out_fp
+    return $dst_tf
+}
+
+prepare_icc2_techfile $tech_file $icc2_tech_file
+
+# Locate NDM reference library (env override -> local build)
 if {[info exists ::env(NANGATE45_NDM)] && [file exists $::env(NANGATE45_NDM)]} {
     set ndm_lib $::env(NANGATE45_NDM)
 } elseif {[file exists ${proj_dir}/pnr/ndm/nangate45.ndm]} {
     set ndm_lib "${proj_dir}/pnr/ndm/nangate45.ndm"
 } else {
-    set ndm_candidates [lsort [glob -nocomplain "${sc_dir}/lib/Back_End/ndm/*.ndm"]]
-    if {[llength $ndm_candidates] > 0} {
-        set ndm_lib [lindex $ndm_candidates 0]
-    } else {
-        puts stderr "\[ERROR\] No NanGate45 .ndm reference library found."
-        puts stderr "        Run: icc2_lm_shell -f scripts/create_ndm.tcl  (or set NANGATE45_NDM)"
-        exit 1
-    }
+    puts stderr "\[ERROR\] No NanGate45 .ndm reference library found at ${proj_dir}/pnr/ndm/nangate45.ndm."
+    puts stderr "        Run: make ndm  (or: icc2_lm_shell -f scripts/create_ndm.tcl), or set NANGATE45_NDM."
+    exit 1
 }
 
-puts "\[ICC2\] Using tech file : ${tech_file}"
+puts "\[ICC2\] Source techfile : ${tech_file}"
+puts "\[ICC2\] ICC2 techfile   : ${icc2_tech_file}"
 puts "\[ICC2\] Using NDM lib   : ${ndm_lib}"
 
 if {[file exists ${proj_dir}/pnr/${design}.nlib]} {
@@ -51,11 +114,30 @@ if {[file exists ${proj_dir}/pnr/${design}.nlib]} {
 }
 
 create_lib ${proj_dir}/pnr/${design}.nlib \
-    -technology $tech_file \
+    -technology $icc2_tech_file \
     -ref_libs [list $ndm_lib]
+
+set_attribute [get_site_defs unit] is_default true
+set_attribute [get_site_defs unit] symmetry Y
+set_attribute [get_layers {metal1 metal3 metal5 metal7 metal9}] routing_direction horizontal
+set_attribute [get_layers {metal2 metal4 metal6 metal8 metal10}] routing_direction vertical
 
 read_verilog -top ${design} ${proj_dir}/syn/output/${design}.v
 link_block
+
+# Create power/ground nets and pin PVT operating point to ss0p95vn40c
+create_net -power VDD
+create_net -ground VSS
+create_port -direction inout VDD
+create_port -direction inout VSS
+connect_net -net VDD [get_ports VDD]
+connect_net -net VSS [get_ports VSS]
+connect_pg_net -automatic
+
+set_process_number 1.00
+set_temperature -40.0
+set_voltage 0.95 -object_list [get_nets VDD]
+set_voltage 0.00 -object_list [get_nets VSS]
 
 # Load post-synthesis SDC constraints (fallback to cons.tcl if SDC missing)
 if {[file exists ${proj_dir}/syn/output/${design}.sdc]} {
@@ -93,12 +175,6 @@ save_block -as ${design}_2_fp
 #-----------------------------------------------------------------------------
 # 3. Power Network Synthesis (Rings, Mesh & Standard-Cell Rails)
 #-----------------------------------------------------------------------------
-create_net -power VDD
-create_net -ground VSS
-create_port -direction inout VDD
-create_port -direction inout VSS
-connect_net -net VDD [get_ports VDD]
-connect_net -net VSS [get_ports VSS]
 connect_pg_net -automatic
 
 create_pg_ring_pattern core_ring_pat \
@@ -110,7 +186,7 @@ create_pg_mesh_pattern core_mesh_pat -layers {
     {{horizontal_layer: metal7} {width: 0.6} {spacing: interleaving} {pitch: 6.0}}
 }
 
-create_pg_std_cell_conn_pattern std_rail_pat -layers {metal1}
+create_pg_std_cell_conn_pattern std_rail_pat -layers {metal1} -rail_width 0.17
 
 set_pg_strategy core_ring_strat -core \
     -pattern {{name: core_ring_pat} {nets: {VDD VSS}} {offset: {0.5 0.5}}} \
@@ -232,8 +308,15 @@ save_block -as ${design}_7_signoff_final
 #-----------------------------------------------------------------------------
 # 9. Stream-Out GDSII, Netlists, Parasitics (SPEF), and SDF
 #-----------------------------------------------------------------------------
-write_gds -layer_map ${sc_dir}/tech/strmout/FreePDK45_10m_gdsout.map \
-    -hierarchy all -fill include ${proj_dir}/pnr/output/${design}.gds
+set stdcell_gds "${sc_dir}/lib/Back_End/gds/NangateOpenCellLibrary.gds"
+if {[file exists $stdcell_gds]} {
+    write_gds -layer_map ${sc_dir}/tech/strmout/FreePDK45_10m_gdsout.map \
+        -merge_files [list $stdcell_gds] \
+        -hierarchy all -fill include ${proj_dir}/pnr/output/${design}.gds
+} else {
+    write_gds -layer_map ${sc_dir}/tech/strmout/FreePDK45_10m_gdsout.map \
+        -hierarchy all -fill include ${proj_dir}/pnr/output/${design}.gds
+}
 
 change_names -rules verilog -hierarchy
 write_verilog -include {pg_netlist} \

@@ -46,6 +46,7 @@ proc make_dirs {} {
         "syn/work" \
         "formality/report" \
         "sta/report" \
+        "pnr/ndm" \
         "pnr/report" \
         "pnr/output" \
         "docs" \
@@ -113,7 +114,12 @@ proc step_ndm {} {
 }
 
 proc step_pnr {} {
+    global root_dir
     make_dirs
+    if {(![info exists ::env(NANGATE45_NDM)] || ![file exists $::env(NANGATE45_NDM)]) && ![file exists [file join $root_dir "pnr/ndm/nangate45.ndm"]]} {
+        puts "\[PNR\] Building pnr/ndm/nangate45.ndm from PDK via icc2_lm_shell..."
+        step_ndm
+    }
     run_in_dir "pnr" "icc2_shell -f scripts/pnr.tcl | tee report/pnr.log"
 }
 

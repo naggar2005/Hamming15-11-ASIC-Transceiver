@@ -23,7 +23,7 @@ if {[file exists work_gls_pnr/_info]} {
 vlib work_gls_pnr
 vmap work work_gls_pnr
 
-vlog -work work_gls_pnr +define+SDF_PNR \
+vlog -work work_gls_pnr +define+NTC +define+SDF_PNR \
     $pdk_verilog \
     ${proj_dir}/pnr/output/hamming_transceiver_icc2_nopg.v \
     ${proj_dir}/tb/tb_hamming_transceiver.v

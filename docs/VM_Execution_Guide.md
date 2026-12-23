@@ -140,7 +140,7 @@ cd ..
 Verify `sim/logs/sim_gls_syn.log` shows `total_errors=0`.
 
 ### Step H — Part IV: Physical Design / PnR (Synopsys IC Compiler II)
-If a pre-built NanGate45 `.ndm` reference library is not already present on the VM (or set `export NANGATE45_NDM=/path/to/nangate45.ndm`), build it once with ICC2 Library Manager:
+Because `NangateOpenCellLibrary_PDKv1_3_v2010_12` does not ship a pre-built `ndm/` directory, `make pnr` / `make all` (and `tclsh run_all.tcl pnr`) automatically builds `pnr/ndm/nangate45.ndm` once using `create_ndm.tcl` (`NangateOpenCellLibrary.macro.lef` with `TAP` + sanitized `FreePDK45_10m.tf` + all 5 NLDM `.db` corners) when neither `NANGATE45_NDM` nor `pnr/ndm/nangate45.ndm` exists. To build it manually first:
 ```bash
 cd pnr
 icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log

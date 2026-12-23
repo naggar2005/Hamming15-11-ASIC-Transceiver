@@ -174,7 +174,7 @@ cd sim && vsim -do wave_transceiver.do && cd ..
 
 # 5. Run full Synopsys RTL-to-GDSII flow on course Linux VM (Bonus 2)
 make syn && make ppa && make formality && make sta_pre && make gls_syn
-make ndm   # Only needed once if no pre-built NanGate45 .ndm exists on the VM
+make ndm   # Optional manual step; make pnr / make all auto-builds pnr/ndm/nangate45.ndm if missing
 make pnr && make sta_post && make formality_pnr && make gls_pnr
 
 # Or execute everything with one command (Makefile or Master TCL):

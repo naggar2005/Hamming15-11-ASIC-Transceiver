@@ -23,7 +23,7 @@ if {[file exists work_gls_syn/_info]} {
 vlib work_gls_syn
 vmap work work_gls_syn
 
-vlog -work work_gls_syn +define+SDF_SYN \
+vlog -work work_gls_syn +define+NTC +define+SDF_SYN \
     $pdk_verilog \
     ${proj_dir}/syn/output/hamming_transceiver.v \
     ${proj_dir}/tb/tb_hamming_transceiver.v

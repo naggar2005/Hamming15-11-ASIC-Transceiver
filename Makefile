@@ -18,7 +18,7 @@ all: dirs matlab sim_rtl verify_golden syn formality sta_pre gls_syn pnr sta_pos
 
 dirs:
 	@mkdir -p matlab/vectors sim/logs sim/waves syn/report syn/output \
-	          formality/report sta/report pnr/report pnr/output docs
+	          formality/report sta/report pnr/ndm pnr/report pnr/output docs
 	@echo "[DIRS] Verified project directory structure."
 
 matlab: dirs
@@ -55,6 +55,10 @@ ndm: dirs
 	cd pnr && icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log
 
 pnr: dirs
+	@if [ -z "$${NANGATE45_NDM:-}" ] && [ ! -e pnr/ndm/nangate45.ndm ]; then \
+		echo "[PNR] Building pnr/ndm/nangate45.ndm from PDK via icc2_lm_shell..."; \
+		$(MAKE) ndm; \
+	fi
 	cd pnr && icc2_shell -f scripts/pnr.tcl | tee report/pnr.log
 
 sta_post: dirs
