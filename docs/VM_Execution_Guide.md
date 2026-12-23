@@ -101,6 +101,8 @@ cd syn
 dc_shell -f scripts/syn.tcl | tee report/syn.log
 cd ..
 ```
+*(Baseline constraints in `syn/cons/cons.tcl`: `CLK_PERIOD = 4.0 ns`, `set_clock_uncertainty -setup 0.35`, `set_clock_uncertainty -hold 0.05`, 50% IO delay, `set_max_area 0`.)*
+
 Generated outputs in `syn/output/`:
 - `hamming_transceiver.v`, `hamming_transceiver.sdc`, `hamming_transceiver.ddc`, `hamming_transceiver.sdf`, `hamming_transceiver.svf`
 
@@ -137,7 +139,7 @@ cd sim
 vsim -c -do run_gls_syn.do
 cd ..
 ```
-Verify `sim/logs/sim_gls_syn.log` shows `total_errors=0`.
+Verify `sim/logs/sim_gls_syn.log` shows `SDF Backannotation Successfully Completed`, `total_errors=0`, and `Errors: 0` (expected: `11/11` directed + `300/300` golden PASS).
 
 ### Step H — Part IV: Physical Design / PnR (Synopsys IC Compiler II)
 Because `NangateOpenCellLibrary_PDKv1_3_v2010_12` does not ship a pre-built `ndm/` directory, `make pnr` / `make all` (and `tclsh run_all.tcl pnr`) automatically builds `pnr/ndm/nangate45.ndm` once using `create_ndm.tcl` (`NangateOpenCellLibrary.macro.lef` with `TAP` + sanitized `FreePDK45_10m.tf` + all 5 NLDM `.db` corners) when neither `NANGATE45_NDM` nor `pnr/ndm/nangate45.ndm` exists. To build it manually first:
@@ -153,7 +155,7 @@ icc2_shell -f scripts/pnr.tcl | tee report/pnr.log
 cd ..
 ```
 Generated outputs in `pnr/output/`:
-- `hamming_transceiver.gds` (final GDSII layout)
+- `hamming_transceiver.gds` (final GDSII layout, ~910 KB)
 - `hamming_transceiver_icc2.v` (PG netlist)
 - `hamming_transceiver_icc2_nopg.v` (no-PG netlist for STA/Formality/GLS)
 - `hamming_transceiver.max_tlu_-40.spef` / `hamming_transceiver.min_tlu_-40.spef` (extracted RC parasitics)
@@ -164,12 +166,13 @@ Generated reports in `pnr/report/`:
 - `pnr_drc.rpt`, `pnr_lvs.rpt`, `pnr_pg_drc_final.rpt`, `pnr_pg_connectivity_final.rpt`, `pnr_legality.rpt`, `pnr_physical_pre_fill.rpt`, `pnr_physical_post_fill.rpt`, `pnr_timing_setup.rpt`, `pnr_timing_hold.rpt`, `pnr_qor.rpt`, `pnr_design.rpt`, `pnr_congestion.rpt`, `pnr_power.rpt`, `pnr_cts_summary.rpt`
 
 ### Step I — Part IV: Post-Layout STA (+ SDF 3.0 Export), Formality, and GLS
-Run `pt_postlayout_mc.tcl` first so it writes `pnr/output/hamming_transceiver_icc2.sdf` (from the routed netlist + SPEF) before `run_gls_pnr.do`:
+Run `pt_postlayout_mc.tcl` first so it writes `pnr/output/hamming_transceiver_icc2.sdf` (~113 KB, from the routed netlist + SPEF) before `run_gls_pnr.do`:
 ```bash
 cd sta && pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log && cd ..
 cd formality && fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log && cd ..
 cd sim && vsim -c -do run_gls_pnr.do && cd ..
 ```
+Expected post-layout GLS result in `sim/logs/sim_gls_pnr.log`: `SDF Backannotation Successfully Completed`, `total_errors=0`, `Errors: 0, Warnings: 0`.
 
 To inspect schematics or layouts in GUI:
 - **Synthesis schematic:** `cd syn && design_vision` → open `output/hamming_transceiver.ddc` → *Schematic → New Schematic View*.

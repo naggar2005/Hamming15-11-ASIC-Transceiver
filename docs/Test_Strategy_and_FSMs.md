@@ -102,5 +102,17 @@ stateDiagram-v2
 | **Unit: TX** | `tb/tb_hamming_tx.v` | Async reset, clean framing, boundary payloads (`0x000`, `0x7FF`, `0x555`, `0x2AA`, `0x7EB`), `tx_data` mutation during HDR (proves latching), back-to-back packets, mid-packet reset recovery, exhaustive **all 2048** 11-bit encodings (4,127 checks). |
 | **Unit: RX** | `tb/tb_hamming_rx.v` | Async reset, idle silence, clean packets, all **15** single-bit header errors, all **15** single-bit payload errors, exhaustive all **105** two-bit header errors, exhaustive all **105** two-bit payload errors, `payload == header` (`11'h7EB`) no false trigger, valid non-header word ignored in `RX_IDLE`, back-to-back packets. |
 | **Top: Transceiver** | `tb/tb_hamming_transceiver.v` | Directed suite covering all **5 mandatory PDF cases** + reset + recovery + back-to-back, followed by **300 automated MATLAB golden vectors** loaded via `$readmemh`, logging results to `sim/logs/rtl_vs_matlab_results.txt` for independent MATLAB verification. |
-| **GLS (Pre/Post)** | `tb_hamming_transceiver.v` + `+define+SDF_SYN` / `+define+SDF_PNR` | Identical self-checking testbench with SDF delay back-annotation; stimulus driven 1 ns after `posedge clk` and sampled at `negedge clk` (5 ns half-cycle setup/hold margin at 100 MHz). |
+| **GLS (Pre/Post)** | `sim/run_gls_syn.do` / `sim/run_gls_pnr.do` | Identical self-checking testbench with single `-sdfmax` back-annotation, SDF `RECREM`/`REMOVAL` auto-detection, and simulation-only `ng_xbuf` feedback-loop sanitization; stimulus driven 1 ns after `posedge clk` and sampled at `negedge clk` (5 ns half-cycle setup/hold margin at 100 MHz). |
 | **Formal** | `formality/fm_rtl_vs_syn.tcl`, `fm_syn_vs_pnr.tcl` | Mathematical equivalence checking: RTL vs synthesized netlist (using SVF guidance) and synthesized netlist vs post-layout no-PG netlist. |
+
+---
+
+## 4. Verified Simulation Results (Live Course VM — QuestaSim 10.7c)
+
+| Stage / Testbench | Scope | Checks / Vectors | Result | Log File |
+| :--- | :--- | :--- | :--- | :--- |
+| **Unit: `tb_hamming_tx.v`** | Async reset, latching, B2B, mid-reset, all 2,048 encodings | 4,127 checks | **0 errors, 0 warnings** | `sim/logs/sim_tx.log` |
+| **Unit: `tb_hamming_rx.v`** | Clean, 15×2 1-bit & 105×2 2-bit errors, payload==HDR, B2B | 746 checks | **0 errors, 0 warnings** | `sim/logs/sim_rx.log` |
+| **Top RTL: `tb_hamming_transceiver.v`** | 11 directed checks + 300 golden vectors | 11 + 300 vectors | **0 errors, 0 warnings** | `sim/logs/sim_transceiver.log` |
+| **Pre-Layout GLS (`run_gls_syn.do`)** | Post-synthesis netlist + DC SDF (`2.1`) | 11 + 300 vectors | **0 errors** (`55` SDF clamp warnings) | `sim/logs/sim_gls_syn.log` |
+| **Post-Layout GLS (`run_gls_pnr.do`)** | Routed netlist + PT SDF (`3.0` w/ SPEF) | 11 + 300 vectors | **0 errors, 0 warnings** | `sim/logs/sim_gls_pnr.log` |

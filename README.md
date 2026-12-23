@@ -50,6 +50,7 @@ Hamming15-11-ASIC-Transceiver/
 ├── Makefile                             # Bonus 2: Master GNU Make flow automation
 ├── run_all.tcl                          # Bonus 2: Master TCL flow automation
 ├── ASIC_Project_Submission.zip          # LMS submission archive (PDF + ASIC_Project/)
+├── logs/                                # Per-step stdout/stderr logs + full_run.log
 ├── matlab/
 │   ├── hamming15_11_golden.m            # Part I: MATLAB golden model (hammgen + encode)
 │   ├── verify_rtl_against_matlab.m      # Bonus 1: Automated MATLAB post-sim checker
@@ -75,6 +76,8 @@ Hamming15-11-ASIC-Transceiver/
 │   │   ├── sim_tx.log                   # Verified TX simulation transcript
 │   │   ├── sim_rx.log                   # Verified RX simulation transcript
 │   │   ├── sim_transceiver.log          # Verified top-level simulation transcript
+│   │   ├── sim_gls_syn.log              # Verified pre-layout SDF GLS transcript
+│   │   ├── sim_gls_pnr.log              # Verified post-layout SDF GLS transcript
 │   │   └── rtl_vs_matlab_results.txt    # 300-row DUT capture for Bonus 1 verification
 │   └── waves/
 │       └── hamming_transceiver.vcd      # Dumped VCD waveform from QuestaSim
@@ -84,27 +87,28 @@ Hamming15-11-ASIC-Transceiver/
 │   ├── scripts/
 │   │   ├── syn.tcl                      # Design Compiler synthesis + SVF/SDC/SDF/DDC/V
 │   │   └── syn_ppa_exploration.tcl      # Fmax clock sweep & clock-gated min-power run
-│   ├── report/                          # Synthesis & PPA reports (populated on VM)
-│   └── output/                          # Netlist, SDC, SDF, DDC, SVF (populated on VM)
+│   ├── report/                          # Synthesis & PPA reports (36 files)
+│   └── output/                          # Netlist, SDC, SDF, DDC, SVF (6 files)
 ├── formality/
 │   ├── fm_rtl_vs_syn.tcl                # Equivalence check: RTL vs post-synthesis netlist
 │   ├── fm_syn_vs_pnr.tcl                # Equivalence check: post-synthesis vs post-layout
-│   └── report/                          # Formality status reports (populated on VM)
+│   └── report/                          # Formality status & matched reports (11 files)
 ├── sta/
 │   ├── pt_prelayout_mc.tcl              # Pre-layout multi-corner PrimeTime STA
-│   ├── pt_postlayout_mc.tcl             # Post-layout multi-corner PrimeTime STA (SPEF)
-│   └── report/                          # Multi-corner timing summaries (populated on VM)
+│   ├── pt_postlayout_mc.tcl             # Post-layout multi-corner PrimeTime STA (SPEF + SDF)
+│   └── report/                          # Multi-corner timing summaries & logs (35 files)
 ├── pnr/
 │   ├── scripts/
 │   │   ├── create_ndm.tcl               # ICC2 Library Manager script (builds NanGate45 NDM)
 │   │   └── pnr.tcl                      # ICC2 floorplan, PNS, placement, CTS, route, GDSII
-│   ├── report/                          # DRC/LVS/utilization/timing/power reports (on VM)
-│   └── output/                          # GDSII, PG/no-PG Verilog, SPEF, SDF (on VM)
+│   ├── report/                          # DRC/LVS/utilization/timing/power reports (24 files)
+│   └── output/                          # GDSII, PG/no-PG Verilog, SPEF, SDF (8 files)
 └── docs/
     ├── Part1_Literature_Review.md       # Part I 2-page literature review + IEEE references
-    ├── Test_Strategy_and_FSMs.md        # Timing contract, FSM diagrams, test plan
+    ├── Test_Strategy_and_FSMs.md        # Timing contract, FSM diagrams, test plan & results
     ├── VM_Execution_Guide.md            # Beginner-friendly Linux VM run guide
     ├── Requirement_Traceability_Matrix.md # Complete requirement-by-requirement audit
+    ├── ASIC_Project_Report.docx         # Editable Word submission report
     └── ASIC_Project_Report.pdf          # Final compiled submission report PDF
 ```
 
@@ -205,13 +209,13 @@ make clean
 | :--- | :--- | :--- | :--- |
 | Golden Reference Vectors | Pre-generated (300 vectors) | 2,048/2,048 codewords consistent; 15/15 1-bit & 105/105 2-bit errors detected | **Vectors Ready (MATLAB `.m` not run on VM)** |
 | RTL Compilation & Sim (TX/RX/Top) | QuestaSim `2021.1` (local) / `10.7c` (VM) | TX `4,127` checks / `0` errors; RX `746` checks / `0` errors; Top `11` directed + `300/300` golden / `0` errors | **Functionally Verified** |
-| Synthesis (`make syn`) | Design Compiler `O-2018.06-SP1` (VM) | `289.41 um²` (`155` leaf cells, `27` FFs); Setup WNS `+1.01 ns`, Hold WNS `0.00 ns` @ `4.0 ns` (`ss0p95vn40c`) | **Verified on VM** |
-| PPA Sweep (`make ppa`) | Design Compiler `O-2018.06-SP1` (VM) | Peak Fmax `867.53 MHz` (`0.75 ns`, `326.91 um²`); `503.30 MHz` @ `2.0 ns` (`289.41 um²`) | **Verified on VM** |
+| Synthesis (`make syn`) | Design Compiler `O-2018.06-SP1` (VM) | `289.41 um²` (`155` leaf cells, `27` FFs); Setup WNS `+1.01 ns`, Hold WNS `0.00 ns` @ `4.0 ns` (`ss0p95vn40c`); Total Power `53.814 uW` (`9.650` switch, `42.764` int, `1.400 uW` leak) | **Verified on VM** |
+| PPA Sweep (`make ppa`) | Design Compiler `O-2018.06-SP1` (VM) | Peak Fmax `867.53 MHz` (`0.75 ns`, `326.91 um²`); `503.30 MHz` @ `2.0 ns` (`289.41 um²`); Clock-gated `34.683 uW` @ `4.0 ns` (-35.5%, `256.42 um²`); Low-power `2.465 uW` @ `100.0 ns` (-95.4%) | **Verified on VM** |
 | Formality RTL vs Syn (`make formality`) | Formality `L-2016.03-SP1` (VM) | `Verification SUCCEEDED` (`56/56` compare points passing, `0` failing) | **Verified on VM** |
 | Pre-Layout STA (`make sta_pre`) | PrimeTime `O-2018.06-SP1` (VM) | 5/5 corners linked; Hold WNS `+0.010` to `+0.208 ns`; Setup WNS `+0.921` to `+1.263 ns` (hot `ss0p95v125c`: `-0.611 ns`) | **Verified on VM** |
 | Pre-Layout GLS (`make gls_syn`) | QuestaSim `10.7c` (VM) | SDF backannotated; `11/11` directed + `300/300` golden PASS, `total_errors=0`, `Errors: 0` | **Functionally Verified** |
 | NDM Library Build (`make ndm`) | ICC2 LM `O-2018.06-SP1` (VM) | `134` frames created, `Workspace check succeeded!` (`pnr/ndm/nangate45.ndm`, 5 corners + `TAP`) | **Verified on VM** |
-| ICC2 PnR (`make pnr`) | IC Compiler II `O-2018.06-SP1` (VM) | Util `0.6535` (`289.41`/`442.89 um²`); `0` DRC, `0` LVS shorts/opens, `0` PG DRC/floating, legality passed; Setup WNS `+1.14 ns`, Hold `0.00 ns`; GDS `910 KB`, `max`/`min` SPEF | **Verified on VM** |
+| ICC2 PnR (`make pnr`) | IC Compiler II `O-2018.06-SP1` (VM) | Util `0.6535` (`289.41 um²` netlist / `442.89 um²` core `21.09×21.00 um`; chip `963.79 um²` `31.09×31.00 um`); `1,894 um` wirelength; `0` DRC, `0` LVS shorts/opens, `0` PG DRC/floating, legality passed; Setup WNS `+1.14 ns`, Hold `0.00 ns`; GDS `910 KB`, `max`/`min` SPEF | **Verified on VM** |
 | Post-Layout STA & SDF (`make sta_post`) | PrimeTime `O-2018.06-SP1` (VM) | 5/5 corners w/ SPEF; `ss0p95vn40c` Setup `+1.143 ns` / Hold `+0.018 ns`; `tt1p1v25c` `+1.066` / `+0.025 ns`; `ff1p25vn40c` Hold `-0.014 ns`, `ff1p25v0c` `-0.004 ns`, `ss0p95v125c` Setup `-0.503 ns`; SDF `113 KB` | **Verified on VM** |
 | Formality Syn vs PnR (`make formality_pnr`) | Formality `L-2016.03-SP1` (VM) | `Verification SUCCEEDED` (`56/56` compare points passing, `0` failing) | **Verified on VM** |
 | Post-Layout GLS (`make gls_pnr`) | QuestaSim `10.7c` (VM) | SDF 3.0 backannotated; `11/11` directed + `300/300` golden PASS, `total_errors=0`, `Errors: 0, Warnings: 0` | **Functionally Verified** |
@@ -230,7 +234,8 @@ make clean
 
 ## 11. Project Deliverables
 
-All deliverables required by PDF Page 4 are present in this repository and packaged in `ASIC_Project_Submission.zip`:
-- `docs/ASIC_Project_Report.pdf` (consolidated report with Literature Review, FSMs, architecture diagram, VCD-extracted waveform, simulation results, Synopsys flow, PPA summary template, RTM, and IEEE references).
-- `ASIC_Project/` inside `ASIC_Project_Submission.zip` (complete RTL, testbenches, MATLAB scripts & golden vectors, simulation logs & VCD, Synopsys scripts, automation `Makefile` + `run_all.tcl`, and documentation).
+All deliverables required by PDF Page 4 are present in this repository (ready for final LMS ZIP packaging after filling in group member names/IDs, optional GUI screenshots, and exporting PDF from the `.docx`):
+- `docs/ASIC_Project_Report.docx` (editable Word report containing all verified VM results, diagrams, VCD waveform, GDSII layout plot, PPA tables, RTM, and IEEE references).
+- `docs/ASIC_Project_Report.pdf` (existing PDF; re-export from `docs/ASIC_Project_Report.docx` after final edits).
+- Complete project source, scripts, logs, waveforms, reports, GDSII/SPEF/SDF outputs, automation `Makefile` + `run_all.tcl`, and documentation across `rtl/`, `tb/`, `sim/`, `syn/`, `formality/`, `sta/`, `pnr/`, `matlab/`, `logs/`, and `docs/`.
 - See [docs/Requirement_Traceability_Matrix.md](docs/Requirement_Traceability_Matrix.md) for the complete item-by-item audit.
