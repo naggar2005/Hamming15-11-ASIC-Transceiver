@@ -1,0 +1,10 @@
+****************************************
+Report : power
+        -hier
+        -significant_digits 2
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:11:23 2026
+****************************************
+Warning: Power analysis is disabled for scenario 'default' as leakage/swcap/internal mode power app options can be off and/or leakage_power/dynamic_power scenario flags are set to false. (POW-009)
+0

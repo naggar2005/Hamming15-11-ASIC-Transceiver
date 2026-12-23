@@ -142,7 +142,7 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 - **Part I:** Literature review (`docs/Part1_Literature_Review.md`) + MATLAB golden model (`matlab/hamming15_11_golden.m`) with explicit `encode()` bit-ordering verification and 300 golden vectors.
 - **Part II:** Complete Verilog-2001 RTL (`rtl/`), 3 self-checking testbenches (`tb/`), QuestaSim scripts (`sim/`), logs, and VCD waveform.
 - **Part III:** Design Compiler synthesis + Fmax/min-power exploration (`syn/`), Formality (`formality/fm_rtl_vs_syn.tcl`), pre-layout multi-corner PrimeTime STA (`sta/pt_prelayout_mc.tcl`), and SDF-annotated GLS (`sim/run_gls_syn.do`).
-- **Part IV:** IC Compiler II (`icc2_shell`) physical design flow using NDM libraries, tuned for high utilization (`0.70`) and compact area (`pnr/scripts/pnr.tcl`, with helper `pnr/scripts/create_ndm.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
+- **Part IV:** IC Compiler II (`icc2_shell`) physical design flow using NDM libraries, tuned for compact area and balanced utilization (`-core_utilization 0.65`, measured `0.6535` post-route pre-fill, `289.41 um²` cell area in `442.89 um²` core; helper `pnr/scripts/create_ndm.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA + SDF 3.0 export (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
 - **Bonus 1:** Automated RTL-vs-MATLAB verification (`tb_hamming_transceiver.v` + `matlab/verify_rtl_against_matlab.m`) — **300/300 vectors PASS with 0 errors** in QuestaSim.
 - **Bonus 2:** Both `Makefile` and `run_all.tcl` single-command orchestration supporting `dirs`, `matlab`, `sim_rtl`, `verify_golden`, `syn`, `ppa`, `formality`, `sta_pre`, `gls_syn`, `pnr`, `sta_post`, `formality_pnr`, `gls_pnr`, `package`, and `clean`.
 
@@ -150,8 +150,8 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 
 ## 6. Prerequisites and Tools
 
-- **Local Verification Tools (Executed):** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Tcl `8.6`.
-- **Course Linux VM Tools (Ready for Execution):** Synopsys Design Compiler (`dc_shell`), Formality (`fm_shell`), PrimeTime (`pt_shell`), IC Compiler II (`icc2_shell`, `icc2_lm_shell`), QuestaSim / ModelSim (`vlog`, `vsim`), MATLAB (Communications Toolbox), GNU Make, **Repository Path** `/home/ICer/Hamming15-11-ASIC-Transceiver`, and **NanGate45 PDK** at `/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export PROJECT_DIR=...` / `export NANGATE45_DIR=...`).
+- **Local Verification Tools:** QuestaSim-64 `2021.1` (`vlog`, `vsim`), Tcl `8.6`.
+- **Course Linux VM Tools (Verified Live on CentOS):** Synopsys Design Compiler `O-2018.06-SP1` (`dc_shell`), Formality `L-2016.03-SP1` (`fm_shell`), PrimeTime `O-2018.06-SP1` (`pt_shell`), IC Compiler II `O-2018.06-SP1` (`icc2_shell`, `icc2_lm_shell`), QuestaSim-64 `10.7c` (`vlog`, `vsim`), GNU Make, **Repository Path** `/home/ICer/Hamming15-11-ASIC-Transceiver`, and **NanGate45 PDK** at `/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12` (override via `export PROJECT_DIR=...` / `export NANGATE45_DIR=...`). *(MATLAB is not installed on the VM; the 300 pre-generated golden vectors were verified in RTL and GLS.)*
 
 ---
 
@@ -203,14 +203,19 @@ make clean
 
 | Stage | Tool | Actual Result | Status |
 | :--- | :--- | :--- | :--- |
-| Golden Reference Vectors | Pre-generated (300 vectors) | 2,048/2,048 codewords consistent; 15/15 1-bit & 105/105 2-bit errors detected | **Vectors Ready (MATLAB `.m` pending VM)** |
-| RTL Compilation | QuestaSim `vlog 2021.1` | 8 modules compiled; `Errors: 0, Warnings: 0` | **Compiled** |
-| Unit Simulation: TX | QuestaSim `vsim 2021.1` | `4127 checks, 0 errors` (`sim/logs/sim_tx.log`) | **Functionally Verified** |
-| Unit Simulation: RX | QuestaSim `vsim 2021.1` | `746 checks, 0 errors` (`sim/logs/sim_rx.log`) | **Functionally Verified** |
-| Top Simulation + 300 Golden Vectors | QuestaSim `vsim 2021.1` | `directed_errors=0, golden_errors=0, total_errors=0` (`sim/logs/sim_transceiver.log`) | **Functionally Verified** |
-| TCL / `.do` Syntax & LF Line Endings | Tcl 8.6 | 13/13 `.tcl`/`.do` scripts `info complete` OK; 0 CRLF files | **Syntax Verified** |
-| MATLAB `.m` scripts | MATLAB | Not installed locally | **Pending Course VM Run** |
-| Synthesis, PPA, Formality, STA, GLS, PnR | Synopsys Suite + NanGate45 | Not installed locally | **Pending Course VM Run** |
+| Golden Reference Vectors | Pre-generated (300 vectors) | 2,048/2,048 codewords consistent; 15/15 1-bit & 105/105 2-bit errors detected | **Vectors Ready (MATLAB `.m` not run on VM)** |
+| RTL Compilation & Sim (TX/RX/Top) | QuestaSim `2021.1` (local) / `10.7c` (VM) | TX `4,127` checks / `0` errors; RX `746` checks / `0` errors; Top `11` directed + `300/300` golden / `0` errors | **Functionally Verified** |
+| Synthesis (`make syn`) | Design Compiler `O-2018.06-SP1` (VM) | `289.41 um²` (`155` leaf cells, `27` FFs); Setup WNS `+1.01 ns`, Hold WNS `0.00 ns` @ `4.0 ns` (`ss0p95vn40c`) | **Verified on VM** |
+| PPA Sweep (`make ppa`) | Design Compiler `O-2018.06-SP1` (VM) | Peak Fmax `867.53 MHz` (`0.75 ns`, `326.91 um²`); `503.30 MHz` @ `2.0 ns` (`289.41 um²`) | **Verified on VM** |
+| Formality RTL vs Syn (`make formality`) | Formality `L-2016.03-SP1` (VM) | `Verification SUCCEEDED` (`56/56` compare points passing, `0` failing) | **Verified on VM** |
+| Pre-Layout STA (`make sta_pre`) | PrimeTime `O-2018.06-SP1` (VM) | 5/5 corners linked; Hold WNS `+0.010` to `+0.208 ns`; Setup WNS `+0.921` to `+1.263 ns` (hot `ss0p95v125c`: `-0.611 ns`) | **Verified on VM** |
+| Pre-Layout GLS (`make gls_syn`) | QuestaSim `10.7c` (VM) | SDF backannotated; `11/11` directed + `300/300` golden PASS, `total_errors=0`, `Errors: 0` | **Functionally Verified** |
+| NDM Library Build (`make ndm`) | ICC2 LM `O-2018.06-SP1` (VM) | `134` frames created, `Workspace check succeeded!` (`pnr/ndm/nangate45.ndm`, 5 corners + `TAP`) | **Verified on VM** |
+| ICC2 PnR (`make pnr`) | IC Compiler II `O-2018.06-SP1` (VM) | Util `0.6535` (`289.41`/`442.89 um²`); `0` DRC, `0` LVS shorts/opens, `0` PG DRC/floating, legality passed; Setup WNS `+1.14 ns`, Hold `0.00 ns`; GDS `910 KB`, `max`/`min` SPEF | **Verified on VM** |
+| Post-Layout STA & SDF (`make sta_post`) | PrimeTime `O-2018.06-SP1` (VM) | 5/5 corners w/ SPEF; `ss0p95vn40c` Setup `+1.143 ns` / Hold `+0.018 ns`; `tt1p1v25c` `+1.066` / `+0.025 ns`; `ff1p25vn40c` Hold `-0.014 ns`, `ff1p25v0c` `-0.004 ns`, `ss0p95v125c` Setup `-0.503 ns`; SDF `113 KB` | **Verified on VM** |
+| Formality Syn vs PnR (`make formality_pnr`) | Formality `L-2016.03-SP1` (VM) | `Verification SUCCEEDED` (`56/56` compare points passing, `0` failing) | **Verified on VM** |
+| Post-Layout GLS (`make gls_pnr`) | QuestaSim `10.7c` (VM) | SDF 3.0 backannotated; `11/11` directed + `300/300` golden PASS, `total_errors=0`, `Errors: 0, Warnings: 0` | **Functionally Verified** |
+| MATLAB `.m` scripts | MATLAB | Not installed on course VM | **Not Executed (No MATLAB on VM)** |
 
 ---
 

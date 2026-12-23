@@ -1,0 +1,7 @@
+Command check_pg_drc started  at Wed Dec 23 21:11:13 2026
+Begin building search trees for block hamming_transceiver.nlib:hamming_transceiver.design
+Done building search trees for block hamming_transceiver.nlib:hamming_transceiver.design (time 0s)
+Command check_pg_drc finished at Wed Dec 23 21:11:13 2026
+CPU usage for check_pg_drc: 0.00 seconds ( 0.00 hours)
+Elapsed time for check_pg_drc: 0.00 seconds ( 0.00 hours)
+No errors found.

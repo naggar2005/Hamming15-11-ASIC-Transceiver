@@ -1,0 +1,65 @@
+****************************************
+Report : qor
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:11:23 2026
+****************************************
+Information: Timer using 'SI'. (TIM-050)
+
+
+Scenario           'default'
+Timing Path Group  'clk'
+----------------------------------------
+Levels of Logic:                      9
+Critical Path Length:              2.47
+Critical Path Slack:               1.14
+Critical Path Clk Period:          4.00
+Total Negative Slack:              0.00
+No. of Violating Paths:               0
+Worst Hold Violation:              0.00
+Total Hold Violation:              0.00
+No. of Hold Violations:               0
+----------------------------------------
+
+
+Cell Count
+----------------------------------------
+Hierarchical Cell Count:              5
+Hierarchical Port Count:            131
+Leaf Cell Count:                    155
+Buf/Inv Cell Count:                  25
+Buf Cell Count:                       0
+Inv Cell Count:                      25
+CT Buf/Inv Cell Count:                0
+Combinational Cell Count:           128
+Sequential Cell Count:               27
+Macro Count:                          0
+----------------------------------------
+
+
+Area
+----------------------------------------
+Combinational Area:              145.77
+Noncombinational Area:           143.64
+Buf/Inv Area:                     13.30
+Total Buffer Area:                 0.00
+Total Inverter Area:              13.30
+Macro/Black Box Area:              0.00
+Net Area:                             0
+Net XLength:                       0.00
+Net YLength:                       0.00
+----------------------------------------
+Cell Area (netlist):                            289.41
+Cell Area (netlist and physical only):          442.89
+Net Length:                        0.00
+
+
+Design Rules
+----------------------------------------
+Total Number of Nets:               199
+Nets with Violations:                 0
+Max Trans Violations:                 0
+Max Cap Violations:                   0
+----------------------------------------
+
+1

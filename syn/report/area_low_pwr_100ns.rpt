@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:09:38 2026
+****************************************
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_ss0p95vn40c (File: /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db)
+
+Number of ports:                          187
+Number of nets:                           271
+Number of cells:                          122
+Number of combinational cells:             84
+Number of sequential cells:                31
+Number of macros/black boxes:               0
+Number of buf/inv:                          3
+Number of references:                       2
+
+Combinational area:                104.803998
+Buf/Inv area:                        1.596000
+Noncombinational area:             151.620005
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                   256.424003
+Total area:                 undefined
+1

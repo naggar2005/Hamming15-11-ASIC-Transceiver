@@ -1,0 +1,24 @@
+ 
+****************************************
+Report : cell
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:09:21 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    u - contains unmapped logic
+
+Cell                      Reference       Library             Area  Attributes
+--------------------------------------------------------------------------------
+u_rx                      hamming_rx                      139.118002
+                                                                    h, n
+u_tx                      hamming_tx                      150.290002
+                                                                    h, n
+--------------------------------------------------------------------------------
+Total 2 cells                                             289.408004
+1

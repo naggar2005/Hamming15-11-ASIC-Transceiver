@@ -1,0 +1,15 @@
+<Database>
+Name/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/check_design.ems
+Creation TimeWed Dec 23 21:11:21 2026
+Modified TimeWed Dec 23 21:11:21 2026
+Design Namehamming_transceiver
+Library Namehamming_transceiver.nlib
+</Database>
+<RuleCount>
+DFT-0111
+</RuleCount>
+<UserDefinedRules>
+</UserDefinedRules>
+<Messages>
+DFT-011reason10
+</Messages>

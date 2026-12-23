@@ -1,0 +1,32 @@
+ 
+****************************************
+check_design summary:
+Version:     O-2018.06-SP1
+Date:        Wed Dec 23 21:09:18 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                     11
+    Feedthrough (LINT-29)                                          11
+
+Nets                                                                4
+    Unloaded nets (LINT-2)                                          4
+--------------------------------------------------------------------------------
+
+Warning: In design 'hamming_transceiver', net 'u_rx/syndrome[0]' driven by pin 'u_rx/u_syndrome_chk/syndrome[0]' has no loads. (LINT-2)
+Warning: In design 'hamming_transceiver', net 'u_rx/syndrome[1]' driven by pin 'u_rx/u_syndrome_chk/syndrome[1]' has no loads. (LINT-2)
+Warning: In design 'hamming_transceiver', net 'u_rx/syndrome[2]' driven by pin 'u_rx/u_syndrome_chk/syndrome[2]' has no loads. (LINT-2)
+Warning: In design 'hamming_transceiver', net 'u_rx/syndrome[3]' driven by pin 'u_rx/u_syndrome_chk/syndrome[3]' has no loads. (LINT-2)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[14]' is connected directly to output port 'data_out[10]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[13]' is connected directly to output port 'data_out[9]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[12]' is connected directly to output port 'data_out[8]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[11]' is connected directly to output port 'data_out[7]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[10]' is connected directly to output port 'data_out[6]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[9]' is connected directly to output port 'data_out[5]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[8]' is connected directly to output port 'data_out[4]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[7]' is connected directly to output port 'data_out[3]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[6]' is connected directly to output port 'data_out[2]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[5]' is connected directly to output port 'data_out[1]'. (LINT-29)
+Warning: In design 'hamming_syndrome_chk', input port 'codeword_in[4]' is connected directly to output port 'data_out[0]'. (LINT-29)
+1

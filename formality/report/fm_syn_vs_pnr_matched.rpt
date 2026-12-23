@@ -1,0 +1,302 @@
+**************************************************
+Report         : matched_points
+
+Reference      : r:/WORK/hamming_transceiver
+Implementation : i:/WORK/hamming_transceiver
+Version        : L-2016.03-SP1
+Date           : Wed Dec 23 21:12:00 2026
+**************************************************
+
+85 Matched points:
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/CS_reg
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/CS_reg
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_0_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_10_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_10_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_1_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_2_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_3_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_4_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_5_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_6_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_7_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_8_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_8_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_data_reg_9_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_data_reg_9_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_error_reg
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_error_reg
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_rx/rx_valid_reg
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_rx/rx_valid_reg
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/CS_reg_0_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/CS_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/CS_reg_1_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/CS_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_0_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_0_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_10_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_10_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_1_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_1_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_2_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_2_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_3_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_3_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_4_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_4_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_5_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_5_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_6_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_6_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_7_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_7_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_8_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_8_
+
+  Ref  DFF        Name(Last) r:/WORK/hamming_transceiver/u_tx/payload_reg_reg_9_
+  Impl DFF        Name(Last) i:/WORK/hamming_transceiver/u_tx/payload_reg_reg_9_
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/clk
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/clk
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rst_n
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rst_n
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[0]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[0]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[10]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[10]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[1]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[1]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[2]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[2]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[3]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[3]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[4]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[4]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[5]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[5]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[6]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[6]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[7]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[7]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[8]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[8]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_data[9]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_data[9]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_error
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_error
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[0]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[0]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[10]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[10]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[11]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[11]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[12]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[12]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[13]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[13]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[14]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[14]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[1]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[1]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[2]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[2]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[3]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[3]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[4]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[4]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[5]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[5]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[6]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[6]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[7]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[7]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[8]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[8]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_link_in[9]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_link_in[9]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/rx_valid
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/rx_valid
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_busy
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_busy
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[0]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[0]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[10]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[10]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[1]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[1]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[2]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[2]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[3]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[3]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[4]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[4]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[5]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[5]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[6]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[6]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[7]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[7]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[8]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[8]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_data[9]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_data[9]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[0]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[0]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[10]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[10]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[11]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[11]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[12]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[12]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[13]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[13]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[14]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[14]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[1]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[1]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[2]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[2]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[3]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[3]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[4]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[4]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[5]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[5]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[6]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[6]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[7]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[7]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[8]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[8]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_link_out[9]
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_link_out[9]
+
+  Ref  Port       Name(Last) r:/WORK/hamming_transceiver/tx_start
+  Impl Port       Name(Last) i:/WORK/hamming_transceiver/tx_start
+
+ [BBNet: multiply-driven net
+  BBox:  black-box
+  BBPin: black-box pin
+  Block: hierarchical block
+  BlPin: hierarchical block pin
+  Cut:   cut-point
+  DFF:   non-constant DFF register
+  DFF0:  constant 0 DFF register
+  DFF1:  constant 1 DFF register
+  DFFX:  constant X DFF register
+  DFF0X: constrained 0X DFF register
+  DFF1X: constrained 1X DFF register
+  LAT:   non-constant latch register
+  LAT0:  constant 0 latch register
+  LAT1:  constant 1 latch register
+  LATX:  constant X latch register
+  LAT0X: constrained 0X latch register
+  LAT1X: constrained 1X latch register
+  LATCG: clock-gating latch register
+  TLA:   transparent latch register
+  TLA0X: transparent constrained 0X latch register
+  TLA1X: transparent constrained 1X latch register
+  Loop:  cycle break point
+  Net:   matchable net
+  Port:  primary (top-level) port
+  Und:   undriven signal cut-point
+  Unk:   unknown signal cut-point
+
+  Func:  matched by function
+  Name:  matched by name
+  Topo:  matched by topology
+  User:  matched by user
+
+  Last:  matched during most recent matching]
+
+1

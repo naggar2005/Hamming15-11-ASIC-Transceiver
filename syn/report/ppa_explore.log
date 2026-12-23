@@ -1,0 +1,1707 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Initializing gui preferences from file  /home/ICer/.synopsys_dv_prefs.tcl
+set design hamming_transceiver
+hamming_transceiver
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+file mkdir ${proj_dir}/syn/report ${proj_dir}/syn/output ${proj_dir}/syn/work
+set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM ${proj_dir}/rtl"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM /home/ICer/Hamming15-11-ASIC-Transceiver/rtl
+set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"
+NangateOpenCellLibrary_ss0p95vn40c.db
+set_app_var link_library   "* NangateOpenCellLibrary_ss0p95vn40c.db"
+* NangateOpenCellLibrary_ss0p95vn40c.db
+define_design_lib work -path ${proj_dir}/syn/work
+1
+set rtl_files [list     ${proj_dir}/rtl/hamming_parity_gen.v     ${proj_dir}/rtl/hamming_syndrome_chk.v     ${proj_dir}/rtl/hamming_tx.v     ${proj_dir}/rtl/hamming_rx.v     ${proj_dir}/rtl/hamming_transceiver.v ]
+/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+#-----------------------------------------------------------------------------
+# 1. Maximum Clock Frequency (Fmax) Sweep
+#-----------------------------------------------------------------------------
+set periods [list 4.0 2.0 1.0 0.75 0.5]
+4.0 2.0 1.0 0.75 0.5
+set fmax_fp [open "${proj_dir}/syn/report/fmax_summary.rpt" w]
+file12
+puts $fmax_fp "=== Fmax Exploration Summary (${design}) ==="
+puts $fmax_fp [format "%-12s | %-12s | %-12s | %-14s | %-12s" "T_clk (ns)" "WNS (ns)" "T_min (ns)" "Fmax (MHz)" "Area (um^2)"]
+puts $fmax_fp [string repeat "-" 72]
+foreach p $periods {
+    remove_design -all
+    analyze -library work -format verilog $rtl_files
+    elaborate $design -lib work
+    current_design $design
+    link
+
+    set CLK_PERIOD $p
+    source ${proj_dir}/syn/cons/cons.tcl
+    compile -map_effort high
+
+    set max_path [get_timing_paths -delay_type max -nworst 1]
+    set wns [get_attribute $max_path slack]
+    if {$wns eq ""} { set wns 0.0 }
+    set t_min [expr {$p - $wns}]
+    if {$t_min > 0.0} {
+        set fmax [expr {1000.0 / $t_min}]
+    } else {
+        set fmax 0.0
+    }
+    set area 0.0
+    foreach_in_collection c [get_cells -quiet -hier -filter "is_hierarchical == false"] {
+        set ca [get_attribute -quiet $c area]
+        if {$ca ne ""} {
+            set area [expr {$area + $ca}]
+        }
+    }
+
+    puts $fmax_fp [format "%-12.3f | %-12.4f | %-12.4f | %-14.2f | %-12.2f" $p $wns $t_min $fmax $area]
+    report_timing -delay_type max -max_paths 3 > ${proj_dir}/syn/report/fmax_timing_${p}ns.rpt
+    report_area > ${proj_dir}/syn/report/fmax_area_${p}ns.rpt
+}
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library) /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | O-2018.06-DWBB_201806.1 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     292.9      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     292.9      0.00       0.0       0.0                          
+    0:00:01     292.9      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: Updating design information... (UID-85)
+Removing design 'hamming_transceiver'
+Removing design 'hamming_parity_gen_0'
+Removing design 'hamming_parity_gen_1'
+Removing design 'hamming_tx'
+Removing design 'hamming_rx'
+Removing design 'hamming_syndrome_chk'
+Removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+Removing library 'gtech'
+Removing library 'standard.sldb'
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library)
+                              /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     293.7      0.00       0.0       0.0                          
+    0:00:01     292.9      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     292.9      0.00       0.0       0.0                          
+    0:00:01     292.9      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     292.3      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.9      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+    0:00:01     289.4      0.00       0.0       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: Updating design information... (UID-85)
+Removing design 'hamming_transceiver'
+Removing design 'hamming_parity_gen_0'
+Removing design 'hamming_parity_gen_1'
+Removing design 'hamming_tx'
+Removing design 'hamming_rx'
+Removing design 'hamming_syndrome_chk'
+Removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+Removing library 'gtech'
+Removing library 'standard.sldb'
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library)
+                              /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+  Mapping Optimization (Phase 2)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     341.8      0.35       4.0       0.0                          
+    0:00:00     340.2      0.35       4.0       0.0                          
+    0:00:00     340.2      0.35       4.0       0.0                          
+    0:00:00     340.2      0.35       4.0       0.0                          
+    0:00:00     340.2      0.35       4.0       0.0                          
+    0:00:00     315.7      0.35       4.1       0.0                          
+    0:00:00     319.2      0.32       4.1       0.0                          
+    0:00:00     320.8      0.31       4.1       0.0                          
+    0:00:00     320.8      0.31       4.1       0.0                          
+    0:00:01     320.8      0.31       4.1       0.0                          
+    0:00:01     321.9      0.31       4.1       0.0                          
+    0:00:01     321.9      0.31       4.1       0.0                          
+    0:00:01     321.9      0.31       4.1       0.0                          
+    0:00:01     321.9      0.31       4.1       0.0                          
+    0:00:01     321.9      0.31       4.1       0.0                          
+    0:00:01     321.9      0.31       4.1       0.0                          
+    0:00:01     321.9      0.31       4.1       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     321.9      0.31       4.1       0.0                          
+    0:00:01     321.9      0.30       4.0       0.0 u_rx/rx_valid_reg/D      
+    0:00:01     324.5      0.29       4.0       0.0 u_rx/rx_valid_reg/D      
+    0:00:01     324.5      0.29       4.0       0.0                          
+    0:00:01     325.1      0.29       3.9       0.0 u_rx/rx_valid_reg/D      
+    0:00:01     327.2      0.29       3.9       0.0                          
+    0:00:01     335.2      0.29       3.9       0.0                          
+    0:00:01     334.1      0.28       3.9       0.0 tx_link_out[2]           
+    0:00:01     333.0      0.28       3.9       0.0                          
+    0:00:01     334.1      0.28       3.8       0.0 tx_link_out[2]           
+    0:00:01     334.6      0.27       3.8       0.0 tx_link_out[2]           
+    0:00:01     337.0      0.27       3.8       0.0                          
+    0:00:01     337.8      0.27       3.8       0.0 tx_link_out[0]           
+    0:00:01     334.9      0.27       3.8       0.0 tx_link_out[3]           
+    0:00:01     334.1      0.27       4.0       0.0 tx_link_out[3]           
+    0:00:01     335.7      0.27       4.0       0.0 tx_link_out[1]           
+    0:00:02     335.7      0.27       4.0       0.0                          
+    0:00:02     332.0      0.27       4.0       0.0                          
+    0:00:02     333.8      0.27       4.0       0.0                          
+    0:00:02     335.7      0.27       4.0       0.0                          
+    0:00:02     336.2      0.27       4.0       0.0                          
+    0:00:02     336.8      0.27       4.0       0.0                          
+    0:00:02     336.5      0.27       3.9       0.0                          
+    0:00:02     337.0      0.27       3.9       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:02     337.0      0.27       3.9       0.0                          
+    0:00:02     337.0      0.27       3.9       0.0                          
+    0:00:02     332.8      0.27       3.7       0.0                          
+    0:00:02     332.8      0.27       3.7       0.0                          
+    0:00:02     332.8      0.27       3.7       0.0                          
+    0:00:02     332.8      0.27       3.7       0.0                          
+    0:00:02     332.8      0.27       3.7       0.0                          
+    0:00:02     332.0      0.27       3.7       0.0                          
+    0:00:02     332.0      0.27       3.7       0.0                          
+    0:00:02     332.0      0.27       3.7       0.0                          
+    0:00:02     332.0      0.27       3.7       0.0                          
+    0:00:02     332.0      0.27       3.7       0.0                          
+    0:00:02     332.0      0.27       3.7       0.0                          
+    0:00:02     329.8      0.27       3.7       0.0                          
+    0:00:02     329.8      0.27       3.7       0.0                          
+    0:00:02     329.6      0.27       3.7       0.0                          
+    0:00:02     329.6      0.27       3.7       0.0                          
+    0:00:02     329.6      0.27       3.7       0.0                          
+    0:00:02     329.6      0.27       3.7       0.0                          
+    0:00:02     329.6      0.27       3.7       0.0                          
+    0:00:02     329.6      0.27       3.7       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     330.4      0.27       3.9       0.0                          
+    0:00:02     331.4      0.27       3.9       0.0                          
+    0:00:02     331.4      0.27       3.9       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: Updating design information... (UID-85)
+Removing design 'hamming_transceiver'
+Removing design 'hamming_parity_gen_0'
+Removing design 'hamming_parity_gen_1'
+Removing design 'hamming_tx'
+Removing design 'hamming_rx'
+Removing design 'hamming_syndrome_chk'
+Removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+Removing library 'gtech'
+Removing library 'standard.sldb'
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library)
+                              /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+  Mapping Optimization (Phase 3)
+  Mapping Optimization (Phase 4)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     338.4      0.47      10.2       0.0                          
+    0:00:00     336.8      0.47      10.2       0.0                          
+    0:00:00     336.8      0.47      10.2       0.0                          
+    0:00:00     336.8      0.47      10.2       0.0                          
+    0:00:00     336.8      0.47      10.2       0.0                          
+    0:00:00     316.0      0.47       9.7       0.0                          
+    0:00:00     318.4      0.46       9.7       0.0                          
+    0:00:00     321.3      0.45       9.6       0.0                          
+    0:00:00     322.9      0.45       9.6       0.0                          
+    0:00:01     324.5      0.44       9.6       0.0                          
+    0:00:01     324.5      0.44       9.6       0.0                          
+    0:00:01     324.5      0.44       9.6       0.0                          
+    0:00:01     324.5      0.44       9.6       0.0                          
+    0:00:01     324.5      0.44       9.6       0.0                          
+    0:00:01     324.5      0.44       9.6       0.0                          
+    0:00:01     324.5      0.44       9.6       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     324.5      0.44       9.6       0.0                          
+    0:00:01     328.2      0.43       9.5       0.0 tx_link_out[3]           
+    0:00:01     328.8      0.41       9.4       0.0 tx_link_out[3]           
+    0:00:01     331.4      0.41       9.4       0.0 u_rx/rx_valid_reg/D      
+    0:00:01     333.8      0.41       9.4       0.0                          
+    0:00:01     335.4      0.41       9.4       0.0 u_rx/rx_valid_reg/D      
+    0:00:01     334.4      0.41       9.4       0.0 tx_link_out[2]           
+    0:00:01     333.8      0.40       9.4       0.0 tx_link_out[1]           
+    0:00:01     334.9      0.40       9.4       0.0 u_rx/rx_valid_reg/D      
+    0:00:01     334.9      0.40       9.4       0.0                          
+    0:00:01     332.2      0.40       9.4       0.0                          
+    0:00:01     332.2      0.40       9.4       0.0                          
+    0:00:01     332.8      0.40       9.4       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     332.8      0.40       9.4       0.0                          
+    0:00:01     332.8      0.40       9.4       0.0                          
+    0:00:01     329.0      0.40       9.4       0.0                          
+    0:00:01     329.0      0.40       9.4       0.0                          
+    0:00:01     329.0      0.40       9.4       0.0                          
+    0:00:01     329.0      0.40       9.4       0.0                          
+    0:00:01     329.0      0.40       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     329.0      0.40       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     328.5      0.41       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+    0:00:01     326.9      0.40       9.4       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: Updating design information... (UID-85)
+Removing design 'hamming_transceiver'
+Removing design 'hamming_parity_gen_0'
+Removing design 'hamming_parity_gen_1'
+Removing design 'hamming_tx'
+Removing design 'hamming_rx'
+Removing design 'hamming_syndrome_chk'
+Removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+Removing library 'gtech'
+Removing library 'standard.sldb'
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library)
+                              /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+Information: compile falsified 162 infeasible paths. (OPT-1720)
+  Mapping Optimization (Phase 5)
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     351.9      0.16       7.0       0.0                          
+    0:00:01     346.1      0.16       7.0       0.0                          
+    0:00:01     346.1      0.16       7.0       0.0                          
+    0:00:01     346.1      0.16       7.0       0.0                          
+    0:00:01     346.1      0.16       7.0       0.0                          
+    0:00:01     322.4      0.16       6.7       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:01     320.5      0.16       6.5       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     320.5      0.16       6.5       0.0                          
+    0:00:02     322.1      0.16       6.6       0.0                          
+    0:00:02     322.1      0.16       6.6       0.0                          
+    0:00:02     327.2      0.16       6.8       0.0                          
+    0:00:02     331.7      0.16       6.6       0.0                          
+    0:00:02     331.7      0.16       6.6       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:02     331.7      0.16       6.6       0.0                          
+    0:00:02     331.7      0.16       6.6       0.0                          
+    0:00:02     329.8      0.16       6.6       0.0                          
+    0:00:02     329.8      0.16       6.6       0.0                          
+    0:00:02     329.8      0.16       6.6       0.0                          
+    0:00:02     329.8      0.16       6.6       0.0                          
+    0:00:02     329.8      0.16       6.6       0.0                          
+    0:00:02     328.8      0.16       6.6       0.0                          
+    0:00:02     328.8      0.16       6.6       0.0                          
+    0:00:02     328.8      0.16       6.6       0.0                          
+    0:00:02     328.8      0.16       6.6       0.0                          
+    0:00:02     328.8      0.16       6.6       0.0                          
+    0:00:02     328.8      0.16       6.6       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     328.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.2      0.16       6.5       0.0                          
+    0:00:02     327.4      0.16       6.5       0.0                          
+    0:00:02     337.8      0.16       6.5       0.0 u_tx/payload_reg_reg[10]/D
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Information: Updating design information... (UID-85)
+close $fmax_fp
+#-----------------------------------------------------------------------------
+# 2. Minimum Power Exploration (Clock Gating + Area Recovery)
+#-----------------------------------------------------------------------------
+set pwr_fp [open "${proj_dir}/syn/report/min_power_summary.rpt" w]
+file12
+puts $pwr_fp "=== Minimum Power Exploration Summary (${design}) ==="
+puts $pwr_fp "Strategies compared: baseline (4.0 ns), clock-gated (4.0 ns), relaxed low-power (100.0 ns + gate_clock)"
+puts $pwr_fp [string repeat "-" 80]
+close $pwr_fp
+set lp_configs [list     [list "baseline_4ns"      4.0   0]     [list "gate_clock_4ns"    4.0   1]     [list "low_pwr_100ns"   100.0   1] ]
+{baseline_4ns 4.0 0} {gate_clock_4ns 4.0 1} {low_pwr_100ns 100.0 1}
+foreach cfg $lp_configs {
+    set tag      [lindex $cfg 0]
+    set p        [lindex $cfg 1]
+    set use_cg   [lindex $cfg 2]
+
+    remove_design -all
+    analyze -library work -format verilog $rtl_files
+    elaborate $design -lib work
+    current_design $design
+    link
+
+    set CLK_PERIOD $p
+    source ${proj_dir}/syn/cons/cons.tcl
+
+    if {$use_cg} {
+        compile -gate_clock -map_effort high
+    } else {
+        compile -map_effort high
+    }
+
+    report_power -hierarchy > ${proj_dir}/syn/report/power_${tag}.rpt
+    report_area             > ${proj_dir}/syn/report/area_${tag}.rpt
+    report_qor              > ${proj_dir}/syn/report/qor_${tag}.rpt
+
+    set pwr_fp [open "${proj_dir}/syn/report/min_power_summary.rpt" a]
+    puts $pwr_fp "\n--- Config: ${tag} (CLK_PERIOD=${p} ns, gate_clock=${use_cg}) ---"
+    puts $pwr_fp "  Detailed report: ${proj_dir}/syn/report/power_${tag}.rpt"
+    puts $pwr_fp "  Area report    : ${proj_dir}/syn/report/area_${tag}.rpt"
+    close $pwr_fp
+}
+Removing design 'hamming_transceiver'
+Removing design 'hamming_parity_gen_0'
+Removing design 'hamming_parity_gen_1'
+Removing design 'hamming_tx'
+Removing design 'hamming_rx'
+Removing design 'hamming_syndrome_chk'
+Removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+Removing library 'gtech'
+Removing library 'standard.sldb'
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library)
+                              /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     337.8      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     293.7      0.00       0.0       0.0                          
+    0:00:00     292.9      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     292.9      0.00       0.0       0.0                          
+    0:00:00     292.9      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     292.3      0.00       0.0       0.0                          
+    0:00:00     289.9      0.00       0.0       0.0                          
+    0:00:00     289.9      0.00       0.0       0.0                          
+    0:00:00     289.9      0.00       0.0       0.0                          
+    0:00:00     289.9      0.00       0.0       0.0                          
+    0:00:00     289.9      0.00       0.0       0.0                          
+    0:00:00     289.9      0.00       0.0       0.0                          
+    0:00:00     289.9      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+    0:00:00     289.4      0.00       0.0       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Removing design 'hamming_transceiver'
+Removing design 'hamming_parity_gen_0'
+Removing design 'hamming_parity_gen_1'
+Removing design 'hamming_tx'
+Removing design 'hamming_rx'
+Removing design 'hamming_syndrome_chk'
+Removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+Removing library 'gtech'
+Removing library 'standard.sldb'
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library)
+                              /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'SNPS_CLOCK_GATE_HIGH_hamming_rx'
+  Mapping integrated clock gating circuitry
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'SNPS_CLOCK_GATE_HIGH_hamming_tx'
+  Mapping integrated clock gating circuitry
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: Skipping clock gating on design hamming_transceiver, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design hamming_parity_gen_0, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design SNPS_CLOCK_GATE_HIGH_hamming_tx, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design hamming_syndrome_chk, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design SNPS_CLOCK_GATE_HIGH_hamming_rx, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design hamming_parity_gen_1, since there are no registers. (PWR-806)
+Information: Performing clock-gating on design hamming_tx. (PWR-730)
+Information: Performing clock-gating on design hamming_rx. (PWR-730)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     295.0      0.00       0.0       0.0                          
+    0:00:01     295.0      0.00       0.0       0.0                          
+    0:00:01     295.0      0.00       0.0       0.0                          
+    0:00:01     295.0      0.00       0.0       0.0                          
+    0:00:01     295.0      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     260.7      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     259.9      0.00       0.0       0.0                          
+    0:00:01     257.5      0.00       0.0       0.0                          
+    0:00:01     257.5      0.00       0.0       0.0                          
+    0:00:01     257.5      0.00       0.0       0.0                          
+    0:00:01     257.5      0.00       0.0       0.0                          
+    0:00:01     257.5      0.00       0.0       0.0                          
+    0:00:01     257.5      0.00       0.0       0.0                          
+    0:00:01     257.5      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Removing design 'hamming_transceiver'
+Removing design 'SNPS_CLOCK_GATE_HIGH_hamming_rx'
+Removing design 'SNPS_CLOCK_GATE_HIGH_hamming_tx'
+Removing design 'hamming_parity_gen_0'
+Removing design 'hamming_parity_gen_1'
+Removing design 'hamming_tx'
+Removing design 'hamming_rx'
+Removing design 'hamming_syndrome_chk'
+Removing library 'NangateOpenCellLibrary_ss0p95vn40c'
+Removing library 'gtech'
+Removing library 'standard.sldb'
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+Current design is 'hamming_transceiver'.
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library)
+                              /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'SNPS_CLOCK_GATE_HIGH_hamming_rx'
+  Mapping integrated clock gating circuitry
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'SNPS_CLOCK_GATE_HIGH_hamming_tx'
+  Mapping integrated clock gating circuitry
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: Skipping clock gating on design hamming_transceiver, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design hamming_parity_gen_0, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design SNPS_CLOCK_GATE_HIGH_hamming_tx, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design hamming_syndrome_chk, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design SNPS_CLOCK_GATE_HIGH_hamming_rx, since there are no registers. (PWR-806)
+Information: Skipping clock gating on design hamming_parity_gen_1, since there are no registers. (PWR-806)
+Information: Performing clock-gating on design hamming_tx. (PWR-730)
+Information: Performing clock-gating on design hamming_rx. (PWR-730)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     295.0      0.00       0.0       0.0                          
+    0:00:00     295.0      0.00       0.0       0.0                          
+    0:00:00     295.0      0.00       0.0       0.0                          
+    0:00:00     295.0      0.00       0.0       0.0                          
+    0:00:00     295.0      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     260.7      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     259.9      0.00       0.0       0.0                          
+    0:00:00     257.5      0.00       0.0       0.0                          
+    0:00:00     257.5      0.00       0.0       0.0                          
+    0:00:00     257.5      0.00       0.0       0.0                          
+    0:00:00     257.5      0.00       0.0       0.0                          
+    0:00:00     257.5      0.00       0.0       0.0                          
+    0:00:00     257.5      0.00       0.0       0.0                          
+    0:00:00     257.5      0.00       0.0       0.0                          
+    0:00:00     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+    0:00:01     256.4      0.00       0.0       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+puts "=== PPA exploration complete. Check ${proj_dir}/syn/report/fmax_summary.rpt and ${proj_dir}/syn/report/min_power_summary.rpt ==="
+=== PPA exploration complete. Check /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/fmax_summary.rpt and /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/min_power_summary.rpt ===
+exit
+
+Memory usage for main task 96 Mbytes.
+Memory usage for this session 96 Mbytes.
+CPU usage for this session 12 seconds ( 0.00 hours ).
+
+Thank you...

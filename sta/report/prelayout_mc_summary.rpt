@@ -1,0 +1,8 @@
+=== Pre-Layout Multi-Corner STA Summary (hamming_transceiver) ===
+Library Corner                             | Setup WNS    | Hold WNS    
+--------------------------------------------------------------------------
+NangateOpenCellLibrary_ff1p25v0c           | 1.175689     | 0.022143    
+NangateOpenCellLibrary_ff1p25vn40c         | 1.262879     | 0.009758    
+NangateOpenCellLibrary_ss0p95v125c         | -0.610524    | 0.207919    
+NangateOpenCellLibrary_ss0p95vn40c         | 1.013094     | 0.047607    
+NangateOpenCellLibrary_tt1p1v25c           | 0.921028     | 0.056168    

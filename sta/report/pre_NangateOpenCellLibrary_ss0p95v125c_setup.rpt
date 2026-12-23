@@ -1,0 +1,201 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.00
+	-max_paths 10
+	-sort_by slack
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:09:56 2026
+****************************************
+
+
+  Startpoint: rx_link_in[5]
+               (input port clocked by clk)
+  Endpoint: u_rx/rx_valid_reg
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    2.00       2.00 f
+  rx_link_in[5] (in)                                      0.00       2.00 f
+  u_rx/u_syndrome_chk/u_parity_gen/U19/Z (XOR2_X1)        0.22       2.22 f
+  u_rx/u_syndrome_chk/u_parity_gen/U18/Z (XOR2_X1)        0.22       2.45 f
+  u_rx/u_syndrome_chk/u_parity_gen/U13/Z (XOR2_X1)        0.24       2.69 f
+  u_rx/u_syndrome_chk/u_parity_gen/U12/Z (XOR2_X1)        0.23       2.92 f
+  u_rx/u_syndrome_chk/U4/Z (XOR2_X1)                      0.22       3.14 f
+  u_rx/u_syndrome_chk/U1/ZN (OR4_X1)                      0.46       3.60 f
+  u_rx/U27/ZN (NOR4_X1)                                   0.35       3.95 r
+  u_rx/U21/ZN (NAND3_X1)                                  0.14       4.08 f
+  u_rx/U19/ZN (OAI21_X1)                                  0.10       4.18 r
+  u_rx/rx_valid_reg/D (DFFR_X1)                           0.01       4.19 r
+  data arrival time                                                  4.19
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (ideal)                             0.00       4.00
+  clock reconvergence pessimism                           0.00       4.00
+  clock uncertainty                                      -0.35       3.65
+  u_rx/rx_valid_reg/CK (DFFR_X1)                                     3.65 r
+  library setup time                                     -0.07       3.58
+  data required time                                                 3.58
+  ------------------------------------------------------------------------------
+  data required time                                                 3.58
+  data arrival time                                                 -4.19
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.61
+
+
+  Startpoint: rx_link_in[5]
+               (input port clocked by clk)
+  Endpoint: u_rx/CS_reg
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    2.00       2.00 f
+  rx_link_in[5] (in)                                      0.00       2.00 f
+  u_rx/u_syndrome_chk/u_parity_gen/U19/Z (XOR2_X1)        0.22       2.22 f
+  u_rx/u_syndrome_chk/u_parity_gen/U18/Z (XOR2_X1)        0.22       2.45 f
+  u_rx/u_syndrome_chk/u_parity_gen/U13/Z (XOR2_X1)        0.24       2.69 f
+  u_rx/u_syndrome_chk/u_parity_gen/U12/Z (XOR2_X1)        0.23       2.92 f
+  u_rx/u_syndrome_chk/U4/Z (XOR2_X1)                      0.22       3.14 f
+  u_rx/u_syndrome_chk/U1/ZN (OR4_X1)                      0.46       3.60 f
+  u_rx/U27/ZN (NOR4_X1)                                   0.35       3.95 r
+  u_rx/U21/ZN (NAND3_X1)                                  0.14       4.08 f
+  u_rx/U20/ZN (INV_X1)                                    0.07       4.15 r
+  u_rx/CS_reg/D (DFFR_X1)                                 0.01       4.16 r
+  data arrival time                                                  4.16
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (ideal)                             0.00       4.00
+  clock reconvergence pessimism                           0.00       4.00
+  clock uncertainty                                      -0.35       3.65
+  u_rx/CS_reg/CK (DFFR_X1)                                           3.65 r
+  library setup time                                     -0.06       3.59
+  data required time                                                 3.59
+  ------------------------------------------------------------------------------
+  data required time                                                 3.59
+  data arrival time                                                 -4.16
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.57
+
+
+  Startpoint: u_tx/CS_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: tx_link_out[1]
+               (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx/CS_reg_1_/CK (DFFR_X1)                             0.00       0.00 r
+  u_tx/CS_reg_1_/Q (DFFR_X1)                              0.34       0.34 f
+  u_tx/U16/ZN (NAND2_X1)                                  0.18       0.52 r
+  u_tx/U8/ZN (INV_X1)                                     0.08       0.61 f
+  u_tx/U54/ZN (NOR2_X1)                                   0.17       0.78 r
+  u_tx/u_tx_parity/U19/Z (XOR2_X1)                        0.28       1.06 r
+  u_tx/u_tx_parity/U18/Z (XOR2_X1)                        0.29       1.35 r
+  u_tx/u_tx_parity/U13/Z (XOR2_X1)                        0.23       1.58 r
+  u_tx/u_tx_parity/U12/Z (XOR2_X1)                        0.19       1.76 r
+  u_tx/U5/ZN (AND2_X1)                                    0.10       1.87 r
+  tx_link_out[1] (out)                                    0.00       1.87 r
+  data arrival time                                                  1.87
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (ideal)                             0.00       4.00
+  clock reconvergence pessimism                           0.00       4.00
+  clock uncertainty                                      -0.35       3.65
+  output external delay                                  -2.00       1.65
+  data required time                                                 1.65
+  ------------------------------------------------------------------------------
+  data required time                                                 1.65
+  data arrival time                                                 -1.87
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.22
+
+
+  Startpoint: rx_link_in[5]
+               (input port clocked by clk)
+  Endpoint: u_rx/rx_error_reg
+               (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    2.00       2.00 f
+  rx_link_in[5] (in)                                      0.00       2.00 f
+  u_rx/u_syndrome_chk/u_parity_gen/U19/Z (XOR2_X1)        0.22       2.22 f
+  u_rx/u_syndrome_chk/u_parity_gen/U18/Z (XOR2_X1)        0.22       2.45 f
+  u_rx/u_syndrome_chk/u_parity_gen/U13/Z (XOR2_X1)        0.24       2.69 f
+  u_rx/u_syndrome_chk/u_parity_gen/U12/Z (XOR2_X1)        0.23       2.92 f
+  u_rx/u_syndrome_chk/U4/Z (XOR2_X1)                      0.22       3.14 f
+  u_rx/u_syndrome_chk/U1/ZN (OR4_X1)                      0.46       3.60 f
+  u_rx/rx_error_reg/D (DFFR_X1)                           0.01       3.61 f
+  data arrival time                                                  3.61
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (ideal)                             0.00       4.00
+  clock reconvergence pessimism                           0.00       4.00
+  clock uncertainty                                      -0.35       3.65
+  u_rx/rx_error_reg/CK (DFFR_X1)                                     3.65 r
+  library setup time                                     -0.14       3.51
+  data required time                                                 3.51
+  ------------------------------------------------------------------------------
+  data required time                                                 3.51
+  data arrival time                                                 -3.61
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.10
+
+
+  Startpoint: u_tx/CS_reg_1_
+               (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: tx_link_out[0]
+               (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx/CS_reg_1_/CK (DFFR_X1)                             0.00       0.00 r
+  u_tx/CS_reg_1_/Q (DFFR_X1)                              0.34       0.34 f
+  u_tx/U16/ZN (NAND2_X1)                                  0.18       0.52 r
+  u_tx/U8/ZN (INV_X1)                                     0.08       0.61 f
+  u_tx/U54/ZN (NOR2_X1)                                   0.17       0.78 r
+  u_tx/u_tx_parity/U19/Z (XOR2_X1)                        0.28       1.06 r
+  u_tx/u_tx_parity/U18/Z (XOR2_X1)                        0.29       1.35 r
+  u_tx/u_tx_parity/U14/Z (XOR2_X1)                        0.21       1.55 r
+  u_tx/U7/ZN (AND2_X1)                                    0.10       1.66 r
+  tx_link_out[0] (out)                                    0.00       1.66 r
+  data arrival time                                                  1.66
+
+  clock clk (rise edge)                                   4.00       4.00
+  clock network delay (ideal)                             0.00       4.00
+  clock reconvergence pessimism                           0.00       4.00
+  clock uncertainty                                      -0.35       3.65
+  output external delay                                  -2.00       1.65
+  data required time                                                 1.65
+  ------------------------------------------------------------------------------
+  data required time                                                 1.65
+  data arrival time                                                 -1.66
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.01
+
+
+1

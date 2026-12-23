@@ -1,0 +1,95 @@
+#@ # 
+#@ # Running fm_shell Version L-2016.03-SP1 for linux64 -- Apr 13, 2016
+#@ # Date:   Wed Dec 23 21:12:00 2026
+#@ # Run by: ICer@IC_EDA
+#@ 
+
+source /home/synopsys/Formality2016/admin/setup/.synopsys_fm.setup
+#@ # -- Starting source /home/synopsys/Formality2016/admin/setup/.synopsys_fm.setup
+
+#@ #
+#@ # .synopsys_fm.setup: Initialization File for Formality
+#@ #
+#@ 
+#@ 
+#@ #
+#@ # Enable stack trace output on fatal.  Not available for all architectures.
+#@ #
+#@ if { $sh_arch == "sparc" || $sh_arch == "sparcOS5" ||      $sh_arch == "hp700" || $sh_arch == "hpux10" } {
+#@   set_unix_variable SYNOPSYS_TRACE ""
+#@ }
+#@ 
+#@ #
+#@ # Variable settings
+#@ #
+#@ set sh_new_variable_message true
+#@ 
+#@ #
+#@ # Synopsys strongly recommends that you uncomment the following command
+#@ # in order to set sh_command_abbrev_mode to the value "Command-Line-Only".
+#@ # Command abbreviation is intended as an interactive convenience.  Using
+#@ # abbreviations in scripts can cause commands to fail in subsequent releases.
+#@ # 
+#@ #set sh_command_abbrev_mode "Command-Line-Only"
+#@ 
+#@ #
+#@ # Some useful aliases
+#@ #
+#@ alias list_commands		help
+#@ 
+#@ #
+#@ # The alias of q to quit is commented out.  Remove the comment 
+#@ # character if you want this alias.  Some users find that having 
+#@ # this particular alias causes problems when mixed with page-mode
+#@ # for reports - an accidental repeated 'q' not only cancels the
+#@ # output but exits the tool.
+#@ #
+#@ #alias q quit
+#@ # -- End source /home/synopsys/Formality2016/admin/setup/.synopsys_fm.setup
+
+source -echo -verbose fm_syn_vs_pnr.tcl
+#@ # -- Starting source fm_syn_vs_pnr.tcl
+
+#@ #-----------------------------------------------------------------------------
+#@ # File        : formality/fm_syn_vs_pnr.tcl
+#@ # Description : Formal Equivalence Verification (Post-Synthesis vs Post-Layout)
+#@ #               Compares synthesized netlist against ICC2 no-PG netlist.
+#@ # Run from formality/ directory: fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log
+#@ #-----------------------------------------------------------------------------
+#@ 
+#@ set design hamming_transceiver
+#@ 
+#@ if {[info exists ::env(PROJECT_DIR)]} {
+#@     set proj_dir $::env(PROJECT_DIR)
+#@ } else {
+#@     set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+#@ }
+#@ 
+#@ if {[info exists ::env(NANGATE45_DIR)]} {
+#@     set sc_dir $::env(NANGATE45_DIR)
+#@ } else {
+#@     set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+#@ }
+#@ 
+#@ file mkdir ${proj_dir}/formality/report
+#@ 
+#@ set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM"
+#@ read_db -technology_library [list NangateOpenCellLibrary_ss0p95vn40c.db]
+#@ 
+#@ # Reference container (post-synthesis gate-level netlist)
+#@ read_verilog -container r ${proj_dir}/syn/output/${design}.v
+#@ set_top r:/WORK/${design}
+#@ 
+#@ # Implementation container (post-layout netlist without PG pins)
+#@ read_verilog -container i ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+#@ set_top i:/WORK/${design}
+#@ 
+#@ match
+#@ verify
+#@ 
+#@ report_status > ${proj_dir}/formality/report/fm_syn_vs_pnr_status.rpt
+#@ report_matched_points > ${proj_dir}/formality/report/fm_syn_vs_pnr_matched.rpt
+#@ report_unmatched_points > ${proj_dir}/formality/report/fm_syn_vs_pnr_unmatched.rpt
+#@ report_failing_points > ${proj_dir}/formality/report/fm_syn_vs_pnr_failing.rpt
+#@ 
+#@ exit

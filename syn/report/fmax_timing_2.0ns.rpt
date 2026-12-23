@@ -1,0 +1,162 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 3
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:09:25 2026
+****************************************
+
+Operating Conditions: worst_low   Library: NangateOpenCellLibrary_ss0p95vn40c
+Wire Load Model Mode: top
+
+  Startpoint: rx_link_in[5]
+              (input port clocked by clk)
+  Endpoint: u_rx/rx_valid_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  hamming_transceiver
+                     5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 f
+  rx_link_in[5] (in)                                      0.00       1.00 f
+  u_rx/rx_link_in[5] (hamming_rx)                         0.00       1.00 f
+  u_rx/u_syndrome_chk/codeword_in[5] (hamming_syndrome_chk)
+                                                          0.00       1.00 f
+  u_rx/u_syndrome_chk/u_parity_gen/data_in[1] (hamming_parity_gen_1)
+                                                          0.00       1.00 f
+  u_rx/u_syndrome_chk/u_parity_gen/U19/Z (XOR2_X1)        0.07       1.07 f
+  u_rx/u_syndrome_chk/u_parity_gen/U18/Z (XOR2_X1)        0.07       1.14 f
+  u_rx/u_syndrome_chk/u_parity_gen/U13/Z (XOR2_X1)        0.07       1.21 f
+  u_rx/u_syndrome_chk/u_parity_gen/U12/Z (XOR2_X1)        0.07       1.28 f
+  u_rx/u_syndrome_chk/u_parity_gen/parity_out[1] (hamming_parity_gen_1)
+                                                          0.00       1.28 f
+  u_rx/u_syndrome_chk/U4/Z (XOR2_X1)                      0.07       1.35 f
+  u_rx/u_syndrome_chk/U1/ZN (OR4_X1)                      0.10       1.45 f
+  u_rx/u_syndrome_chk/word_err (hamming_syndrome_chk)     0.00       1.45 f
+  u_rx/U27/ZN (NOR4_X1)                                   0.08       1.52 r
+  u_rx/U21/ZN (NAND3_X1)                                  0.05       1.57 f
+  u_rx/U12/ZN (OAI21_X1)                                  0.03       1.60 r
+  u_rx/rx_valid_reg/D (DFFR_X1)                           0.01       1.61 r
+  data arrival time                                                  1.61
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  clock uncertainty                                      -0.35       1.65
+  u_rx/rx_valid_reg/CK (DFFR_X1)                          0.00       1.65 r
+  library setup time                                     -0.02       1.63
+  data required time                                                 1.63
+  --------------------------------------------------------------------------
+  data required time                                                 1.63
+  data arrival time                                                 -1.61
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: rx_link_in[5]
+              (input port clocked by clk)
+  Endpoint: u_rx/CS_reg
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  hamming_transceiver
+                     5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    1.00       1.00 f
+  rx_link_in[5] (in)                                      0.00       1.00 f
+  u_rx/rx_link_in[5] (hamming_rx)                         0.00       1.00 f
+  u_rx/u_syndrome_chk/codeword_in[5] (hamming_syndrome_chk)
+                                                          0.00       1.00 f
+  u_rx/u_syndrome_chk/u_parity_gen/data_in[1] (hamming_parity_gen_1)
+                                                          0.00       1.00 f
+  u_rx/u_syndrome_chk/u_parity_gen/U19/Z (XOR2_X1)        0.07       1.07 f
+  u_rx/u_syndrome_chk/u_parity_gen/U18/Z (XOR2_X1)        0.07       1.14 f
+  u_rx/u_syndrome_chk/u_parity_gen/U13/Z (XOR2_X1)        0.07       1.21 f
+  u_rx/u_syndrome_chk/u_parity_gen/U12/Z (XOR2_X1)        0.07       1.28 f
+  u_rx/u_syndrome_chk/u_parity_gen/parity_out[1] (hamming_parity_gen_1)
+                                                          0.00       1.28 f
+  u_rx/u_syndrome_chk/U4/Z (XOR2_X1)                      0.07       1.35 f
+  u_rx/u_syndrome_chk/U1/ZN (OR4_X1)                      0.10       1.45 f
+  u_rx/u_syndrome_chk/word_err (hamming_syndrome_chk)     0.00       1.45 f
+  u_rx/U27/ZN (NOR4_X1)                                   0.08       1.52 r
+  u_rx/U21/ZN (NAND3_X1)                                  0.05       1.57 f
+  u_rx/U20/ZN (INV_X1)                                    0.03       1.60 r
+  u_rx/CS_reg/D (DFFR_X1)                                 0.01       1.61 r
+  data arrival time                                                  1.61
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  clock uncertainty                                      -0.35       1.65
+  u_rx/CS_reg/CK (DFFR_X1)                                0.00       1.65 r
+  library setup time                                     -0.02       1.63
+  data required time                                                 1.63
+  --------------------------------------------------------------------------
+  data required time                                                 1.63
+  data arrival time                                                 -1.61
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+  Startpoint: u_tx/CS_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: tx_link_out[1]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  hamming_transceiver
+                     5K_hvratio_1_1        NangateOpenCellLibrary_ss0p95vn40c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  u_tx/CS_reg[1]/CK (DFFR_X1)                             0.00       0.00 r
+  u_tx/CS_reg[1]/Q (DFFR_X1)                              0.13       0.13 f
+  u_tx/U16/ZN (NAND2_X1)                                  0.06       0.19 r
+  u_tx/U6/ZN (INV_X1)                                     0.04       0.23 f
+  u_tx/U54/ZN (NOR2_X1)                                   0.05       0.27 r
+  u_tx/u_tx_parity/data_in[2] (hamming_parity_gen_0)      0.00       0.27 r
+  u_tx/u_tx_parity/U19/Z (XOR2_X1)                        0.08       0.35 r
+  u_tx/u_tx_parity/U18/Z (XOR2_X1)                        0.08       0.43 r
+  u_tx/u_tx_parity/U13/Z (XOR2_X1)                        0.07       0.50 r
+  u_tx/u_tx_parity/U12/Z (XOR2_X1)                        0.06       0.56 r
+  u_tx/u_tx_parity/parity_out[1] (hamming_parity_gen_0)
+                                                          0.00       0.56 r
+  u_tx/U5/ZN (AND2_X1)                                    0.04       0.60 r
+  u_tx/tx_link_out[1] (hamming_tx)                        0.00       0.60 r
+  tx_link_out[1] (out)                                    0.00       0.60 r
+  data arrival time                                                  0.60
+
+  clock clk (rise edge)                                   2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  clock uncertainty                                      -0.35       1.65
+  output external delay                                  -1.00       0.65
+  data required time                                                 0.65
+  --------------------------------------------------------------------------
+  data required time                                                 0.65
+  data arrival time                                                 -0.60
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.05
+
+
+1

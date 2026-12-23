@@ -1,0 +1,333 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+Initializing...
+Initializing gui preferences from file  /home/ICer/.synopsys_dv_prefs.tcl
+#-----------------------------------------------------------------------------
+# File        : syn/scripts/syn.tcl
+# Description : Synopsys Design Compiler synthesis script for NanGate45 PDK.
+# Run from syn/ directory: dc_shell -f scripts/syn.tcl | tee report/syn.log
+#-----------------------------------------------------------------------------
+set design hamming_transceiver
+hamming_transceiver
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+if {[info exists ::env(CLK_PERIOD)]} {
+    set CLK_PERIOD $::env(CLK_PERIOD)
+} else {
+    set CLK_PERIOD 4.0
+}
+4.0
+# Ensure output, report, and work directories exist
+file mkdir ${proj_dir}/syn/report ${proj_dir}/syn/output ${proj_dir}/syn/work
+# Configure libraries
+set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM ${proj_dir}/rtl"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM /home/ICer/Hamming15-11-ASIC-Transceiver/rtl
+set_app_var target_library "NangateOpenCellLibrary_ss0p95vn40c.db"
+NangateOpenCellLibrary_ss0p95vn40c.db
+set_app_var link_library   "* NangateOpenCellLibrary_ss0p95vn40c.db"
+* NangateOpenCellLibrary_ss0p95vn40c.db
+define_design_lib work -path ${proj_dir}/syn/work
+1
+set_svf ${proj_dir}/syn/output/${design}.svf
+1
+# Analyze and elaborate all RTL source files
+analyze -library work -format verilog [list     ${proj_dir}/rtl/hamming_parity_gen.v     ${proj_dir}/rtl/hamming_syndrome_chk.v     ${proj_dir}/rtl/hamming_tx.v     ${proj_dir}/rtl/hamming_rx.v     ${proj_dir}/rtl/hamming_transceiver.v ]
+Running PRESTO HDLC
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_parity_gen.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_syndrome_chk.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v
+Compiling source file /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_transceiver.v
+Presto compilation completed successfully.
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+1
+elaborate $design -lib work
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/gtech.db'
+Loading db file '/home/synopsys/syn/O-2018.06-SP1/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Presto compilation completed successfully.
+Elaborated 1 design.
+Current design is now 'hamming_transceiver'.
+Information: Building the design 'hamming_tx'. (HDL-193)
+
+Statistics for case statements in always block at line 44 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            48            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_tx line 31 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_tx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   payload_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       CS_reg        | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_rx'. (HDL-193)
+Warning:  /home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v:51: DEFAULT branch of CASE statement cannot be reached. (ELAB-311)
+
+Statistics for case statements in always block at line 45 in file
+	'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            51            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 37 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|       CS_reg        | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Inferred memory devices in process
+	in routine hamming_rx line 90 in file
+		'/home/ICer/Hamming15-11-ASIC-Transceiver/rtl/hamming_rx.v'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     rx_data_reg     | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|    rx_valid_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+|    rx_error_reg     | Flip-flop |   1   |  N  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Information: Building the design 'hamming_parity_gen'. (HDL-193)
+Presto compilation completed successfully.
+Information: Building the design 'hamming_syndrome_chk'. (HDL-193)
+Presto compilation completed successfully.
+1
+current_design $design
+Current design is 'hamming_transceiver'.
+{hamming_transceiver}
+link
+
+  Linking design 'hamming_transceiver'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (5 designs)               /home/ICer/Hamming15-11-ASIC-Transceiver/syn/hamming_transceiver.db, etc
+  NangateOpenCellLibrary_ss0p95vn40c (library) /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db
+
+1
+# Structural check before synthesis
+check_design > ${proj_dir}/syn/report/check_design.rpt
+# Apply timing and area constraints
+source ${proj_dir}/syn/cons/cons.tcl
+1
+# Sanity-check timing constraints and design setup
+report_clock > ${proj_dir}/syn/report/synth_clock.rpt
+check_timing > ${proj_dir}/syn/report/check_timing.rpt
+report_lib NangateOpenCellLibrary_ss0p95vn40c > ${proj_dir}/syn/report/lib_info.rpt
+report_design > ${proj_dir}/syn/report/design_info.rpt
+# Synthesize and map to NanGate45 standard cells
+compile -map_effort high
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | O-2018.06-DWBB_201806.1 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+
+Information: There are 15 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'hamming_parity_gen_0'
+  Processing 'hamming_syndrome_chk'
+  Processing 'hamming_rx'
+  Processing 'hamming_tx'
+  Processing 'hamming_transceiver'
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Mapping Optimizations  (High effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:01     337.8      0.00       0.0       0.0                          
+    0:00:02     337.8      0.00       0.0       0.0                          
+    0:00:02     337.8      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     293.7      0.00       0.0       0.0                          
+    0:00:02     292.9      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:02     292.9      0.00       0.0       0.0                          
+    0:00:02     292.9      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     292.3      0.00       0.0       0.0                          
+    0:00:02     289.9      0.00       0.0       0.0                          
+    0:00:02     289.9      0.00       0.0       0.0                          
+    0:00:02     289.9      0.00       0.0       0.0                          
+    0:00:02     289.9      0.00       0.0       0.0                          
+    0:00:02     289.9      0.00       0.0       0.0                          
+    0:00:02     289.9      0.00       0.0       0.0                          
+    0:00:02     289.9      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+    0:00:02     289.4      0.00       0.0       0.0                          
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+1
+# Generate comprehensive synthesis reports
+report_area      > ${proj_dir}/syn/report/synth_area.rpt
+report_cell      > ${proj_dir}/syn/report/synth_cells.rpt
+report_qor       > ${proj_dir}/syn/report/synth_qor.rpt
+report_resources > ${proj_dir}/syn/report/synth_resources.rpt
+report_timing -delay_type max -max_paths 10 > ${proj_dir}/syn/report/synth_timing_max.rpt
+report_timing -delay_type min -max_paths 10 > ${proj_dir}/syn/report/synth_timing_min.rpt
+report_power -hierarchy > ${proj_dir}/syn/report/synth_power.rpt
+# Normalize names for downstream Verilog/PT/ICC2/Formality flows
+define_name_rules no_case -case_insensitive
+1
+change_names -rule no_case -hierarchy
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[4]' is connecting multiple ports. (UCN-1)
+1
+change_names -rule verilog -hierarchy
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design hamming_syndrome_chk, net 'codeword_in[4]' is connecting multiple ports. (UCN-1)
+1
+set verilogout_no_tri true
+true
+set verilogout_equation false
+false
+# Write post-synthesis deliverables
+write_sdc ${proj_dir}/syn/output/${design}.sdc
+1
+write -hierarchy -format verilog -output ${proj_dir}/syn/output/${design}.v
+Writing verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+write -f ddc -hierarchy -output ${proj_dir}/syn/output/${design}.ddc
+Writing ddc file '/home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.ddc'.
+1
+write_sdf ${proj_dir}/syn/output/${design}.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf'. (WT-3)
+1
+# Stop recording Formality SVF
+set_svf -off
+1
+puts "=== Synthesis complete for ${design} (CLK_PERIOD=${CLK_PERIOD} ns) ==="
+=== Synthesis complete for hamming_transceiver (CLK_PERIOD=4.0 ns) ===
+exit
+
+Memory usage for main task 95 Mbytes.
+Memory usage for this session 95 Mbytes.
+CPU usage for this session 15 seconds ( 0.00 hours ).
+
+Thank you...

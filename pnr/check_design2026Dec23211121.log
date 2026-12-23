@@ -1,0 +1,150 @@
+****************************************
+Report : Data Mismatches
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:11:21 2026
+****************************************
+No mismatches exist on the design.
+1
+1
+NEX: 199 nets
+NEX: 100.00%(199/199) nets are valid placed
+
+Histogram of "num of nodes per net"
+  value: 	percent%
+     2: 	68.3% (peak)
+     3: 	13.6% 
+     4: 	9.5% (average = 4) 
+     5: 	4.0% 
+    10: 	2.5% 
+    20: 	1.0% 
+    100: 	1.0% 
+
+
+Histogram of "net bbox size(um)"
+  value: 	percent%
+   1.00: 	15.1% 
+   2.00: 	17.6% (peak)
+   3.00: 	9.0% 
+   4.00: 	5.5% 
+   5.00: 	33.7% (average = 6.4) 
+   10.00: 	16.6% 
+   20.00: 	2.5% 
+
+
+Histogram of "net bbox aspect()"
+  value: 	percent%
+   1.00: 	8.5% 
+   1.10: 	12.6% (peak)
+   1.20: 	6.0% 
+   1.30: 	4.5% 
+   1.40: 	5.5% 
+   1.50: 	2.5% 
+   1.60: 	8.0% 
+   1.70: 	3.5% 
+   1.80: 	3.0% 
+   1.90: 	2.0% 
+   2.00: 	10.6% (average = 2.4) 
+   2.50: 	7.0% 
+   3.00: 	14.1% 
+   4.00: 	7.5% 
+   5.00: 	3.5% 
+   10.00: 	1.0% 
+
+NEX: 155 insts
+
+Histogram of "inst bbox size(um)"
+  value: 	percent%
+   1.00: 	82.6% (average = 2.0) (peak)
+   3.00: 	17.4% 
+
+NEX: 1 NDR rules: 
+  [0] clock_ndr
+1
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal1
+Cell Max-Routing-Layer = metal10
+Warning: Ignore 2 top cell ports with no pins. (ZRT-027)
+Info: number of net_type_blockage: 0 
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.165. (ZRT-026)
+Printing options for 'route.common.*'
+
+Printing options for 'route.detail.*'
+detail.force_end_on_preferred_grid                      :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+
+============================================
+==  Check for overlap of standard cells   ==
+============================================
+
+>>>>>> No overlap of standard cells found
+
+============================================
+==     Check for min-grid violations      ==
+============================================
+
+>>>>>> No min-grid violations found
+
+
+============================================
+==    Check for out-of-boundary ports     ==
+============================================
+
+>>>>>> No out-of-boundary error found
+
+============================================
+==        Check for blocked ports         ==
+============================================
+
+>>>>>> No blocked ports found
+
+>>>>>> No blocked nets found
+
+============================================
+==     Check for shielding violations     ==
+============================================
+
+>>>>>> The following Non-PG net has a shape with shape_use shield_route
+
+>>> No non-PG net has a shape with shape_use shield_route.
+
+>>>>>> The following PG net has shape with shape_use detail_route and shape length is too long.
+
+>>> No PG net has shape with shape_use detail_route and shape length is too long.
+
+>>>>>> The following nets with shield non-default rule has no internal data representation in Zroute.
+
+>>> No nets with shield non-default rule has no internal data representation in Zroute.
+
+============================================
+==     Check for via cut blockage violation   ==
+============================================
+
+>>>>>> The following via cut blockages are wrongly treated as real vias.
+
+>>> No via cut blockage is wrongly treated as real via.
+
+============================================
+==     Check for custom via definition    ==
+============================================
+
+>>> No custom via definition has too many cuts
+
+============================================
+==          Check for via master          ==
+============================================
+
+>>> The total number of via master definition is 40
+
+===============================================
+==     Check non-default rule setting        ==
+===============================================
+
+>>> No NDR width is larger than signalRouteMaxWidth
+
+>>> No NDR shield width is larger than signalRouteMaxWidth
+
+End of check_routability
+1

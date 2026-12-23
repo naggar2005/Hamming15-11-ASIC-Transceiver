@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:09:21 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               9.00
+  Critical Path Length:          0.61
+  Critical Path Slack:           1.01
+  Critical Path Clk Period:      4.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          5
+  Hierarchical Port Count:        121
+  Leaf Cell Count:                155
+  Buf/Inv Cell Count:              25
+  Buf Cell Count:                   0
+  Inv Cell Count:                  25
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:       128
+  Sequential Cell Count:           27
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:      145.767999
+  Noncombinational Area:   143.640005
+  Buf/Inv Area:             13.300000
+  Total Buffer Area:             0.00
+  Total Inverter Area:          13.30
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:               289.408004
+  Design Area:             289.408004
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:           197
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: IC_EDA
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.07
+  Logic Optimization:                  0.23
+  Mapping Optimization:                0.27
+  -----------------------------------------
+  Overall Compile Time:                1.91
+  Overall Compile Wall Clock Time:     2.15
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
