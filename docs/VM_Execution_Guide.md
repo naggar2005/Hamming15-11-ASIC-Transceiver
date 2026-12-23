@@ -177,12 +177,13 @@ To inspect schematics or layouts in GUI:
 
 ## 4. Bonus 2 — Running the Entire Flow with One Command
 
-Using **Makefile**:
+Using **Makefile** (automatically saves each step's stdout+stderr to `logs/<target>.log` and appends to `logs/full_run.log`):
 ```bash
-make all       # Full RTL -> GDSII flow
-make ppa       # Fmax & minimum power exploration
-make package   # Build ASIC_Project_Submission.zip
-make clean     # Clean all generated scratch/reports/outputs
+make all        # Full RTL -> GDSII flow
+make ppa        # Fmax & minimum power exploration
+make package    # Build ASIC_Project_Submission.zip
+make clean_logs # Remove logs/*.log only
+make clean      # Clean all generated scratch/logs/reports/outputs
 ```
 Or using the **Master TCL Script**:
 ```bash

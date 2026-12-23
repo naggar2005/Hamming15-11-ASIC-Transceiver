@@ -23,11 +23,11 @@ if {[file exists work_gls_pnr/_info]} {
 vlib work_gls_pnr
 vmap work work_gls_pnr
 
-vlog -work work_gls_pnr +define+NTC +define+SDF_PNR \
+vlog -work work_gls_pnr -timescale 1ns/1ps +define+NTC +define+RECREM \
     $pdk_verilog \
     ${proj_dir}/pnr/output/hamming_transceiver_icc2_nopg.v \
     ${proj_dir}/tb/tb_hamming_transceiver.v
 
-vsim -c -voptargs="+acc" -l logs/sim_gls_pnr.log -t 1ps +maxdelays -sdftyp /tb_hamming_transceiver/dut=${proj_dir}/pnr/output/hamming_transceiver_icc2.sdf work_gls_pnr.tb_hamming_transceiver
+vsim -c -voptargs="+acc" -l logs/sim_gls_pnr.log -t 1ps -sdfmax /tb_hamming_transceiver/dut=${proj_dir}/pnr/output/hamming_transceiver_icc2.sdf work_gls_pnr.tb_hamming_transceiver
 run -all
 quit -f

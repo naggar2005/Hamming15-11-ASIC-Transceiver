@@ -38,6 +38,7 @@ if {[file isdirectory $proj_dir]} {
 
 proc make_dirs {} {
     set dir_list [list \
+        "logs" \
         "matlab/vectors" \
         "sim/logs" \
         "sim/waves" \
@@ -57,11 +58,23 @@ proc make_dirs {} {
     puts "\[DIRS\] All project directories ready."
 }
 
-proc run_in_dir {subdir cmd} {
+proc run_in_dir {subdir cmd {log_name ""}} {
     global root_dir
     puts "\n>>> Executing in ${subdir}: ${cmd}"
+    set wrapped $cmd
+    if {$log_name ne ""} {
+        set log_dir [file join $root_dir "logs"]
+        file mkdir $log_dir
+        set step_log [file join $log_dir "${log_name}.log"]
+        set full_log [file join $log_dir "full_run.log"]
+        set ts [clock format [clock seconds] -format "%Y-%m-%d %H:%M:%S"]
+        set fp [open $full_log a]
+        puts $fp "\n========== \[${ts}\] TARGET: ${log_name} =========="
+        close $fp
+        set wrapped "set -o pipefail; (${cmd}) 2>&1 | tee \"${step_log}\" | tee -a \"${full_log}\""
+    }
     cd [file join $root_dir $subdir]
-    set rc [catch {exec sh -c $cmd >@ stdout 2>@ stderr} err]
+    set rc [catch {exec bash -c $wrapped >@ stdout 2>@ stderr} err]
     cd $root_dir
     if {$rc != 0} {
         puts stderr "\[ERROR\] Step failed in ${subdir}: ${err}"
@@ -71,46 +84,47 @@ proc run_in_dir {subdir cmd} {
 
 proc step_matlab {} {
     make_dirs
-    run_in_dir "." "matlab -batch \"run('matlab/hamming15_11_golden.m')\""
+    run_in_dir "." "matlab -batch \"run('matlab/hamming15_11_golden.m')\"" "matlab"
 }
 
 proc step_sim_rtl {} {
     make_dirs
-    run_in_dir "sim" "rm -rf work && vlib work && vmap work work && vlog -work work ../rtl/hamming_parity_gen.v ../rtl/hamming_syndrome_chk.v ../rtl/hamming_tx.v ../rtl/hamming_rx.v ../rtl/hamming_transceiver.v ../tb/tb_hamming_tx.v ../tb/tb_hamming_rx.v ../tb/tb_hamming_transceiver.v && vsim -c -voptargs=+acc -l logs/sim_tx.log work.tb_hamming_tx -do \"run -all; quit -f\" && vsim -c -voptargs=+acc -l logs/sim_rx.log work.tb_hamming_rx -do \"run -all; quit -f\" && vsim -c -voptargs=+acc -l logs/sim_transceiver.log work.tb_hamming_transceiver -do \"run -all; quit -f\""
+    run_in_dir "sim" "rm -rf work && vlib work && vmap work work && vlog -work work ../rtl/hamming_parity_gen.v ../rtl/hamming_syndrome_chk.v ../rtl/hamming_tx.v ../rtl/hamming_rx.v ../rtl/hamming_transceiver.v ../tb/tb_hamming_tx.v ../tb/tb_hamming_rx.v ../tb/tb_hamming_transceiver.v && vsim -c -voptargs=+acc -l logs/sim_tx.log work.tb_hamming_tx -do \"run -all; quit -f\" && vsim -c -voptargs=+acc -l logs/sim_rx.log work.tb_hamming_rx -do \"run -all; quit -f\" && vsim -c -voptargs=+acc -l logs/sim_transceiver.log work.tb_hamming_transceiver -do \"run -all; quit -f\"" "sim_rtl"
 }
 
 proc step_verify_golden {} {
-    run_in_dir "." "matlab -batch \"run('matlab/verify_rtl_against_matlab.m')\""
+    make_dirs
+    run_in_dir "." "matlab -batch \"run('matlab/verify_rtl_against_matlab.m')\"" "verify_golden"
 }
 
 proc step_syn {} {
     make_dirs
-    run_in_dir "syn" "dc_shell -f scripts/syn.tcl | tee report/syn.log"
+    run_in_dir "syn" "dc_shell -f scripts/syn.tcl | tee report/syn.log" "syn"
 }
 
 proc step_ppa {} {
     make_dirs
-    run_in_dir "syn" "dc_shell -f scripts/syn_ppa_exploration.tcl | tee report/ppa_explore.log"
+    run_in_dir "syn" "dc_shell -f scripts/syn_ppa_exploration.tcl | tee report/ppa_explore.log" "ppa"
 }
 
 proc step_formality {} {
     make_dirs
-    run_in_dir "formality" "fm_shell -f fm_rtl_vs_syn.tcl | tee report/fm_rtl_vs_syn.log"
+    run_in_dir "formality" "fm_shell -f fm_rtl_vs_syn.tcl | tee report/fm_rtl_vs_syn.log" "formality"
 }
 
 proc step_sta_pre {} {
     make_dirs
-    run_in_dir "sta" "pt_shell -f pt_prelayout_mc.tcl | tee report/pt_prelayout.log"
+    run_in_dir "sta" "pt_shell -f pt_prelayout_mc.tcl | tee report/pt_prelayout.log" "sta_pre"
 }
 
 proc step_gls_syn {} {
     make_dirs
-    run_in_dir "sim" "vsim -c -do run_gls_syn.do"
+    run_in_dir "sim" "vsim -c -do run_gls_syn.do" "gls_syn"
 }
 
 proc step_ndm {} {
     make_dirs
-    run_in_dir "pnr" "icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log"
+    run_in_dir "pnr" "icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log" "ndm"
 }
 
 proc step_pnr {} {
@@ -120,22 +134,22 @@ proc step_pnr {} {
         puts "\[PNR\] Building pnr/ndm/nangate45.ndm from PDK via icc2_lm_shell..."
         step_ndm
     }
-    run_in_dir "pnr" "icc2_shell -f scripts/pnr.tcl | tee report/pnr.log"
+    run_in_dir "pnr" "icc2_shell -f scripts/pnr.tcl | tee report/pnr.log" "pnr"
 }
 
 proc step_sta_post {} {
     make_dirs
-    run_in_dir "sta" "pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log"
+    run_in_dir "sta" "pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log" "sta_post"
 }
 
 proc step_formality_pnr {} {
     make_dirs
-    run_in_dir "formality" "fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log"
+    run_in_dir "formality" "fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log" "formality_pnr"
 }
 
 proc step_gls_pnr {} {
     make_dirs
-    run_in_dir "sim" "vsim -c -do run_gls_pnr.do"
+    run_in_dir "sim" "vsim -c -do run_gls_pnr.do" "gls_pnr"
 }
 
 proc step_clean {} {
@@ -153,6 +167,7 @@ proc step_clean {} {
         }
     }
     foreach pattern [list \
+        "logs/*.log" \
         "syn/report/*.rpt" "syn/report/*.log" \
         "syn/output/*.v" "syn/output/*.sdc" "syn/output/*.ddc" "syn/output/*.sdf" "syn/output/*.svf" \
         "formality/report/*.rpt" "formality/report/*.log" \

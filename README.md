@@ -183,6 +183,7 @@ tclsh run_all.tcl all
 
 # 6. Build submission ZIP or clean generated files
 make package
+make clean_logs   # Clear logs/*.log only
 make clean
 ```
 

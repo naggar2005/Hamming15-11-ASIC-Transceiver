@@ -56,8 +56,13 @@ foreach p $periods {
     } else {
         set fmax 0.0
     }
-    set area [get_attribute [current_design] area]
-    if {$area eq ""} { set area 0.0 }
+    set area 0.0
+    foreach_in_collection c [get_cells -quiet -hier -filter "is_hierarchical == false"] {
+        set ca [get_attribute -quiet $c area]
+        if {$ca ne ""} {
+            set area [expr {$area + $ca}]
+        }
+    }
 
     puts $fmax_fp [format "%-12.3f | %-12.4f | %-12.4f | %-14.2f | %-12.2f" $p $wns $t_min $fmax $area]
     report_timing -delay_type max -max_paths 3 > ${proj_dir}/syn/report/fmax_timing_${p}ns.rpt

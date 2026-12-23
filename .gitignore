@@ -1,4 +1,5 @@
 # Simulator scratch and compiled libraries
+/logs/
 work/
 sim/work/
 *.wlf

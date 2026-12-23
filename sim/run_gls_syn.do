@@ -23,11 +23,11 @@ if {[file exists work_gls_syn/_info]} {
 vlib work_gls_syn
 vmap work work_gls_syn
 
-vlog -work work_gls_syn +define+NTC +define+SDF_SYN \
+vlog -work work_gls_syn -timescale 1ns/1ps +define+NTC +define+RECREM \
     $pdk_verilog \
     ${proj_dir}/syn/output/hamming_transceiver.v \
     ${proj_dir}/tb/tb_hamming_transceiver.v
 
-vsim -c -voptargs="+acc" -l logs/sim_gls_syn.log -t 1ps +maxdelays -sdftyp /tb_hamming_transceiver/dut=${proj_dir}/syn/output/hamming_transceiver.sdf work_gls_syn.tb_hamming_transceiver
+vsim -c -voptargs="+acc" -l logs/sim_gls_syn.log -t 1ps -sdfmax /tb_hamming_transceiver/dut=${proj_dir}/syn/output/hamming_transceiver.sdf work_gls_syn.tb_hamming_transceiver
 run -all
 quit -f

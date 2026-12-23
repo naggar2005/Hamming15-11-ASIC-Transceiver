@@ -40,7 +40,6 @@ puts $sum_fp [string repeat "-" 74]
 
 foreach db $db_files {
     set corner [file rootname $db]
-    remove_design -all
 
     set_app_var search_path $lib_dir
     set_app_var target_library $db
@@ -61,8 +60,8 @@ foreach db $db_files {
     read_parasitics -format spef $spef_file
     update_timing
 
-    report_timing -delay_type max -max_paths 10 -crosstalk_delta > ${proj_dir}/sta/report/post_${corner}_setup.rpt
-    report_timing -delay_type min -max_paths 10 -crosstalk_delta > ${proj_dir}/sta/report/post_${corner}_hold.rpt
+    report_timing -delay_type max -max_paths 10 > ${proj_dir}/sta/report/post_${corner}_setup.rpt
+    report_timing -delay_type min -max_paths 10 > ${proj_dir}/sta/report/post_${corner}_hold.rpt
     report_qor > ${proj_dir}/sta/report/post_${corner}_qor.rpt
 
     set sp [get_timing_paths -delay_type max -nworst 1]
@@ -73,6 +72,13 @@ foreach db $db_files {
     if {$hold_wns  eq ""} { set hold_wns  "N/A" }
 
     puts $sum_fp [format "%-42s | %-12s | %-12s" $corner $setup_wns $hold_wns]
+
+    if {[sizeof_collection [get_designs -quiet *]] > 0} {
+        remove_design -all
+    }
+    if {[sizeof_collection [get_libs -quiet *]] > 0} {
+        remove_lib -all
+    }
 }
 
 close $sum_fp
