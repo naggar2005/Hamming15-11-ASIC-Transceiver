@@ -1,0 +1,221 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+#-----------------------------------------------------------------------------
+# File        : sta/pt_postlayout_mc.tcl
+# Description : PrimeTime Multi-Corner Static Timing Analysis (Post-Layout)
+#               Annotates extracted SPEF parasitics from IC Compiler II.
+# Run from sta/ directory: pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log
+#-----------------------------------------------------------------------------
+set design hamming_transceiver
+hamming_transceiver
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+set lib_dir "${sc_dir}/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+file mkdir ${proj_dir}/sta/report
+set db_files [lsort [glob -nocomplain -tails -directory $lib_dir "NangateOpenCellLibrary_*.db"]]
+NangateOpenCellLibrary_ff1p25v0c.db NangateOpenCellLibrary_ff1p25vn40c.db NangateOpenCellLibrary_ss0p95v125c.db NangateOpenCellLibrary_ss0p95vn40c.db NangateOpenCellLibrary_tt1p1v25c.db
+if {[llength $db_files] == 0} {
+    set db_files [list         "NangateOpenCellLibrary_ff1p25v0c.db"         "NangateOpenCellLibrary_ff1p25vn40c.db"         "NangateOpenCellLibrary_ss0p95v125c.db"         "NangateOpenCellLibrary_ss0p95vn40c.db"         "NangateOpenCellLibrary_tt1p1v25c.db"     ]
+}
+set sum_fp [open "${proj_dir}/sta/report/postlayout_mc_summary.rpt" w]
+file28
+puts $sum_fp "=== Post-Layout Multi-Corner STA Summary (${design}) ==="
+puts $sum_fp [format "%-42s | %-12s | %-12s" "Library Corner" "Setup WNS" "Hold WNS"]
+puts $sum_fp [string repeat "-" 74]
+set sdf_written 0
+0
+set corner_idx 0
+0
+set num_corners [llength $db_files]
+5
+foreach db $db_files {
+    incr corner_idx
+    set corner [file rootname $db]
+
+    set_app_var search_path $lib_dir
+    set_app_var target_library $db
+    set_app_var link_library   "* $db"
+
+    read_verilog ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+    current_design $design
+    link
+    read_sdc ${proj_dir}/syn/output/${design}.sdc
+    set_propagated_clock [all_clocks]
+    set spef_file "${proj_dir}/pnr/output/${design}.spef"
+    if {[string match "*ss*" $corner]} {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*max*"]]
+    } else {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*min*"]]
+    }
+    if {[llength $spef_pref] > 0} {
+        set spef_file [lindex $spef_pref 0]
+    } elseif {![file exists $spef_file]} {
+        set spef_candidates [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*"]]
+        if {[llength $spef_candidates] > 0} {
+            set spef_file [lindex $spef_candidates 0]
+        }
+    }
+    puts "\[STA\] Corner ${corner}: reading parasitics from ${spef_file}"
+    read_parasitics -format spef $spef_file
+    update_timing
+
+    report_timing -delay_type max -max_paths 10 > ${proj_dir}/sta/report/post_${corner}_setup.rpt
+    report_timing -delay_type min -max_paths 10 > ${proj_dir}/sta/report/post_${corner}_hold.rpt
+    report_qor > ${proj_dir}/sta/report/post_${corner}_qor.rpt
+
+    if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c" || ($corner_idx == $num_corners && !$sdf_written)} {
+        write_sdf -version 3.0 -context verilog ${proj_dir}/pnr/output/${design}_icc2.sdf
+        set sdf_written 1
+    }
+
+    set sp [get_timing_paths -delay_type max -nworst 1]
+    set hp [get_timing_paths -delay_type min -nworst 1]
+    set setup_wns [get_attribute $sp slack]
+    set hold_wns  [get_attribute $hp slack]
+    if {$setup_wns eq ""} { set setup_wns "N/A" }
+    if {$hold_wns  eq ""} { set hold_wns  "N/A" }
+
+    puts $sum_fp [format "%-42s | %-12s | %-12s" $corner $setup_wns $hold_wns]
+
+    if {[sizeof_collection [get_designs -quiet *]] > 0} {
+        remove_design -all
+    }
+    if {[sizeof_collection [get_libs -quiet *]] > 0} {
+        remove_lib -all
+    }
+}
+Information: current_design won't return any data before link (DES-071)
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db'
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ff1p25v0c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[STA] Corner NangateOpenCellLibrary_ff1p25v0c: reading parasitics from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db:NangateOpenCellLibrary_ff1p25v0c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ff1p25vn40c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[STA] Corner NangateOpenCellLibrary_ff1p25vn40c: reading parasitics from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db:NangateOpenCellLibrary_ff1p25vn40c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[STA] Corner NangateOpenCellLibrary_ss0p95v125c: reading parasitics from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db:NangateOpenCellLibrary_ss0p95v125c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[STA] Corner NangateOpenCellLibrary_ss0p95vn40c: reading parasitics from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db:NangateOpenCellLibrary_ss0p95vn40c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[STA] Corner NangateOpenCellLibrary_tt1p1v25c: reading parasitics from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db:NangateOpenCellLibrary_tt1p1v25c'...
+close $sum_fp
+if {$sdf_written} {
+    puts "=== Post-layout SDF written to ${proj_dir}/pnr/output/${design}_icc2.sdf ==="
+}
+=== Post-layout SDF written to /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf ===
+puts "=== Post-layout multi-corner STA complete. Summary: ${proj_dir}/sta/report/postlayout_mc_summary.rpt ==="
+=== Post-layout multi-corner STA complete. Summary: /home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/postlayout_mc_summary.rpt ===
+exit
+Information: Defining new variable 'num_corners'. (CMD-041)
+Information: Defining new variable 'hp'. (CMD-041)
+Information: Defining new variable 'setup_wns'. (CMD-041)
+Information: Defining new variable 'sp'. (CMD-041)
+Information: Defining new variable 'proj_dir'. (CMD-041)
+Information: Defining new variable 'spef_candidates'. (CMD-041)
+Information: Defining new variable 'sum_fp'. (CMD-041)
+Information: Defining new variable 'hold_wns'. (CMD-041)
+Information: Defining new variable 'sc_dir'. (CMD-041)
+Information: Defining new variable 'db_files'. (CMD-041)
+Information: Defining new variable 'spef_pref'. (CMD-041)
+Information: Defining new variable 'sdf_written'. (CMD-041)
+Information: Defining new variable 'lib_dir'. (CMD-041)
+Information: Defining new variable 'spef_file'. (CMD-041)
+Information: Defining new variable 'design'. (CMD-041)
+Information: Defining new variable 'corner'. (CMD-041)
+Information: Defining new variable 'db'. (CMD-041)
+Information: Defining new variable 'corner_idx'. (CMD-041)
+
+Timing updates: 5 (0 implicit, 5 explicit) (0 incremental, 5 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 890.13 MB
+CPU usage for this session: 2 seconds 
+Elapsed time for this session: 2 seconds
+Diagnostics summary: 1 error, 2 warnings, 48 informationals
+
+Thank you for using pt_shell!

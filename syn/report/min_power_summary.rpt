@@ -1,0 +1,15 @@
+=== Minimum Power Exploration Summary (hamming_transceiver) ===
+Strategies compared: baseline (4.0 ns), clock-gated (4.0 ns), relaxed low-power (100.0 ns + gate_clock)
+--------------------------------------------------------------------------------
+
+--- Config: baseline_4ns (CLK_PERIOD=4.0 ns, gate_clock=0) ---
+  Detailed report: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/power_baseline_4ns.rpt
+  Area report    : /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/area_baseline_4ns.rpt
+
+--- Config: gate_clock_4ns (CLK_PERIOD=4.0 ns, gate_clock=1) ---
+  Detailed report: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/power_gate_clock_4ns.rpt
+  Area report    : /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/area_gate_clock_4ns.rpt
+
+--- Config: low_pwr_100ns (CLK_PERIOD=100.0 ns, gate_clock=1) ---
+  Detailed report: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/power_low_pwr_100ns.rpt
+  Area report    : /home/ICer/Hamming15-11-ASIC-Transceiver/syn/report/area_low_pwr_100ns.rpt

@@ -1,0 +1,6 @@
+/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef for scenarios: 
+	 scenario: default, corner type: late
+
+/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.min_tlu_-40.spef for scenarios: 
+	 scenario: default, corner type: early
+

@@ -1,0 +1,15 @@
+****************************************
+Report : congestion
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:11:23 2026
+****************************************
+
+Layer     |    overflow     |              # GRCs has
+Name      |  total  |  max  | overflow (%)      | max overflow
+---------------------------------------------------------------
+Both Dirs |      11 |     1 |      11  ( 1.04%) |      11
+H routing |       6 |     1 |       6  ( 1.13%) |       6
+V routing |       5 |     1 |       5  ( 0.95%) |       5
+
+1

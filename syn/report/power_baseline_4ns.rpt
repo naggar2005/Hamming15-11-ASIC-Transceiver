@@ -1,0 +1,51 @@
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Information: Updating design information... (UID-85)
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:09:35 2026
+****************************************
+
+
+Library(s) Used:
+
+    NangateOpenCellLibrary_ss0p95vn40c (File: /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db)
+
+
+Operating Conditions: worst_low   Library: NangateOpenCellLibrary_ss0p95vn40c
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+hamming_transceiver    5K_hvratio_1_1    NangateOpenCellLibrary_ss0p95vn40c
+
+
+Global Operating Voltage = 0.95 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+hamming_transceiver                       9.650   42.764 1.40e+03   53.814 100.0
+  u_rx (hamming_rx)                       2.775   22.660  633.310   26.069  48.4
+    u_syndrome_chk (hamming_syndrome_chk)
+                                          2.367    4.376  178.996    6.921  12.9
+      u_parity_gen (hamming_parity_gen_1)
+                                          1.984    3.057  141.920    5.182   9.6
+  u_tx (hamming_tx)                       6.875   20.103  766.552   27.745  51.6
+    u_tx_parity (hamming_parity_gen_0)    0.861    1.604  118.005    2.582   4.8
+1

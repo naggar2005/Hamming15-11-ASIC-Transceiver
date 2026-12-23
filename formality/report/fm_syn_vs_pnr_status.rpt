@@ -1,0 +1,22 @@
+**************************************************
+Report         : status
+
+Reference      : r:/WORK/hamming_transceiver
+Implementation : i:/WORK/hamming_transceiver
+Version        : L-2016.03-SP1
+Date           : Wed Dec 23 21:12:00 2026
+**************************************************
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+----------------------
+ Reference design: r:/WORK/hamming_transceiver
+ Implementation design: i:/WORK/hamming_transceiver
+ 56 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      29      27       0      56
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1

@@ -80,7 +80,7 @@ gls_syn: dirs
 ndm: dirs
 	@set -o pipefail; \
 	printf '\n========== [%s] TARGET: $@ ==========\n' "$$(date '+%Y-%m-%d %H:%M:%S')" >> "$(LOG_DIR)/full_run.log"; \
-	(cd pnr && icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log) \
+	(cd pnr && icc2_lm_shell -f scripts/create_ndm.tcl < /dev/null | tee report/create_ndm.log) \
 	2>&1 | tee "$(LOG_DIR)/$@.log" | tee -a "$(LOG_DIR)/full_run.log"
 
 pnr: dirs
@@ -90,7 +90,7 @@ pnr: dirs
 	fi
 	@set -o pipefail; \
 	printf '\n========== [%s] TARGET: $@ ==========\n' "$$(date '+%Y-%m-%d %H:%M:%S')" >> "$(LOG_DIR)/full_run.log"; \
-	(cd pnr && icc2_shell -f scripts/pnr.tcl | tee report/pnr.log) \
+	(cd pnr && icc2_shell -f scripts/pnr.tcl < /dev/null | tee report/pnr.log) \
 	2>&1 | tee "$(LOG_DIR)/$@.log" | tee -a "$(LOG_DIR)/full_run.log"
 
 sta_post: dirs
@@ -146,5 +146,5 @@ clean:
 	@rm -rf syn/report/*.rpt syn/report/*.log syn/output/*.v syn/output/*.sdc syn/output/*.ddc syn/output/*.sdf syn/output/*.svf
 	@rm -rf formality/report/*.rpt formality/report/*.log
 	@rm -rf sta/report/*.rpt sta/report/*.log
-	@rm -rf pnr/report/*.rpt pnr/report/*.log pnr/output/*.gds pnr/output/*.v pnr/output/*.spef pnr/output/*.sdf
+	@rm -rf pnr/report/*.rpt pnr/report/*.log pnr/output/*.gds pnr/output/*.v pnr/output/*.spef* pnr/output/*.sdf
 	@echo "[CLEAN] Removed generated scratch, logs, reports, and EDA outputs."

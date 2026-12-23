@@ -1,0 +1,124 @@
+# vsim -c -voptargs=""+acc"" -l logs/sim_gls_syn.log -t 1ps -sdfmax "/tb_hamming_transceiver/dut=/home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf" work_gls_syn.tb_hamming_transceiver 
+# Start time: 21:10:27 on Dec 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(49): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_1_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(49): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(50): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_2_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(50): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(51): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_3_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(51): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(52): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_4_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(52): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(53): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_5_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(53): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(54): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_6_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(54): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(55): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_7_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(55): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(56): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_8_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(56): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(57): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_9_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(57): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(58): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_10_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(58): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(59): (vopt-2685) [TFMPC] - Too few port connections for 'payload_reg_reg_0_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(59): (vopt-2718) [TFMPC] - Missing connection for port 'Q'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(60): (vopt-2685) [TFMPC] - Too few port connections for 'CS_reg_1_'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(60): (vopt-2718) [TFMPC] - Missing connection for port 'QN'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(216): (vopt-2685) [TFMPC] - Too few port connections for 'rx_valid_reg'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(216): (vopt-2718) [TFMPC] - Missing connection for port 'QN'.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(217): (vopt-2685) [TFMPC] - Too few port connections for 'rx_error_reg'.  Expected 5, found 4.
+# ** Warning: /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v(217): (vopt-2718) [TFMPC] - Missing connection for port 'QN'.
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_hamming_transceiver(fast)
+# Loading work.hamming_transceiver(fast)
+# Loading work.hamming_tx(fast)
+# Loading work.hamming_parity_gen_0(fast)
+# Loading work.XOR2_X1(fast)
+# Loading work.XNOR2_X1(fast)
+# Loading work.DFFR_X1(fast)
+# Loading work.INV_X1(fast)
+# Loading work.NAND2_X1(fast)
+# Loading work.AND2_X1(fast)
+# Loading work.OAI21_X1(fast)
+# Loading work.NOR2_X1(fast)
+# Loading work.OAI22_X1(fast)
+# Loading work.hamming_rx(fast)
+# Loading work.hamming_syndrome_chk(fast)
+# Loading work.hamming_parity_gen_1(fast)
+# Loading work.OR4_X1(fast)
+# Loading work.NAND3_X1(fast)
+# Loading work.NOR4_X1(fast)
+# Loading work.NOR3_X1(fast)
+# Loading instances from /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf
+# Loading timing data from /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(817): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(843): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(869): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(895): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(921): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(947): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(973): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(999): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(1025): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(1051): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(1077): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(1103): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(1129): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(1155): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2164): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2190): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2216): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2242): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2268): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2294): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2320): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2346): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2372): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2398): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2424): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2450): Setting negative specify check constraint (-77 ps) to zero.
+# ** Warning: (vsim-3448) /home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.sdf(2476): Setting negative specify check constraint (-77 ps) to zero.
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_hamming_transceiver File: /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v
+# ============================================================
+#   Starting tb_hamming_transceiver
+# ============================================================
+#   [PASS] RESET_VALUES                       | tx_busy=0 tx_link=0000 rx_v=0 rx_e=0 rx_d=000
+# 
+# --- Phase 1: Directed Test Suite ---
+#   [PASS] 1_CLEAN_PACKET_0x3A5               | TX=(7ebe,3a5b) | W0(v=1,e=0) W1(v=1,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_DATA_BIT10          | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_PARITY_BIT0         | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 3_PAY_1BIT_ERR_DATA_BIT4           | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cd)
+#   [PASS] 3_PAY_1BIT_ERR_PARITY_BIT3         | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cc)
+#   [PASS] 4_HDR_2BIT_ERR_BITS_0_14           | TX=(7ebe,4b21) | W0(v=0,e=1) W1(v=0,e=0,d=2cc)
+#   [PASS] 4_PAY_2BIT_ERR_BITS_2_9            | TX=(7ebe,4b21) | W0(v=1,e=0) W1(v=0,e=1,d=492)
+#   [PASS] 5_PAYLOAD_EQ_HDR_NO_FALSE_TRIG     | TX=(7ebe,7ebe) | W0(v=1,e=0) W1(v=1,e=0,d=7eb)
+#   [PASS] 5b_POST_PAYLOAD_EQ_HDR_SILENT      | rx_valid=0 rx_error=0 tx_busy=0
+#   [PASS] 6_RECOVERY_CLEAN_0x7FF             | TX=(7ebe,7fff) | W0(v=1,e=0) W1(v=1,e=0,d=7ff)
+#   [PASS] 7_BACK_TO_BACK_PACKETS             | Pkt1=0x111, Pkt2=0x222 received cleanly
+# 
+# --- Phase 2: Automated Verification vs 300 MATLAB Golden Vectors ---
+#   Golden vectors tested : 300
+#   Golden vector errors  : 0
+# ------------------------------------------------------------
+#   tb_hamming_transceiver COMPLETE: directed_errors=0, golden_errors=0, total_errors=0
+# ============================================================
+# ** Note: $finish    : /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v(308)
+#    Time: 12470 ns  Iteration: 1  Instance: /tb_hamming_transceiver
+# End time: 21:10:36 on Dec 23,2026, Elapsed time: 0:00:09
+# Errors: 0, Warnings: 55

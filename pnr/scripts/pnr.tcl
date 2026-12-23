@@ -119,11 +119,13 @@ create_lib ${proj_dir}/pnr/${design}.nlib \
 
 set_attribute [get_site_defs unit] is_default true
 set_attribute [get_site_defs unit] symmetry Y
-set_attribute [get_layers {metal1 metal3 metal5 metal7 metal9}] routing_direction horizontal
-set_attribute [get_layers {metal2 metal4 metal6 metal8 metal10}] routing_direction vertical
 
 read_verilog -top ${design} ${proj_dir}/syn/output/${design}.v
 link_block
+
+# Set preferred routing directions once the top block is linked
+set_attribute [get_layers {metal1 metal3 metal5 metal7 metal9}] routing_direction horizontal
+set_attribute [get_layers {metal2 metal4 metal6 metal8 metal10}] routing_direction vertical
 
 # Create power/ground nets and pin PVT operating point to ss0p95vn40c
 create_net -power VDD
@@ -136,8 +138,7 @@ connect_pg_net -automatic
 
 set_process_number 1.00
 set_temperature -40.0
-set_voltage 0.95 -object_list [get_nets VDD]
-set_voltage 0.00 -object_list [get_nets VSS]
+set_voltage 0.95 -corners [current_corner]
 
 # Load post-synthesis SDC constraints (fallback to cons.tcl if SDC missing)
 if {[file exists ${proj_dir}/syn/output/${design}.sdc]} {
@@ -162,7 +163,7 @@ save_block -as ${design}_1_imported
 # 2. Floorplanning & Pin Placement (Minimize Area & Maximize Utilization)
 #-----------------------------------------------------------------------------
 initialize_floorplan \
-    -core_utilization 0.70 \
+    -core_utilization 0.65 \
     -side_ratio {1 1} \
     -core_offset {5.0 5.0 5.0 5.0} \
     -flip_first_row true
@@ -263,7 +264,6 @@ set_app_options -name route.detail.timing_driven -value true
 set_app_options -name route.global.crosstalk_driven -value true
 set_app_options -name route.track.crosstalk_driven -value true
 set_app_options -name time.si_enable_analysis -value true
-set_app_options -name opt.common.enable_hold_fix -value true
 
 set hold_bufs [get_lib_cells -quiet {*/BUF_X2 */BUF_X1}]
 if {[sizeof_collection $hold_bufs] > 0} {
@@ -290,7 +290,7 @@ remove_stdcell_fillers_with_violation
 # 8. Post-Layout Verification & Sign-Off Reports
 #-----------------------------------------------------------------------------
 check_routes > ${proj_dir}/pnr/report/pnr_drc.rpt
-check_lvs -open_reporting detailed -short_reporting detailed > ${proj_dir}/pnr/report/pnr_lvs.rpt
+check_lvs -open_reporting detailed > ${proj_dir}/pnr/report/pnr_lvs.rpt
 check_pg_drc > ${proj_dir}/pnr/report/pnr_pg_drc_final.rpt
 check_pg_connectivity > ${proj_dir}/pnr/report/pnr_pg_connectivity_final.rpt
 check_legality -verbose > ${proj_dir}/pnr/report/pnr_legality.rpt
@@ -320,14 +320,13 @@ if {[file exists $stdcell_gds]} {
 
 change_names -rules verilog -hierarchy
 write_verilog -include {pg_netlist} \
-    -exclude {leaf_module_declarations physical_only_cells filler_cells} \
     ${proj_dir}/pnr/output/${design}_icc2.v
 write_verilog \
     -exclude {pg_objects leaf_module_declarations physical_only_cells filler_cells} \
     ${proj_dir}/pnr/output/${design}_icc2_nopg.v
 
-write_parasitics -output ${proj_dir}/pnr/output/${design}
-write_sdf -version 3.0 ${proj_dir}/pnr/output/${design}_icc2.sdf
+write_parasitics -format spef -output ${proj_dir}/pnr/output/${design}
+# Post-layout SDF (${design}_icc2.sdf) is written by sta/pt_postlayout_mc.tcl from routed netlist + SPEF
 
 save_lib
 close_blocks -force

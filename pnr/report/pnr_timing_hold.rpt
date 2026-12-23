@@ -1,0 +1,354 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type min
+        -max_paths 10
+        -report_by design
+        -input_pins
+        -crosstalk_delta
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:11:23 2026
+****************************************
+Information: Timer using 'SI'. (TIM-050)
+
+  Startpoint: u_rx/rx_data_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_3_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_3_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_3_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U7/A2 (OAI22_X1)                            --      0.00      0.06 r
+  u_rx/U7/ZN (OAI22_X1)                                    0.01      0.08 f
+  u_rx/rx_data_reg_3_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_3_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_8_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_8_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_8_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_8_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U16/A2 (OAI22_X1)                           --      0.00      0.06 r
+  u_rx/U16/ZN (OAI22_X1)                                   0.01      0.08 f
+  u_rx/rx_data_reg_8_/D (DFFR_X1)                  0.00    0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_8_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_0_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_0_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_0_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U3/A2 (OAI22_X1)                            --      0.00      0.06 r
+  u_rx/U3/ZN (OAI22_X1)                                    0.01      0.08 f
+  u_rx/rx_data_reg_0_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_0_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_4_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_4_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_4_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U8/A2 (OAI22_X1)                            --      0.00      0.06 r
+  u_rx/U8/ZN (OAI22_X1)                                    0.01      0.08 f
+  u_rx/rx_data_reg_4_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_4_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_9_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_9_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_9_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U17/A2 (OAI22_X1)                           --      0.00      0.06 r
+  u_rx/U17/ZN (OAI22_X1)                                   0.01      0.08 f
+  u_rx/rx_data_reg_9_/D (DFFR_X1)                  0.00    0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_9_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_2_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_2_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_2_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U5/A2 (OAI22_X1)                            --      0.00      0.06 r
+  u_rx/U5/ZN (OAI22_X1)                                    0.01      0.08 f
+  u_rx/rx_data_reg_2_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_2_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_6_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_6_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_6_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U12/A2 (OAI22_X1)                           --      0.00      0.06 r
+  u_rx/U12/ZN (OAI22_X1)                                   0.01      0.08 f
+  u_rx/rx_data_reg_6_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_6_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_5_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_5_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U10/A2 (OAI22_X1)                           --      0.00      0.06 r
+  u_rx/U10/ZN (OAI22_X1)                                   0.01      0.08 f
+  u_rx/rx_data_reg_5_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_5_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_1_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_1_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U4/A2 (OAI22_X1)                            --      0.00      0.06 r
+  u_rx/U4/ZN (OAI22_X1)                                    0.01      0.08 f
+  u_rx/rx_data_reg_1_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_1_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+
+  Startpoint: u_rx/rx_data_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_rx/rx_data_reg_7_ (rising edge-triggered flip-flop clocked by clk)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: clk
+  Path Type: min
+
+  Point                                          Delta     Incr      Path  
+  --------------------------------------------------------------------------------
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+
+  u_rx/rx_data_reg_7_/CK (DFFR_X1)                         0.00      0.00 r
+  u_rx/rx_data_reg_7_/QN (DFFR_X1)                         0.06      0.06 r
+  u_rx/U14/A2 (OAI22_X1)                           0.00    0.00      0.06 r
+  u_rx/U14/ZN (OAI22_X1)                                   0.01      0.08 f
+  u_rx/rx_data_reg_7_/D (DFFR_X1)                  --      0.00      0.08 f
+  data arrival time                                                  0.08
+
+  clock clk (rise edge)                                    0.00      0.00
+  clock network delay (propagated)                         0.00      0.00
+  u_rx/rx_data_reg_7_/CK (DFFR_X1)                 0.00    0.00      0.00 r
+  clock uncertainty                                        0.05      0.05
+  library hold time                                        0.01      0.06
+  data required time                                                 0.06
+  --------------------------------------------------------------------------------
+  data required time                                                 0.06
+  data arrival time                                                 -0.08
+  --------------------------------------------------------------------------------
+  slack (MET)                                                        0.02
+
+
+1

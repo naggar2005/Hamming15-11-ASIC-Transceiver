@@ -1,0 +1,153 @@
+****************************************
+Report : Data Mismatches
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 20:40:17 2026
+****************************************
+No mismatches exist on the design.
+1
+1
+NEX: 231 nets
+NEX: 100.00%(231/231) nets are valid placed
+
+Histogram of "num of nodes per net"
+  value: 	percent%
+     2: 	72.7% (peak)
+     3: 	11.7% 
+     4: 	8.2% (average = 4) 
+     5: 	3.5% 
+    10: 	2.2% 
+    20: 	0.9% 
+    100: 	0.9% 
+
+
+Histogram of "net bbox size(um)"
+  value: 	percent%
+   0.50: 	0.9% 
+   1.00: 	10.0% 
+   2.00: 	14.7% (peak)
+   3.00: 	10.8% 
+   4.00: 	5.6% 
+   5.00: 	36.4% (average = 6.8) 
+   10.00: 	19.5% 
+   20.00: 	2.2% 
+
+
+Histogram of "net bbox aspect()"
+  value: 	percent%
+   1.00: 	9.5% (peak)
+   1.10: 	9.1% 
+   1.20: 	6.5% 
+   1.30: 	7.4% 
+   1.40: 	5.6% 
+   1.50: 	8.2% 
+   1.60: 	4.8% 
+   1.70: 	4.8% 
+   1.80: 	3.5% 
+   1.90: 	1.7% 
+   2.00: 	13.4% (average = 2.1) 
+   2.50: 	7.8% 
+   3.00: 	10.4% 
+   4.00: 	3.9% 
+   5.00: 	3.5% 
+
+NEX: 187 insts
+
+Histogram of "inst bbox size(um)"
+  value: 	percent%
+   1.00: 	78.6% (peak)
+   2.00: 	0.5% (average = 2.3) 
+   3.00: 	14.4% 
+   4.00: 	1.1% 
+   5.00: 	5.3% 
+
+NEX: 1 NDR rules: 
+  [0] clock_ndr
+1
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal1
+Cell Max-Routing-Layer = metal10
+Warning: Ignore 2 top cell ports with no pins. (ZRT-027)
+Info: number of net_type_blockage: 0 
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.165. (ZRT-026)
+Printing options for 'route.common.*'
+
+Printing options for 'route.detail.*'
+detail.force_end_on_preferred_grid                      :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+
+============================================
+==  Check for overlap of standard cells   ==
+============================================
+
+>>>>>> Detect 38 overlaps of standard cells
+Error: The design is not legalized. Skip blocked port checkings. (ZRT-588)
+
+============================================
+==     Check for min-grid violations      ==
+============================================
+
+  >>>> No Library min-grid violations found
+
+  ======= Design min-grid violations =======
+
+
+  >>>> Found 2 Design min-grid violations
+
+>>>>>> Total of 2 min-grid violations
+
+
+============================================
+==    Check for out-of-boundary ports     ==
+============================================
+
+>>>>>> No out-of-boundary error found
+
+============================================
+==     Check for shielding violations     ==
+============================================
+
+>>>>>> The following Non-PG net has a shape with shape_use shield_route
+
+>>> No non-PG net has a shape with shape_use shield_route.
+
+>>>>>> The following PG net has shape with shape_use detail_route and shape length is too long.
+
+>>> No PG net has shape with shape_use detail_route and shape length is too long.
+
+>>>>>> The following nets with shield non-default rule has no internal data representation in Zroute.
+
+>>> No nets with shield non-default rule has no internal data representation in Zroute.
+
+============================================
+==     Check for via cut blockage violation   ==
+============================================
+
+>>>>>> The following via cut blockages are wrongly treated as real vias.
+
+>>> No via cut blockage is wrongly treated as real via.
+
+============================================
+==     Check for custom via definition    ==
+============================================
+
+>>> No custom via definition has too many cuts
+
+============================================
+==          Check for via master          ==
+============================================
+
+>>> The total number of via master definition is 40
+
+===============================================
+==     Check non-default rule setting        ==
+===============================================
+
+>>> No NDR width is larger than signalRouteMaxWidth
+
+>>> No NDR shield width is larger than signalRouteMaxWidth
+
+End of check_routability
+1

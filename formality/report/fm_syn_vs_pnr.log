@@ -1,0 +1,152 @@
+
+                                 Formality (R)
+
+               Version L-2016.03-SP1 for linux64 - Apr 13, 2016 
+
+                    Copyright (c) 1988 - 2016 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+  ** Highlights of Formality (R) Version L-2016.03 **
+   - New alternate verification strategies for resolving inconclusive verifications
+   - Automation for deploying alternate strategies
+   - New command to export the mapping of reference to implementation registers
+   - New capability to combine PG and low power information from db libraries with Verilog functional models
+
+   * Please refer to the Formality Release Notes for details and additional enhancements
+
+Build: 4031317
+Hostname: IC_EDA (RHEL64)
+Current time: Wed Dec 23 21:12:00 2026
+
+Loading db file '/home/synopsys/Formality2016/libraries/syn/gtech.db'
+#-----------------------------------------------------------------------------
+# File        : formality/fm_syn_vs_pnr.tcl
+# Description : Formal Equivalence Verification (Post-Synthesis vs Post-Layout)
+#               Compares synthesized netlist against ICC2 no-PG netlist.
+# Run from formality/ directory: fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log
+#-----------------------------------------------------------------------------
+set design hamming_transceiver
+hamming_transceiver
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+file mkdir ${proj_dir}/formality/report
+set_app_var search_path "${sc_dir}/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+read_db -technology_library [list NangateOpenCellLibrary_ss0p95vn40c.db]
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+1
+# Reference container (post-synthesis gate-level netlist)
+read_verilog -container r ${proj_dir}/syn/output/${design}.v
+No target library specified, default is WORK
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/syn/output/hamming_transceiver.v'
+Current container set to 'r'
+1
+set_top r:/WORK/${design}
+Setting top design to 'r:/WORK/hamming_transceiver'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  127 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'r:/WORK/hamming_transceiver'
+Reference design set to 'r:/WORK/hamming_transceiver'
+1
+# Implementation container (post-layout netlist without PG pins)
+read_verilog -container i ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+No target library specified, default is WORK
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Current container set to 'i'
+1
+set_top i:/WORK/${design}
+Setting top design to 'i:/WORK/hamming_transceiver'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  127 unlinked power cell(s) with no power down functions on outputs.
+Warning:  29 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'i:/WORK/hamming_transceiver'
+Implementation design set to 'i:/WORK/hamming_transceiver'
+1
+match
+Reference design is 'r:/WORK/hamming_transceiver'
+Implementation design is 'i:/WORK/hamming_transceiver'
+    Info:  Detected netlists in reference and implementation designs.
+           Starting fast netlist verification mode.
+Status:  Checking designs...
+    Warning: 0 (4) undriven nets found in reference (implementation) design; see formality.log for list (FM-399)
+Status:  Building verification models...
+Status:  Matching...
+    Info:  Matching results from fast netlist verification mode may
+           change during the verification step.
+    
+*********************************** Matching Results ***********************************    
+ 56 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+1
+verify
+Reference design is 'r:/WORK/hamming_transceiver'
+Implementation design is 'i:/WORK/hamming_transceiver'
+    
+****************************************************************************************
+
+Status:  Verifying...
+    
+*********************************** Matching Results ***********************************    
+ 56 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 29 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+----------------------
+ Reference design: r:/WORK/hamming_transceiver
+ Implementation design: i:/WORK/hamming_transceiver
+ 56 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      29      27       0      56
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1
+report_status > ${proj_dir}/formality/report/fm_syn_vs_pnr_status.rpt
+report_matched_points > ${proj_dir}/formality/report/fm_syn_vs_pnr_matched.rpt
+report_unmatched_points > ${proj_dir}/formality/report/fm_syn_vs_pnr_unmatched.rpt
+report_failing_points > ${proj_dir}/formality/report/fm_syn_vs_pnr_failing.rpt
+exit
+
+Maximum memory usage for this session: 402892 KB
+CPU usage for this session: 0.63 seconds
+Current time: Wed Dec 23 21:12:00 2026
+Elapsed time: 0 seconds
+
+Thank you for using Formality (R)!

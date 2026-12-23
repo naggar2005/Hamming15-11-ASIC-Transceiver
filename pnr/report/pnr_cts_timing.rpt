@@ -1,0 +1,43 @@
+Information: The stitching and editing of coupling caps is turned OFF for design 'hamming_transceiver.nlib:hamming_transceiver.design'. (TIM-125)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 197, routed nets = 1, across physical hierarchy nets = 0, parasitics cached nets = 2, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+****************************************
+Report : clock timing
+        -type summary
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Wed Dec 23 21:11:21 2026
+****************************************
+
+  Mode: default
+  Clock: clk
+                                                                                 Corner
+------------------------------------------------------------------------------------------
+  Maximum setup launch latency:
+      u_tx/CS_reg_0_/CK                                        0.00       rp-+    default
+
+  Minimum setup capture latency:
+      u_tx/payload_reg_reg_10_/CK                              0.00       rp-+    default
+
+  Minimum hold launch latency:
+      u_tx/payload_reg_reg_10_/CK                              0.00       rp-+    default
+
+  Maximum hold capture latency:
+      u_tx/CS_reg_0_/CK                                        0.00       rp-+    default
+
+  Maximum active transition:
+      u_tx/CS_reg_0_/CK                                        0.00       rp-+    default
+
+  Minimum active transition:
+      u_tx/payload_reg_reg_10_/CK                              0.00       rp-+    default
+
+  Maximum setup skew:
+      u_tx/CS_reg_0_/CK                                                   rp-+    default
+      u_tx/payload_reg_reg_10_/CK                              0.00       rp-+    default
+
+  Maximum hold skew:
+      u_tx/CS_reg_1_/CK                                                   rp-+    default
+      u_tx/CS_reg_0_/CK                                        0.00       rp-+    default
+
+
+1
