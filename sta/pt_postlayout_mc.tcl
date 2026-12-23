@@ -38,7 +38,12 @@ puts $sum_fp "=== Post-Layout Multi-Corner STA Summary (${design}) ==="
 puts $sum_fp [format "%-42s | %-12s | %-12s" "Library Corner" "Setup WNS" "Hold WNS"]
 puts $sum_fp [string repeat "-" 74]
 
+set sdf_written 0
+set corner_idx 0
+set num_corners [llength $db_files]
+
 foreach db $db_files {
+    incr corner_idx
     set corner [file rootname $db]
 
     set_app_var search_path $lib_dir
@@ -51,18 +56,31 @@ foreach db $db_files {
     read_sdc ${proj_dir}/syn/output/${design}.sdc
     set_propagated_clock [all_clocks]
     set spef_file "${proj_dir}/pnr/output/${design}.spef"
-    if {![file exists $spef_file]} {
+    if {[string match "*ss*" $corner]} {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*max*"]]
+    } else {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*min*"]]
+    }
+    if {[llength $spef_pref] > 0} {
+        set spef_file [lindex $spef_pref 0]
+    } elseif {![file exists $spef_file]} {
         set spef_candidates [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*"]]
         if {[llength $spef_candidates] > 0} {
             set spef_file [lindex $spef_candidates 0]
         }
     }
+    puts "\[STA\] Corner ${corner}: reading parasitics from ${spef_file}"
     read_parasitics -format spef $spef_file
     update_timing
 
     report_timing -delay_type max -max_paths 10 > ${proj_dir}/sta/report/post_${corner}_setup.rpt
     report_timing -delay_type min -max_paths 10 > ${proj_dir}/sta/report/post_${corner}_hold.rpt
     report_qor > ${proj_dir}/sta/report/post_${corner}_qor.rpt
+
+    if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c" || ($corner_idx == $num_corners && !$sdf_written)} {
+        write_sdf -version 3.0 -context verilog ${proj_dir}/pnr/output/${design}_icc2.sdf
+        set sdf_written 1
+    }
 
     set sp [get_timing_paths -delay_type max -nworst 1]
     set hp [get_timing_paths -delay_type min -nworst 1]
@@ -82,5 +100,8 @@ foreach db $db_files {
 }
 
 close $sum_fp
+if {$sdf_written} {
+    puts "=== Post-layout SDF written to ${proj_dir}/pnr/output/${design}_icc2.sdf ==="
+}
 puts "=== Post-layout multi-corner STA complete. Summary: ${proj_dir}/sta/report/postlayout_mc_summary.rpt ==="
 exit

@@ -124,7 +124,7 @@ proc step_gls_syn {} {
 
 proc step_ndm {} {
     make_dirs
-    run_in_dir "pnr" "icc2_lm_shell -f scripts/create_ndm.tcl | tee report/create_ndm.log" "ndm"
+    run_in_dir "pnr" "icc2_lm_shell -f scripts/create_ndm.tcl < /dev/null | tee report/create_ndm.log" "ndm"
 }
 
 proc step_pnr {} {
@@ -134,7 +134,7 @@ proc step_pnr {} {
         puts "\[PNR\] Building pnr/ndm/nangate45.ndm from PDK via icc2_lm_shell..."
         step_ndm
     }
-    run_in_dir "pnr" "icc2_shell -f scripts/pnr.tcl | tee report/pnr.log" "pnr"
+    run_in_dir "pnr" "icc2_shell -f scripts/pnr.tcl < /dev/null | tee report/pnr.log" "pnr"
 }
 
 proc step_sta_post {} {

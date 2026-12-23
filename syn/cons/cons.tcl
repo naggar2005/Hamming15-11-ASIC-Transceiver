@@ -9,7 +9,8 @@ set IO_DELAY_MAX [expr {$CLK_PERIOD * 0.5}]
 create_clock -name clk -period $CLK_PERIOD -waveform [list 0 $HALF_PERIOD] [get_ports clk]
 
 
-set_clock_uncertainty 0.35 [get_clocks clk]
+set_clock_uncertainty -setup 0.35 [get_clocks clk]
+set_clock_uncertainty -hold  0.05 [get_clocks clk]
 set_clock_transition  0.10 [get_clocks clk]
 
 # Input and output delays (excluding clock port itself)
