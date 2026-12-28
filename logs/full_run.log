@@ -40061,3 +40061,1164 @@ Reading pref.tcl
 #    Time: 12470 ns  Iteration: 1  Instance: /tb_hamming_transceiver
 # End time: 21:12:22 on Dec 23,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
+
+========== [2026-12-28 23:38:30] TARGET: gls_pnr ==========
+Reading pref.tcl
+
+# 10.7c
+
+# do run_gls_pnr.do
+# /home/ICer/Hamming15-11-ASIC-Transceiver
+# /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+# /home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Verilog/NangateOpenCellLibrary.v
+# /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf
+# 0
+# 1
+# QuestaSim-64 vmap 10.7c Lib Mapping Utility 2018.08 Aug 17 2018
+# vmap work work_gls_pnr 
+# Modifying modelsim.ini
+# work_gls_pnr/NangateOpenCellLibrary_gls.v
+[GLS] SDF contains RECREM/REMOVAL checks; compiling with +define+NTC +define+RECREM
+# QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
+# Start time: 23:38:31 on Dec 28,2026
+# vlog -work work_gls_pnr -timescale 1ns/1ps "+define+NTC" "+define+RECREM" "+define+GLS_PNR" work_gls_pnr/NangateOpenCellLibrary_gls.v /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v 
+# -- Compiling module AND2_X1
+# -- Compiling module AND2_X2
+# -- Compiling module AND2_X4
+# -- Compiling module AND3_X1
+# -- Compiling module AND3_X2
+# -- Compiling module AND3_X4
+# -- Compiling module AND4_X1
+# -- Compiling module AND4_X2
+# -- Compiling module AND4_X4
+# -- Compiling module ANTENNA_X1
+# -- Compiling module AOI211_X1
+# -- Compiling module AOI211_X2
+# -- Compiling module AOI211_X4
+# -- Compiling module AOI21_X1
+# -- Compiling module AOI21_X2
+# -- Compiling module AOI21_X4
+# -- Compiling module AOI221_X1
+# -- Compiling module AOI221_X2
+# -- Compiling module AOI221_X4
+# -- Compiling module AOI222_X1
+# -- Compiling module AOI222_X2
+# -- Compiling module AOI222_X4
+# -- Compiling module AOI22_X1
+# -- Compiling module AOI22_X2
+# -- Compiling module AOI22_X4
+# -- Compiling module BUF_X1
+# -- Compiling module BUF_X16
+# -- Compiling module BUF_X2
+# -- Compiling module BUF_X32
+# -- Compiling module BUF_X4
+# -- Compiling module BUF_X8
+# -- Compiling module CLKBUF_X1
+# -- Compiling module CLKBUF_X2
+# -- Compiling module CLKBUF_X3
+# -- Compiling UDP seq_CLKGATETST_X1
+# -- Compiling module CLKGATETST_X1
+# -- Compiling UDP seq_CLKGATETST_X2
+# -- Compiling module CLKGATETST_X2
+# -- Compiling UDP seq_CLKGATETST_X4
+# -- Compiling module CLKGATETST_X4
+# -- Compiling UDP seq_CLKGATETST_X8
+# -- Compiling module CLKGATETST_X8
+# -- Compiling UDP seq_CLKGATE_X1
+# -- Compiling module CLKGATE_X1
+# -- Compiling UDP seq_CLKGATE_X2
+# -- Compiling module CLKGATE_X2
+# -- Compiling UDP seq_CLKGATE_X4
+# -- Compiling module CLKGATE_X4
+# -- Compiling UDP seq_CLKGATE_X8
+# -- Compiling module CLKGATE_X8
+# -- Compiling UDP seq_DFFRS_X1
+# -- Compiling module DFFRS_X1
+# -- Compiling UDP seq_DFFRS_X2
+# -- Compiling module DFFRS_X2
+# -- Compiling UDP seq_DFFR_X1
+# -- Compiling module DFFR_X1
+# -- Compiling UDP seq_DFFR_X2
+# -- Compiling module DFFR_X2
+# -- Compiling UDP seq_DFFS_X1
+# -- Compiling module DFFS_X1
+# -- Compiling UDP seq_DFFS_X2
+# -- Compiling module DFFS_X2
+# -- Compiling UDP seq_DFF_X1
+# -- Compiling module DFF_X1
+# -- Compiling UDP seq_DFF_X2
+# -- Compiling module DFF_X2
+# -- Compiling UDP seq_DLH_X1
+# -- Compiling module DLH_X1
+# -- Compiling UDP seq_DLH_X2
+# -- Compiling module DLH_X2
+# -- Compiling UDP seq_DLL_X1
+# -- Compiling module DLL_X1
+# -- Compiling UDP seq_DLL_X2
+# -- Compiling module DLL_X2
+# -- Compiling module FA_X1
+# -- Compiling module FILLCELL_X1
+# -- Compiling module FILLCELL_X2
+# -- Compiling module FILLCELL_X4
+# -- Compiling module FILLCELL_X8
+# -- Compiling module FILLCELL_X16
+# -- Compiling module FILLCELL_X32
+# -- Compiling module HA_X1
+# -- Compiling module INV_X1
+# -- Compiling module INV_X16
+# -- Compiling module INV_X2
+# -- Compiling module INV_X32
+# -- Compiling module INV_X4
+# -- Compiling module INV_X8
+# -- Compiling module LOGIC0_X1
+# -- Compiling module LOGIC1_X1
+# -- Compiling module MUX2_X1
+# -- Compiling module MUX2_X2
+# -- Compiling module NAND2_X1
+# -- Compiling module NAND2_X2
+# -- Compiling module NAND2_X4
+# -- Compiling module NAND3_X1
+# -- Compiling module NAND3_X2
+# -- Compiling module NAND3_X4
+# -- Compiling module NAND4_X1
+# -- Compiling module NAND4_X2
+# -- Compiling module NAND4_X4
+# -- Compiling module NOR2_X1
+# -- Compiling module NOR2_X2
+# -- Compiling module NOR2_X4
+# -- Compiling module NOR3_X1
+# -- Compiling module NOR3_X2
+# -- Compiling module NOR3_X4
+# -- Compiling module NOR4_X1
+# -- Compiling module NOR4_X2
+# -- Compiling module NOR4_X4
+# -- Compiling module OAI211_X1
+# -- Compiling module OAI211_X2
+# -- Compiling module OAI211_X4
+# -- Compiling module OAI21_X1
+# -- Compiling module OAI21_X2
+# -- Compiling module OAI21_X4
+# -- Compiling module OAI221_X1
+# -- Compiling module OAI221_X2
+# -- Compiling module OAI221_X4
+# -- Compiling module OAI222_X1
+# -- Compiling module OAI222_X2
+# -- Compiling module OAI222_X4
+# -- Compiling module OAI22_X1
+# -- Compiling module OAI22_X2
+# -- Compiling module OAI22_X4
+# -- Compiling module OAI33_X1
+# -- Compiling module OR2_X1
+# -- Compiling module OR2_X2
+# -- Compiling module OR2_X4
+# -- Compiling module OR3_X1
+# -- Compiling module OR3_X2
+# -- Compiling module OR3_X4
+# -- Compiling module OR4_X1
+# -- Compiling module OR4_X2
+# -- Compiling module OR4_X4
+# -- Compiling UDP seq_SDFFRS_X1
+# -- Compiling module SDFFRS_X1
+# -- Compiling UDP seq_SDFFRS_X2
+# -- Compiling module SDFFRS_X2
+# -- Compiling UDP seq_SDFFR_X1
+# -- Compiling module SDFFR_X1
+# -- Compiling UDP seq_SDFFR_X2
+# -- Compiling module SDFFR_X2
+# -- Compiling UDP seq_SDFFS_X1
+# -- Compiling module SDFFS_X1
+# -- Compiling UDP seq_SDFFS_X2
+# -- Compiling module SDFFS_X2
+# -- Compiling UDP seq_SDFF_X1
+# -- Compiling module SDFF_X1
+# -- Compiling UDP seq_SDFF_X2
+# -- Compiling module SDFF_X2
+# -- Compiling module TBUF_X1
+# -- Compiling module TBUF_X16
+# -- Compiling module TBUF_X2
+# -- Compiling module TBUF_X4
+# -- Compiling module TBUF_X8
+# -- Compiling module TINV_X1
+# -- Compiling UDP seq_TLAT_X1
+# -- Compiling module TLAT_X1
+# -- Compiling module XNOR2_X1
+# -- Compiling module XNOR2_X2
+# -- Compiling module XOR2_X1
+# -- Compiling module XOR2_X2
+# -- Compiling UDP ng_xbuf
+# -- Compiling module hamming_parity_gen_1
+# -- Compiling module hamming_syndrome_chk
+# -- Compiling module hamming_rx
+# -- Compiling module hamming_parity_gen_0
+# -- Compiling module hamming_tx
+# -- Compiling module hamming_transceiver
+# -- Compiling module tb_hamming_transceiver
+# 
+# Top level modules:
+# 	AND2_X2
+# 	AND2_X4
+# 	AND3_X1
+# 	AND3_X2
+# 	AND3_X4
+# 	AND4_X1
+# 	AND4_X2
+# 	AND4_X4
+# 	ANTENNA_X1
+# 	AOI211_X1
+# 	AOI211_X2
+# 	AOI211_X4
+# 	AOI21_X1
+# 	AOI21_X2
+# 	AOI21_X4
+# 	AOI221_X1
+# 	AOI221_X2
+# 	AOI221_X4
+# 	AOI222_X1
+# 	AOI222_X2
+# 	AOI222_X4
+# 	AOI22_X1
+# 	AOI22_X2
+# 	AOI22_X4
+# 	BUF_X1
+# 	BUF_X16
+# 	BUF_X2
+# 	BUF_X32
+# 	BUF_X4
+# 	BUF_X8
+# 	CLKBUF_X1
+# 	CLKBUF_X2
+# 	CLKBUF_X3
+# 	CLKGATETST_X1
+# 	CLKGATETST_X2
+# 	CLKGATETST_X4
+# 	CLKGATETST_X8
+# 	CLKGATE_X1
+# 	CLKGATE_X2
+# 	CLKGATE_X4
+# 	CLKGATE_X8
+# 	DFFRS_X1
+# 	DFFRS_X2
+# 	DFFR_X2
+# 	DFFS_X1
+# 	DFFS_X2
+# 	DFF_X1
+# 	DFF_X2
+# 	DLH_X1
+# 	DLH_X2
+# 	DLL_X1
+# 	DLL_X2
+# 	FA_X1
+# 	FILLCELL_X1
+# 	FILLCELL_X2
+# 	FILLCELL_X4
+# 	FILLCELL_X8
+# 	FILLCELL_X16
+# 	FILLCELL_X32
+# 	HA_X1
+# 	INV_X16
+# 	INV_X2
+# 	INV_X32
+# 	INV_X4
+# 	INV_X8
+# 	LOGIC0_X1
+# 	LOGIC1_X1
+# 	MUX2_X1
+# 	MUX2_X2
+# 	NAND2_X2
+# 	NAND2_X4
+# 	NAND3_X2
+# 	NAND3_X4
+# 	NAND4_X1
+# 	NAND4_X2
+# 	NAND4_X4
+# 	NOR2_X2
+# 	NOR2_X4
+# 	NOR3_X2
+# 	NOR3_X4
+# 	NOR4_X2
+# 	NOR4_X4
+# 	OAI211_X1
+# 	OAI211_X2
+# 	OAI211_X4
+# 	OAI21_X2
+# 	OAI21_X4
+# 	OAI221_X1
+# 	OAI221_X2
+# 	OAI221_X4
+# 	OAI222_X1
+# 	OAI222_X2
+# 	OAI222_X4
+# 	OAI22_X2
+# 	OAI22_X4
+# 	OAI33_X1
+# 	OR2_X1
+# 	OR2_X2
+# 	OR2_X4
+# 	OR3_X1
+# 	OR3_X2
+# 	OR3_X4
+# 	OR4_X2
+# 	OR4_X4
+# 	SDFFRS_X1
+# 	SDFFRS_X2
+# 	SDFFR_X1
+# 	SDFFR_X2
+# 	SDFFS_X1
+# 	SDFFS_X2
+# 	SDFF_X1
+# 	SDFF_X2
+# 	TBUF_X1
+# 	TBUF_X16
+# 	TBUF_X2
+# 	TBUF_X4
+# 	TBUF_X8
+# 	TINV_X1
+# 	TLAT_X1
+# 	XNOR2_X2
+# 	XOR2_X2
+# 	tb_hamming_transceiver
+# End time: 23:38:31 on Dec 28,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -c -voptargs=""+acc"" -l logs/sim_gls_pnr.log -t 1ps -sdfmax "/tb_hamming_transceiver/dut=/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf" work_gls_pnr.tb_hamming_transceiver 
+# Start time: 23:38:51 on Dec 28,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 10.7c linux_x86_64 Aug 17 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading work.tb_hamming_transceiver(fast)
+# Loading work.hamming_transceiver(fast)
+# Loading work.hamming_tx(fast)
+# Loading work.hamming_parity_gen_0(fast)
+# Loading work.XOR2_X1(fast)
+# Loading work.XNOR2_X1(fast)
+# Loading work.DFFR_X1(fast)
+# Loading work.INV_X1(fast)
+# Loading work.NAND2_X1(fast)
+# Loading work.AND2_X1(fast)
+# Loading work.OAI21_X1(fast)
+# Loading work.NOR2_X1(fast)
+# Loading work.OAI22_X1(fast)
+# Loading work.hamming_rx(fast)
+# Loading work.hamming_syndrome_chk(fast)
+# Loading work.hamming_parity_gen_1(fast)
+# Loading work.OR4_X1(fast)
+# Loading work.NAND3_X1(fast)
+# Loading work.NOR4_X1(fast)
+# Loading work.NOR3_X1(fast)
+# Loading instances from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf
+# Loading timing data from /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf
+# ** Note: (vsim-3587) SDF Backannotation Successfully Completed.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_hamming_transceiver File: /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v
+# ============================================================
+#   Starting tb_hamming_transceiver
+# ============================================================
+#   [PASS] RESET_VALUES                       | tx_busy=0 tx_link=0000 rx_v=0 rx_e=0 rx_d=000
+# 
+# --- Phase 1: Directed Test Suite ---
+#   [PASS] 1_CLEAN_PACKET_0x3A5               | TX=(7ebe,3a5b) | W0(v=1,e=0) W1(v=1,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_DATA_BIT10          | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 2_HDR_1BIT_ERR_PARITY_BIT0         | TX=(7ebe,15ab) | W0(v=0,e=1) W1(v=0,e=0,d=3a5)
+#   [PASS] 3_PAY_1BIT_ERR_DATA_BIT4           | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cd)
+#   [PASS] 3_PAY_1BIT_ERR_PARITY_BIT3         | TX=(7ebe,2cc9) | W0(v=1,e=0) W1(v=0,e=1,d=2cc)
+#   [PASS] 4_HDR_2BIT_ERR_BITS_0_14           | TX=(7ebe,4b21) | W0(v=0,e=1) W1(v=0,e=0,d=2cc)
+#   [PASS] 4_PAY_2BIT_ERR_BITS_2_9            | TX=(7ebe,4b21) | W0(v=1,e=0) W1(v=0,e=1,d=492)
+#   [PASS] 5_PAYLOAD_EQ_HDR_NO_FALSE_TRIG     | TX=(7ebe,7ebe) | W0(v=1,e=0) W1(v=1,e=0,d=7eb)
+#   [PASS] 5b_POST_PAYLOAD_EQ_HDR_SILENT      | rx_valid=0 rx_error=0 tx_busy=0
+#   [PASS] 6_RECOVERY_CLEAN_0x7FF             | TX=(7ebe,7fff) | W0(v=1,e=0) W1(v=1,e=0,d=7ff)
+#   [PASS] 7_BACK_TO_BACK_PACKETS             | Pkt1=0x111, Pkt2=0x222 received cleanly
+# 
+# --- Phase 2: Automated Verification vs 300 MATLAB Golden Vectors ---
+#   Golden vectors tested : 300
+#   Golden vector errors  : 0
+# ------------------------------------------------------------
+#   tb_hamming_transceiver COMPLETE: directed_errors=0, golden_errors=0, total_errors=0
+# ============================================================
+# ** Note: $finish    : /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v(314)
+#    Time: 12470 ns  Iteration: 1  Instance: /tb_hamming_transceiver
+# End time: 23:38:52 on Dec 28,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+
+========== [2026-12-28 23:38:52] TARGET: pwr_post ==========
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+#-----------------------------------------------------------------------------
+# File        : sta/pt_postlayout_pwr.tcl
+# Description : PrimeTime PX Post-Layout VCD-Based Power Analysis
+#               Annotates extracted SPEF parasitics and post-layout GLS VCD.
+# Usage       : PT_PWR_MODE=averaged   pt_shell -f pt_postlayout_pwr.tcl
+#               PT_PWR_MODE=time_based pt_shell -f pt_postlayout_pwr.tcl
+#-----------------------------------------------------------------------------
+set design hamming_transceiver
+hamming_transceiver
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+if {[info exists ::env(PT_PWR_MODE)] && $::env(PT_PWR_MODE) ne ""} {
+    set pwr_mode $::env(PT_PWR_MODE)
+} else {
+    set pwr_mode "averaged"
+}
+averaged
+if {$pwr_mode ne "averaged" && $pwr_mode ne "time_based"} {
+    puts stderr "\[ERROR\] Unsupported PT_PWR_MODE '${pwr_mode}'. Use 'averaged' or 'time_based'."
+    exit 1
+}
+set lib_dir "${sc_dir}/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set rpt_dir "${proj_dir}/sta/report"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report
+file mkdir $rpt_dir
+set pnr_vcd "${proj_dir}/sim/waves/${design}_pnr.vcd"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+if {[file exists $pnr_vcd]} {
+    set vcd_file $pnr_vcd
+} else {
+    set vcd_file "${proj_dir}/sim/waves/${design}.vcd"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+if {![file exists $vcd_file]} {
+    puts stderr "\[ERROR\] VCD file not found: ${vcd_file}"
+    exit 1
+}
+puts "\[PT-PX\] Mode: ${pwr_mode}"
+[PT-PX] Mode: averaged
+puts "\[PT-PX\] VCD : ${vcd_file}"
+[PT-PX] VCD : /home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+set_app_var power_enable_analysis TRUE
+Information: Checked out license 'PrimePower' (PT-019)
+TRUE
+set_app_var power_analysis_mode $pwr_mode
+averaged
+proc parse_pwr_val {txt label} {
+    set pat "${label}\\s*=\\s*(\\S+)"
+    if {[regexp $pat $txt -> val]} {
+        return $val
+    }
+    return "N/A"
+}
+proc pick_spef {proj_dir design corner} {
+    set spef_file "${proj_dir}/pnr/output/${design}.spef"
+    if {[string match "*ss*" $corner]} {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*max*"]]
+    } else {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*min*"]]
+    }
+    if {[llength $spef_pref] > 0} {
+        set spef_file [lindex $spef_pref 0]
+    } elseif {![file exists $spef_file]} {
+        set spef_candidates [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*"]]
+        if {[llength $spef_candidates] > 0} {
+            set spef_file [lindex $spef_candidates 0]
+        }
+    }
+    return $spef_file
+}
+set summary_path "${rpt_dir}/postlayout_pwr_summary.rpt"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/postlayout_pwr_summary.rpt
+if {$pwr_mode eq "averaged"} {
+    set db_files [lsort [glob -nocomplain -tails -directory $lib_dir "NangateOpenCellLibrary_*.db"]]
+    if {[llength $db_files] == 0} {
+        set db_files [list             "NangateOpenCellLibrary_ff1p25v0c.db"             "NangateOpenCellLibrary_ff1p25vn40c.db"             "NangateOpenCellLibrary_ss0p95v125c.db"             "NangateOpenCellLibrary_ss0p95vn40c.db"             "NangateOpenCellLibrary_tt1p1v25c.db"         ]
+    }
+
+    set sum_fp [open $summary_path w]
+    puts $sum_fp "=== Post-Layout VCD-Based Averaged Power Summary (${design}) ==="
+    puts $sum_fp "VCD File : ${vcd_file}"
+    puts $sum_fp [format "%-38s | %-11s | %-11s | %-11s | %-11s" "Library Corner" "Int (uW)" "Switch (uW)" "Leak (uW)" "Total (uW)"]
+    puts $sum_fp [string repeat "-" 94]
+
+    foreach db $db_files {
+        set corner [file rootname $db]
+        set_app_var search_path $lib_dir
+        set_app_var target_library $db
+        set_app_var link_library "* $db"
+
+        read_verilog ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+        current_design $design
+        link
+        read_sdc ${proj_dir}/syn/output/${design}.sdc
+        set_propagated_clock [all_clocks]
+
+        set spef_file [pick_spef $proj_dir $design $corner]
+        puts "\[PT-PX\] Corner ${corner}: SPEF = ${spef_file}"
+        read_parasitics -format spef $spef_file
+        read_vcd -strip_path tb_hamming_transceiver/dut $vcd_file
+
+        check_power
+        update_power
+
+        redirect -variable pwr_out { report_power }
+        report_power > ${rpt_dir}/post_pwr_${corner}.rpt
+        report_power -hierarchy > ${rpt_dir}/post_pwr_${corner}_hier.rpt
+        if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c"} {
+            report_switching_activity > ${rpt_dir}/post_pwr_activity.rpt
+        }
+
+        set p_int [parse_pwr_val $pwr_out "Cell Internal Power"]
+        set p_sw  [parse_pwr_val $pwr_out "Net Switching Power"]
+        set p_lk  [parse_pwr_val $pwr_out "Cell Leakage Power"]
+        set p_tot [parse_pwr_val $pwr_out "Total Power"]
+
+        if {$p_int ne "N/A"} { set p_int_uw [format "%.3f" [expr {$p_int * 1e6}]] } else { set p_int_uw "N/A" }
+        if {$p_sw  ne "N/A"} { set p_sw_uw  [format "%.3f" [expr {$p_sw  * 1e6}]] } else { set p_sw_uw  "N/A" }
+        if {$p_lk  ne "N/A"} { set p_lk_uw  [format "%.3f" [expr {$p_lk  * 1e6}]] } else { set p_lk_uw  "N/A" }
+        if {$p_tot ne "N/A"} { set p_tot_uw [format "%.3f" [expr {$p_tot * 1e6}]] } else { set p_tot_uw "N/A" }
+
+        puts $sum_fp [format "%-38s | %-11s | %-11s | %-11s | %-11s" $corner $p_int_uw $p_sw_uw $p_lk_uw $p_tot_uw]
+
+        if {[sizeof_collection [get_designs -quiet *]] > 0} {
+            remove_design -all
+        }
+        if {[sizeof_collection [get_libs -quiet *]] > 0} {
+            remove_lib -all
+        }
+    }
+
+    close $sum_fp
+    puts "=== Post-layout averaged power summary written to ${summary_path} ==="
+} else {
+    set tb_dbs [list         "NangateOpenCellLibrary_ss0p95vn40c.db"         "NangateOpenCellLibrary_tt1p1v25c.db"     ]
+
+    if {[file exists $summary_path]} {
+        set sum_fp [open $summary_path a]
+        puts $sum_fp ""
+    } else {
+        set sum_fp [open $summary_path w]
+    }
+    puts $sum_fp "=== Post-Layout Time-Based Power Summary (${design}) ==="
+    puts $sum_fp "VCD File : ${vcd_file}"
+    puts $sum_fp [format "%-38s | %-10s | %-10s | %-10s | %-10s | %-10s | %-11s | %-8s | %-8s"         "Library Corner" "Int (uW)" "Sw (uW)" "Leak (uW)" "Tot (uW)" "Peak (mW)" "Peak T(ns)" "Glitch" "X-Tran"]
+    puts $sum_fp [string repeat "-" 132]
+
+    foreach db $tb_dbs {
+        set corner [file rootname $db]
+        set_app_var search_path $lib_dir
+        set_app_var target_library $db
+        set_app_var link_library "* $db"
+
+        read_verilog ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+        current_design $design
+        link
+        read_sdc ${proj_dir}/syn/output/${design}.sdc
+        set_propagated_clock [all_clocks]
+
+        set spef_file [pick_spef $proj_dir $design $corner]
+        puts "\[PT-PX\] Time-based corner ${corner}: SPEF = ${spef_file}"
+        read_parasitics -format spef $spef_file
+        read_vcd -strip_path tb_hamming_transceiver/dut $vcd_file
+
+        if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c"} {
+            set fsdb_base "${rpt_dir}/${design}_pwr_ss0p95vn40c"
+            set_power_analysis_options -waveform_format fsdb -waveform_output $fsdb_base
+        } else {
+            set_power_analysis_options -waveform_format none
+        }
+
+        update_power
+
+        redirect -variable pwr_out { report_power }
+        report_power > ${rpt_dir}/post_pwr_timebased_${corner}.rpt
+        report_power -hierarchy > ${rpt_dir}/post_pwr_timebased_${corner}_hier.rpt
+
+        set p_int  [parse_pwr_val $pwr_out "Cell Internal Power"]
+        set p_sw   [parse_pwr_val $pwr_out "Net Switching Power"]
+        set p_lk   [parse_pwr_val $pwr_out "Cell Leakage Power"]
+        set p_tot  [parse_pwr_val $pwr_out "Total Power"]
+        set p_peak [parse_pwr_val $pwr_out "Peak Power"]
+        set p_time [parse_pwr_val $pwr_out "Peak Time"]
+        set p_gl   [parse_pwr_val $pwr_out "Glitching Power"]
+        set p_xt   [parse_pwr_val $pwr_out "X Transition Power"]
+
+        if {$p_int  ne "N/A"} { set p_int_uw  [format "%.3f" [expr {$p_int  * 1e6}]] } else { set p_int_uw  "N/A" }
+        if {$p_sw   ne "N/A"} { set p_sw_uw   [format "%.3f" [expr {$p_sw   * 1e6}]] } else { set p_sw_uw   "N/A" }
+        if {$p_lk   ne "N/A"} { set p_lk_uw   [format "%.3f" [expr {$p_lk   * 1e6}]] } else { set p_lk_uw   "N/A" }
+        if {$p_tot  ne "N/A"} { set p_tot_uw  [format "%.3f" [expr {$p_tot  * 1e6}]] } else { set p_tot_uw  "N/A" }
+        if {$p_peak ne "N/A"} { set p_peak_mw [format "%.3f" [expr {$p_peak * 1e3}]] } else { set p_peak_mw "N/A" }
+
+        puts $sum_fp [format "%-38s | %-10s | %-10s | %-10s | %-10s | %-10s | %-11s | %-8s | %-8s"             $corner $p_int_uw $p_sw_uw $p_lk_uw $p_tot_uw $p_peak_mw $p_time $p_gl $p_xt]
+
+        if {[sizeof_collection [get_designs -quiet *]] > 0} {
+            remove_design -all
+        }
+        if {[sizeof_collection [get_libs -quiet *]] > 0} {
+            remove_lib -all
+        }
+    }
+
+    close $sum_fp
+    puts "=== Post-layout time-based power summary appended to ${summary_path} ==="
+}
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ff1p25v0c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Corner NangateOpenCellLibrary_ff1p25v0c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Reading file hamming_transceiver_pnr.vcd to annotate toggle rates on the design...
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Total number of synthesis invariant points = 83 , annotated synthesis invariant points = 83, annotation_ratio = 100.00%
+Information: Checking 'out_of_table_range'.
+Warning: There are 51 out_of_range ramps.
+Warning: There are 15 out_of_range loads.
+Information: Checking 'missing_table'.
+Information: Checking 'missing_function'.
+Information: Running averaged power analysis... (PWR-601)
+Information: Running power calculation with 4 threads. (PWR-602)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db:NangateOpenCellLibrary_ff1p25v0c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ff1p25vn40c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Corner NangateOpenCellLibrary_ff1p25vn40c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Reading file hamming_transceiver_pnr.vcd to annotate toggle rates on the design...
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Total number of synthesis invariant points = 83 , annotated synthesis invariant points = 83, annotation_ratio = 100.00%
+Information: Checking 'out_of_table_range'.
+Warning: There are 51 out_of_range ramps.
+Warning: There are 15 out_of_range loads.
+Information: Checking 'missing_table'.
+Information: Checking 'missing_function'.
+Information: Running averaged power analysis... (PWR-601)
+Information: Running power calculation with 4 threads. (PWR-602)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db:NangateOpenCellLibrary_ff1p25vn40c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Corner NangateOpenCellLibrary_ss0p95v125c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Reading file hamming_transceiver_pnr.vcd to annotate toggle rates on the design...
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Total number of synthesis invariant points = 83 , annotated synthesis invariant points = 83, annotation_ratio = 100.00%
+Information: Checking 'out_of_table_range'.
+Warning: There are 77 out_of_range ramps.
+Warning: There are 15 out_of_range loads.
+Information: Checking 'missing_table'.
+Information: Checking 'missing_function'.
+Information: Running averaged power analysis... (PWR-601)
+Information: Running power calculation with 4 threads. (PWR-602)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db:NangateOpenCellLibrary_ss0p95v125c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Corner NangateOpenCellLibrary_ss0p95vn40c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Reading file hamming_transceiver_pnr.vcd to annotate toggle rates on the design...
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Total number of synthesis invariant points = 83 , annotated synthesis invariant points = 83, annotation_ratio = 100.00%
+Information: Checking 'out_of_table_range'.
+Warning: There are 54 out_of_range ramps.
+Warning: There are 15 out_of_range loads.
+Information: Checking 'missing_table'.
+Information: Checking 'missing_function'.
+Information: Running averaged power analysis... (PWR-601)
+Information: Running power calculation with 4 threads. (PWR-602)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db:NangateOpenCellLibrary_ss0p95vn40c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Corner NangateOpenCellLibrary_tt1p1v25c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: Reading file hamming_transceiver_pnr.vcd to annotate toggle rates on the design...
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Total number of synthesis invariant points = 83 , annotated synthesis invariant points = 83, annotation_ratio = 100.00%
+Information: Checking 'out_of_table_range'.
+Warning: There are 54 out_of_range ramps.
+Warning: There are 15 out_of_range loads.
+Information: Checking 'missing_table'.
+Information: Checking 'missing_function'.
+Information: Running averaged power analysis... (PWR-601)
+Information: Running power calculation with 4 threads. (PWR-602)
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db:NangateOpenCellLibrary_tt1p1v25c'...
+=== Post-layout averaged power summary written to /home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/postlayout_pwr_summary.rpt ===
+exit
+Information: Defining new variable 'summary_path'. (CMD-041)
+Information: Defining new variable 'proj_dir'. (CMD-041)
+Information: Defining new variable 'vcd_file'. (CMD-041)
+Information: Defining new variable 'sum_fp'. (CMD-041)
+Information: Defining new variable 'p_lk'. (CMD-041)
+Information: Defining new variable 'pwr_mode'. (CMD-041)
+Information: Defining new variable 'p_lk_uw'. (CMD-041)
+Information: Defining new variable 'sc_dir'. (CMD-041)
+Information: Defining new variable 'p_sw'. (CMD-041)
+Information: Defining new variable 'db_files'. (CMD-041)
+Information: Defining new variable 'p_tot_uw'. (CMD-041)
+Information: Defining new variable 'pwr_out'. (CMD-041)
+Information: Defining new variable 'p_tot'. (CMD-041)
+Information: Defining new variable 'p_int'. (CMD-041)
+Information: Defining new variable 'rpt_dir'. (CMD-041)
+Information: Defining new variable 'p_int_uw'. (CMD-041)
+Information: Defining new variable 'lib_dir'. (CMD-041)
+Information: Defining new variable 'p_sw_uw'. (CMD-041)
+Information: Defining new variable 'spef_file'. (CMD-041)
+Information: Defining new variable 'design'. (CMD-041)
+Information: Defining new variable 'pnr_vcd'. (CMD-041)
+Information: Defining new variable 'corner'. (CMD-041)
+Information: Defining new variable 'db'. (CMD-041)
+
+Timing updates: 5 (5 implicit, 0 explicit) (0 incremental, 5 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 890.13 MB
+CPU usage for this session: 7 seconds 
+Elapsed time for this session: 7 seconds
+Diagnostics summary: 1 error, 64 informationals
+
+Thank you for using pt_shell!
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+#-----------------------------------------------------------------------------
+# File        : sta/pt_postlayout_pwr.tcl
+# Description : PrimeTime PX Post-Layout VCD-Based Power Analysis
+#               Annotates extracted SPEF parasitics and post-layout GLS VCD.
+# Usage       : PT_PWR_MODE=averaged   pt_shell -f pt_postlayout_pwr.tcl
+#               PT_PWR_MODE=time_based pt_shell -f pt_postlayout_pwr.tcl
+#-----------------------------------------------------------------------------
+set design hamming_transceiver
+hamming_transceiver
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+if {[info exists ::env(PT_PWR_MODE)] && $::env(PT_PWR_MODE) ne ""} {
+    set pwr_mode $::env(PT_PWR_MODE)
+} else {
+    set pwr_mode "averaged"
+}
+time_based
+if {$pwr_mode ne "averaged" && $pwr_mode ne "time_based"} {
+    puts stderr "\[ERROR\] Unsupported PT_PWR_MODE '${pwr_mode}'. Use 'averaged' or 'time_based'."
+    exit 1
+}
+set lib_dir "${sc_dir}/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set rpt_dir "${proj_dir}/sta/report"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report
+file mkdir $rpt_dir
+set pnr_vcd "${proj_dir}/sim/waves/${design}_pnr.vcd"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+if {[file exists $pnr_vcd]} {
+    set vcd_file $pnr_vcd
+} else {
+    set vcd_file "${proj_dir}/sim/waves/${design}.vcd"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+if {![file exists $vcd_file]} {
+    puts stderr "\[ERROR\] VCD file not found: ${vcd_file}"
+    exit 1
+}
+puts "\[PT-PX\] Mode: ${pwr_mode}"
+[PT-PX] Mode: time_based
+puts "\[PT-PX\] VCD : ${vcd_file}"
+[PT-PX] VCD : /home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+set_app_var power_enable_analysis TRUE
+Information: Checked out license 'PrimePower' (PT-019)
+TRUE
+set_app_var power_analysis_mode $pwr_mode
+time_based
+proc parse_pwr_val {txt label} {
+    set pat "${label}\\s*=\\s*(\\S+)"
+    if {[regexp $pat $txt -> val]} {
+        return $val
+    }
+    return "N/A"
+}
+proc pick_spef {proj_dir design corner} {
+    set spef_file "${proj_dir}/pnr/output/${design}.spef"
+    if {[string match "*ss*" $corner]} {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*max*"]]
+    } else {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*min*"]]
+    }
+    if {[llength $spef_pref] > 0} {
+        set spef_file [lindex $spef_pref 0]
+    } elseif {![file exists $spef_file]} {
+        set spef_candidates [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*"]]
+        if {[llength $spef_candidates] > 0} {
+            set spef_file [lindex $spef_candidates 0]
+        }
+    }
+    return $spef_file
+}
+set summary_path "${rpt_dir}/postlayout_pwr_summary.rpt"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/postlayout_pwr_summary.rpt
+if {$pwr_mode eq "averaged"} {
+    set db_files [lsort [glob -nocomplain -tails -directory $lib_dir "NangateOpenCellLibrary_*.db"]]
+    if {[llength $db_files] == 0} {
+        set db_files [list             "NangateOpenCellLibrary_ff1p25v0c.db"             "NangateOpenCellLibrary_ff1p25vn40c.db"             "NangateOpenCellLibrary_ss0p95v125c.db"             "NangateOpenCellLibrary_ss0p95vn40c.db"             "NangateOpenCellLibrary_tt1p1v25c.db"         ]
+    }
+
+    set sum_fp [open $summary_path w]
+    puts $sum_fp "=== Post-Layout VCD-Based Averaged Power Summary (${design}) ==="
+    puts $sum_fp "VCD File : ${vcd_file}"
+    puts $sum_fp [format "%-38s | %-11s | %-11s | %-11s | %-11s" "Library Corner" "Int (uW)" "Switch (uW)" "Leak (uW)" "Total (uW)"]
+    puts $sum_fp [string repeat "-" 94]
+
+    foreach db $db_files {
+        set corner [file rootname $db]
+        set_app_var search_path $lib_dir
+        set_app_var target_library $db
+        set_app_var link_library "* $db"
+
+        read_verilog ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+        current_design $design
+        link
+        read_sdc ${proj_dir}/syn/output/${design}.sdc
+        set_propagated_clock [all_clocks]
+
+        set spef_file [pick_spef $proj_dir $design $corner]
+        puts "\[PT-PX\] Corner ${corner}: SPEF = ${spef_file}"
+        read_parasitics -format spef $spef_file
+        read_vcd -strip_path tb_hamming_transceiver/dut $vcd_file
+
+        check_power
+        update_power
+
+        redirect -variable pwr_out { report_power }
+        report_power > ${rpt_dir}/post_pwr_${corner}.rpt
+        report_power -hierarchy > ${rpt_dir}/post_pwr_${corner}_hier.rpt
+        if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c"} {
+            report_switching_activity > ${rpt_dir}/post_pwr_activity.rpt
+        }
+
+        set p_int [parse_pwr_val $pwr_out "Cell Internal Power"]
+        set p_sw  [parse_pwr_val $pwr_out "Net Switching Power"]
+        set p_lk  [parse_pwr_val $pwr_out "Cell Leakage Power"]
+        set p_tot [parse_pwr_val $pwr_out "Total Power"]
+
+        if {$p_int ne "N/A"} { set p_int_uw [format "%.3f" [expr {$p_int * 1e6}]] } else { set p_int_uw "N/A" }
+        if {$p_sw  ne "N/A"} { set p_sw_uw  [format "%.3f" [expr {$p_sw  * 1e6}]] } else { set p_sw_uw  "N/A" }
+        if {$p_lk  ne "N/A"} { set p_lk_uw  [format "%.3f" [expr {$p_lk  * 1e6}]] } else { set p_lk_uw  "N/A" }
+        if {$p_tot ne "N/A"} { set p_tot_uw [format "%.3f" [expr {$p_tot * 1e6}]] } else { set p_tot_uw "N/A" }
+
+        puts $sum_fp [format "%-38s | %-11s | %-11s | %-11s | %-11s" $corner $p_int_uw $p_sw_uw $p_lk_uw $p_tot_uw]
+
+        if {[sizeof_collection [get_designs -quiet *]] > 0} {
+            remove_design -all
+        }
+        if {[sizeof_collection [get_libs -quiet *]] > 0} {
+            remove_lib -all
+        }
+    }
+
+    close $sum_fp
+    puts "=== Post-layout averaged power summary written to ${summary_path} ==="
+} else {
+    set tb_dbs [list         "NangateOpenCellLibrary_ss0p95vn40c.db"         "NangateOpenCellLibrary_tt1p1v25c.db"     ]
+
+    if {[file exists $summary_path]} {
+        set sum_fp [open $summary_path a]
+        puts $sum_fp ""
+    } else {
+        set sum_fp [open $summary_path w]
+    }
+    puts $sum_fp "=== Post-Layout Time-Based Power Summary (${design}) ==="
+    puts $sum_fp "VCD File : ${vcd_file}"
+    puts $sum_fp [format "%-38s | %-10s | %-10s | %-10s | %-10s | %-10s | %-11s | %-8s | %-8s"         "Library Corner" "Int (uW)" "Sw (uW)" "Leak (uW)" "Tot (uW)" "Peak (mW)" "Peak T(ns)" "Glitch" "X-Tran"]
+    puts $sum_fp [string repeat "-" 132]
+
+    foreach db $tb_dbs {
+        set corner [file rootname $db]
+        set_app_var search_path $lib_dir
+        set_app_var target_library $db
+        set_app_var link_library "* $db"
+
+        read_verilog ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+        current_design $design
+        link
+        read_sdc ${proj_dir}/syn/output/${design}.sdc
+        set_propagated_clock [all_clocks]
+
+        set spef_file [pick_spef $proj_dir $design $corner]
+        puts "\[PT-PX\] Time-based corner ${corner}: SPEF = ${spef_file}"
+        read_parasitics -format spef $spef_file
+        read_vcd -strip_path tb_hamming_transceiver/dut $vcd_file
+
+        if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c"} {
+            set fsdb_base "${rpt_dir}/${design}_pwr_ss0p95vn40c"
+            set_power_analysis_options -waveform_format fsdb -waveform_output $fsdb_base
+        } else {
+            set_power_analysis_options -waveform_format none
+        }
+
+        update_power
+
+        redirect -variable pwr_out { report_power }
+        report_power > ${rpt_dir}/post_pwr_timebased_${corner}.rpt
+        report_power -hierarchy > ${rpt_dir}/post_pwr_timebased_${corner}_hier.rpt
+
+        set p_int  [parse_pwr_val $pwr_out "Cell Internal Power"]
+        set p_sw   [parse_pwr_val $pwr_out "Net Switching Power"]
+        set p_lk   [parse_pwr_val $pwr_out "Cell Leakage Power"]
+        set p_tot  [parse_pwr_val $pwr_out "Total Power"]
+        set p_peak [parse_pwr_val $pwr_out "Peak Power"]
+        set p_time [parse_pwr_val $pwr_out "Peak Time"]
+        set p_gl   [parse_pwr_val $pwr_out "Glitching Power"]
+        set p_xt   [parse_pwr_val $pwr_out "X Transition Power"]
+
+        if {$p_int  ne "N/A"} { set p_int_uw  [format "%.3f" [expr {$p_int  * 1e6}]] } else { set p_int_uw  "N/A" }
+        if {$p_sw   ne "N/A"} { set p_sw_uw   [format "%.3f" [expr {$p_sw   * 1e6}]] } else { set p_sw_uw   "N/A" }
+        if {$p_lk   ne "N/A"} { set p_lk_uw   [format "%.3f" [expr {$p_lk   * 1e6}]] } else { set p_lk_uw   "N/A" }
+        if {$p_tot  ne "N/A"} { set p_tot_uw  [format "%.3f" [expr {$p_tot  * 1e6}]] } else { set p_tot_uw  "N/A" }
+        if {$p_peak ne "N/A"} { set p_peak_mw [format "%.3f" [expr {$p_peak * 1e3}]] } else { set p_peak_mw "N/A" }
+
+        puts $sum_fp [format "%-38s | %-10s | %-10s | %-10s | %-10s | %-10s | %-11s | %-8s | %-8s"             $corner $p_int_uw $p_sw_uw $p_lk_uw $p_tot_uw $p_peak_mw $p_time $p_gl $p_xt]
+
+        if {[sizeof_collection [get_designs -quiet *]] > 0} {
+            remove_design -all
+        }
+        if {[sizeof_collection [get_libs -quiet *]] > 0} {
+            remove_lib -all
+        }
+    }
+
+    close $sum_fp
+    puts "=== Post-layout time-based power summary appended to ${summary_path} ==="
+}
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Time-based corner NangateOpenCellLibrary_ss0p95vn40c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Running time_based power analysis... (PWR-601)
+FSDB Writer, Release Verdi_N-2017.12-1, RH Linux x86_64/64bit, 12/28/2026
+(C) 1996 - 2026 by Synopsys, Inc.
+Information: The waveform options are:
+		File name:	/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/hamming_transceiver_pwr_ss0p95vn40c.fsdb
+		File format:	fsdb
+		Time interval:	0.001ns
+		Hierarchical level:	all
+
+Information: Power analysis is running, please wait ...
+
+ Last event time =  1105.29 ns  Last event time =  2145.17 ns  Last event time =  3245.17 ns  Last event time =  4285.18 ns  Last event time =  5255.12 ns  Last event time =  6245.17 ns  Last event time =  7295.13 ns  Last event time =  8295.12 ns  Last event time =  9296.05 ns  Last event time =  10335.1 ns  Last event time =  11335.2 ns  Last event time =  12345.3 ns Information: analysis is done for time window (0ns - 12470ns)
+
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db:NangateOpenCellLibrary_ss0p95vn40c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Time-based corner NangateOpenCellLibrary_tt1p1v25c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Running time_based power analysis... (PWR-601)
+Information: The waveform options are:
+		File name:	
+		File format:	rpt
+		Time interval:	0.001ns
+		Hierarchical level:	all
+
+Information: Power analysis is running, please wait ...
+
+ Last event time =  975.066 ns  Last event time =  2015.22 ns  Last event time =  3095.38 ns  Last event time =  4165.21 ns  Last event time =  5135.13 ns  Last event time =  6095.13 ns  Last event time =  7165.24 ns  Last event time =  8165.33 ns  Last event time =  9175.22 ns  Last event time =    10200 ns  Last event time =  11215.2 ns  Last event time =  12225.1 ns Information: analysis is done for time window (0ns - 12470ns)
+
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db:NangateOpenCellLibrary_tt1p1v25c'...
+=== Post-layout time-based power summary appended to /home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/postlayout_pwr_summary.rpt ===
+exit
+Information: Defining new variable 'summary_path'. (CMD-041)
+Information: Defining new variable 'p_time'. (CMD-041)
+Information: Defining new variable 'proj_dir'. (CMD-041)
+Information: Defining new variable 'vcd_file'. (CMD-041)
+Information: Defining new variable 'sum_fp'. (CMD-041)
+Information: Defining new variable 'p_gl'. (CMD-041)
+Information: Defining new variable 'p_lk'. (CMD-041)
+Information: Defining new variable 'pwr_mode'. (CMD-041)
+Information: Defining new variable 'p_lk_uw'. (CMD-041)
+Information: Defining new variable 'sc_dir'. (CMD-041)
+Information: Defining new variable 'p_sw'. (CMD-041)
+Information: Defining new variable 'p_peak_mw'. (CMD-041)
+Information: Defining new variable 'p_xt'. (CMD-041)
+Information: Defining new variable 'p_tot_uw'. (CMD-041)
+Information: Defining new variable 'pwr_out'. (CMD-041)
+Information: Defining new variable 'p_tot'. (CMD-041)
+Information: Defining new variable 'tb_dbs'. (CMD-041)
+Information: Defining new variable 'p_int'. (CMD-041)
+Information: Defining new variable 'rpt_dir'. (CMD-041)
+Information: Defining new variable 'p_int_uw'. (CMD-041)
+Information: Defining new variable 'lib_dir'. (CMD-041)
+Information: Defining new variable 'p_sw_uw'. (CMD-041)
+Information: Defining new variable 'fsdb_base'. (CMD-041)
+Information: Defining new variable 'spef_file'. (CMD-041)
+Information: Defining new variable 'design'. (CMD-041)
+Information: Defining new variable 'p_peak'. (CMD-041)
+Information: Defining new variable 'pnr_vcd'. (CMD-041)
+Information: Defining new variable 'corner'. (CMD-041)
+Information: Defining new variable 'db'. (CMD-041)
+
+Timing updates: 2 (2 implicit, 0 explicit) (0 incremental, 2 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 890.13 MB
+CPU usage for this session: 2 seconds 
+Elapsed time for this session: 2 seconds
+Diagnostics summary: 1 error, 44 informationals
+
+Thank you for using pt_shell!

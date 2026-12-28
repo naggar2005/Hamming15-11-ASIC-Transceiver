@@ -1,0 +1,39 @@
+****************************************
+Report : Time Based Power
+	-hierarchy
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Mon Dec 28 23:39:01 2026
+****************************************
+
+
+
+                                      Int      Switch   Leak      Total
+Hierarchy                             Power    Power    Power     Power    %
+--------------------------------------------------------------------------------
+hamming_transceiver                   4.08e-05 1.54e-05 6.01e-06  6.22e-05 100.0
+  u_tx (hamming_tx)                   1.89e-05 8.16e-06 3.21e-06  3.02e-05  48.6
+    u_tx_parity (hamming_parity_gen_0)
+                                      2.44e-06 1.39e-06 6.57e-07  4.48e-06   7.2
+  u_rx (hamming_rx)                   2.19e-05 7.26e-06 2.80e-06  3.20e-05  51.4
+    u_syndrome_chk (hamming_syndrome_chk)
+                                      7.61e-06 3.79e-06 7.67e-07  1.22e-05  19.6
+      u_parity_gen (hamming_parity_gen_1)
+                                      5.14e-06 2.85e-06 5.98e-07  8.59e-06  13.8
+
+
+                                      Peak     Peak            Glitch   X-tran
+Hierarchy                             Power    Time            Power    Power
+--------------------------------------------------------------------------------
+hamming_transceiver                   1.44e-02 430.000-430.001 2.60e-07    0.000
+  u_tx (hamming_tx)                   8.68e-03 600.000-600.001    0.000    0.000
+    u_tx_parity (hamming_parity_gen_0)
+                                      1.61e-03 9405.173-9405.174
+                                                                  0.000    0.000
+  u_rx (hamming_rx)                   8.86e-03 6059.999-6060.000
+                                                               2.60e-07    0.000
+    u_syndrome_chk (hamming_syndrome_chk)
+                                      2.19e-03 255.184-255.185 2.14e-09    0.000
+      u_parity_gen (hamming_parity_gen_1)
+                                      2.03e-03 295.185-295.186 2.14e-09    0.000
+1

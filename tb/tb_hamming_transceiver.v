@@ -176,8 +176,14 @@ module tb_hamming_transceiver;
     endtask
 
     initial begin
-        // Dump VCD waveform for GTKWave / report extraction
+        // Dump VCD waveform (separate files for RTL, pre-layout GLS, and post-layout GLS)
+`ifdef GLS_PNR
+        $dumpfile("../sim/waves/hamming_transceiver_pnr.vcd");
+`elsif GLS_SYN
+        $dumpfile("../sim/waves/hamming_transceiver_syn.vcd");
+`else
         $dumpfile("../sim/waves/hamming_transceiver.vcd");
+`endif
         $dumpvars(0, tb_hamming_transceiver);
 
         directed_errors = 0;

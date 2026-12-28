@@ -1,0 +1,16 @@
+=== Post-Layout VCD-Based Averaged Power Summary (hamming_transceiver) ===
+VCD File : /home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+Library Corner                         | Int (uW)    | Switch (uW) | Leak (uW)   | Total (uW) 
+----------------------------------------------------------------------------------------------
+NangateOpenCellLibrary_ff1p25v0c       | 45.440      | 20.200      | 19.980      | 85.620     
+NangateOpenCellLibrary_ff1p25vn40c     | 44.750      | 20.190      | 14.640      | 79.590     
+NangateOpenCellLibrary_ss0p95v125c     | 24.060      | 11.280      | 3.838       | 39.180     
+NangateOpenCellLibrary_ss0p95vn40c     | 23.230      | 11.030      | 1.328       | 35.590     
+NangateOpenCellLibrary_tt1p1v25c       | 32.800      | 15.450      | 5.930       | 54.180     
+
+=== Post-Layout Time-Based Power Summary (hamming_transceiver) ===
+VCD File : /home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+Library Corner                         | Int (uW)   | Sw (uW)    | Leak (uW)  | Tot (uW)   | Peak (mW)  | Peak T(ns)  | Glitch   | X-Tran  
+------------------------------------------------------------------------------------------------------------------------------------
+NangateOpenCellLibrary_ss0p95vn40c     | 29.080     | 11.030     | 1.353      | 41.470     | 14.700     | 430.000     | 0.0000   | 0.0000  
+NangateOpenCellLibrary_tt1p1v25c       | 40.800     | 15.420     | 6.005      | 62.220     | 14.400     | 430.000     | 2.598e-07 | 0.0000  

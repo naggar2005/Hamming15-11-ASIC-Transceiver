@@ -165,14 +165,17 @@ Generated outputs in `pnr/output/`:
 Generated reports in `pnr/report/`:
 - `pnr_drc.rpt`, `pnr_lvs.rpt`, `pnr_pg_drc_final.rpt`, `pnr_pg_connectivity_final.rpt`, `pnr_legality.rpt`, `pnr_physical_pre_fill.rpt`, `pnr_physical_post_fill.rpt`, `pnr_timing_setup.rpt`, `pnr_timing_hold.rpt`, `pnr_qor.rpt`, `pnr_design.rpt`, `pnr_congestion.rpt`, `pnr_power.rpt`, `pnr_cts_summary.rpt`
 
-### Step I — Part IV: Post-Layout STA (+ SDF 3.0 Export), Formality, and GLS
-Run `pt_postlayout_mc.tcl` first so it writes `pnr/output/hamming_transceiver_icc2.sdf` (~113 KB, from the routed netlist + SPEF) before `run_gls_pnr.do`:
+### Step I — Part IV: Post-Layout STA (+ SDF 3.0 Export), Formality, GLS & PrimeTime PX Power
+Run `pt_postlayout_mc.tcl` first so it writes `pnr/output/hamming_transceiver_icc2.sdf` (~113 KB, from the routed netlist + SPEF) before `run_gls_pnr.do`, then run `pt_postlayout_pwr.tcl` (`make pwr_post`) using the post-layout VCD (`sim/waves/hamming_transceiver_pnr.vcd`, kept VM-only):
 ```bash
 cd sta && pt_shell -f pt_postlayout_mc.tcl | tee report/pt_postlayout.log && cd ..
 cd formality && fm_shell -f fm_syn_vs_pnr.tcl | tee report/fm_syn_vs_pnr.log && cd ..
 cd sim && vsim -c -do run_gls_pnr.do && cd ..
+cd sta && PT_PWR_MODE=averaged pt_shell -f pt_postlayout_pwr.tcl | tee report/pt_postlayout_pwr.log && \
+          PT_PWR_MODE=time_based pt_shell -f pt_postlayout_pwr.tcl | tee report/pt_postlayout_pwr_tb.log && cd ..
 ```
 Expected post-layout GLS result in `sim/logs/sim_gls_pnr.log`: `SDF Backannotation Successfully Completed`, `total_errors=0`, `Errors: 0, Warnings: 0`.
+Expected post-layout PrimeTime PX summary in `sta/report/postlayout_pwr_summary.rpt`: `100.00%` VCD annotation (`215/215` nets, `155/155` leaf cells), `ss0p95vn40c` `35.590 uW` averaged / `41.470 uW` time-based (`14.700 mW` peak @ `430.0 ns`), `tt1p1v25c` `54.180 uW` averaged / `62.220 uW` time-based.
 
 To inspect schematics or layouts in GUI:
 - **Synthesis schematic:** `cd syn && design_vision` → open `output/hamming_transceiver.ddc` → *Schematic → New Schematic View*.
@@ -184,7 +187,8 @@ To inspect schematics or layouts in GUI:
 
 Using **Makefile** (automatically saves each step's stdout+stderr to `logs/<target>.log` and appends to `logs/full_run.log`):
 ```bash
-make all        # Full RTL -> GDSII flow
+make all        # Full RTL -> GDSII + post-layout PX flow
+make pwr_post   # Post-layout PrimeTime PX VCD power (5-corner avg + 2-corner TB)
 make ppa        # Fmax & minimum power exploration
 make package    # Build ASIC_Project_Submission.zip
 make clean_logs # Remove logs/*.log only

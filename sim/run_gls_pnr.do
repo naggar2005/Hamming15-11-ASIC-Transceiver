@@ -51,13 +51,13 @@ set pdk_sim_v [sanitize_pdk_verilog $pdk_verilog "work_gls_pnr/NangateOpenCellLi
 
 if {$use_recrem} {
     puts "\[GLS\] SDF contains RECREM/REMOVAL checks; compiling with +define+NTC +define+RECREM"
-    vlog -work work_gls_pnr -timescale 1ns/1ps +define+NTC +define+RECREM \
+    vlog -work work_gls_pnr -timescale 1ns/1ps +define+NTC +define+RECREM +define+GLS_PNR \
         $pdk_sim_v \
         ${proj_dir}/pnr/output/hamming_transceiver_icc2_nopg.v \
         ${proj_dir}/tb/tb_hamming_transceiver.v
 } else {
     puts "\[GLS\] SDF uses HOLD/RECOVERY checks; compiling with +define+NTC"
-    vlog -work work_gls_pnr -timescale 1ns/1ps +define+NTC \
+    vlog -work work_gls_pnr -timescale 1ns/1ps +define+NTC +define+GLS_PNR \
         $pdk_sim_v \
         ${proj_dir}/pnr/output/hamming_transceiver_icc2_nopg.v \
         ${proj_dir}/tb/tb_hamming_transceiver.v

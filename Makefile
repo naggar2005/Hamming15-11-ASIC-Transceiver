@@ -3,7 +3,7 @@
 # Bonus Requirement 2: Single automated entry point for all project steps.
 # Usage: make [all|dirs|matlab|sim_rtl|verify_golden|syn|ppa|formality|
 #              sta_pre|gls_syn|ndm|pnr|sta_post|formality_pnr|gls_pnr|
-#              package|clean_logs|clean]
+#              pwr_post|package|clean_logs|clean]
 # All step logs are saved to logs/<target>.log and appended to logs/full_run.log.
 #=============================================================================
 
@@ -15,9 +15,9 @@ LOG_DIR       := $(CURDIR)/logs
 export PROJECT_DIR NANGATE45_DIR
 
 .PHONY: all dirs matlab sim_rtl verify_golden syn ppa formality sta_pre gls_syn \
-        ndm pnr sta_post formality_pnr gls_pnr package clean_logs clean
+        ndm pnr sta_post formality_pnr gls_pnr pwr_post package clean_logs clean
 
-all: dirs matlab sim_rtl verify_golden syn formality sta_pre gls_syn pnr sta_post formality_pnr gls_pnr
+all: dirs matlab sim_rtl verify_golden syn formality sta_pre gls_syn pnr sta_post formality_pnr gls_pnr pwr_post
 	@echo "=== Complete RTL-to-GDSII flow finished ==="
 
 dirs:
@@ -111,6 +111,13 @@ gls_pnr: dirs
 	(cd sim && vsim -c -do run_gls_pnr.do) \
 	2>&1 | tee "$(LOG_DIR)/$@.log" | tee -a "$(LOG_DIR)/full_run.log"
 
+pwr_post: dirs
+	@set -o pipefail; \
+	printf '\n========== [%s] TARGET: $@ ==========\n' "$$(date '+%Y-%m-%d %H:%M:%S')" >> "$(LOG_DIR)/full_run.log"; \
+	(cd sta && PT_PWR_MODE=averaged pt_shell -f pt_postlayout_pwr.tcl | tee report/pt_postlayout_pwr.log && \
+	 PT_PWR_MODE=time_based pt_shell -f pt_postlayout_pwr.tcl | tee report/pt_postlayout_pwr_tb.log) \
+	2>&1 | tee "$(LOG_DIR)/$@.log" | tee -a "$(LOG_DIR)/full_run.log"
+
 package:
 	@rm -f ASIC_Project_Submission.zip
 	@TMP_DIR="/tmp/asic_pkg_$$$$"; \
@@ -145,6 +152,6 @@ clean:
 	@rm -rf sta/command.log pnr/command.log pnr/icc2_command.log pnr/icc2_output.txt pnr/$(DESIGN).nlib pnr/ndm
 	@rm -rf syn/report/*.rpt syn/report/*.log syn/output/*.v syn/output/*.sdc syn/output/*.ddc syn/output/*.sdf syn/output/*.svf
 	@rm -rf formality/report/*.rpt formality/report/*.log
-	@rm -rf sta/report/*.rpt sta/report/*.log
+	@rm -rf sta/report/*.rpt sta/report/*.log sta/report/*.fsdb
 	@rm -rf pnr/report/*.rpt pnr/report/*.log pnr/output/*.gds pnr/output/*.v pnr/output/*.spef* pnr/output/*.sdf
 	@echo "[CLEAN] Removed generated scratch, logs, reports, and EDA outputs."

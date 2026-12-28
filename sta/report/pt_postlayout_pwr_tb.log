@@ -1,0 +1,339 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version O-2018.06-SP1 for linux64 - Jul 19, 2018 
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+#-----------------------------------------------------------------------------
+# File        : sta/pt_postlayout_pwr.tcl
+# Description : PrimeTime PX Post-Layout VCD-Based Power Analysis
+#               Annotates extracted SPEF parasitics and post-layout GLS VCD.
+# Usage       : PT_PWR_MODE=averaged   pt_shell -f pt_postlayout_pwr.tcl
+#               PT_PWR_MODE=time_based pt_shell -f pt_postlayout_pwr.tcl
+#-----------------------------------------------------------------------------
+set design hamming_transceiver
+hamming_transceiver
+if {[info exists ::env(PROJECT_DIR)]} {
+    set proj_dir $::env(PROJECT_DIR)
+} else {
+    set proj_dir "/home/ICer/Hamming15-11-ASIC-Transceiver"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver
+if {[info exists ::env(NANGATE45_DIR)]} {
+    set sc_dir $::env(NANGATE45_DIR)
+} else {
+    set sc_dir "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+}
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+if {[info exists ::env(PT_PWR_MODE)] && $::env(PT_PWR_MODE) ne ""} {
+    set pwr_mode $::env(PT_PWR_MODE)
+} else {
+    set pwr_mode "averaged"
+}
+time_based
+if {$pwr_mode ne "averaged" && $pwr_mode ne "time_based"} {
+    puts stderr "\[ERROR\] Unsupported PT_PWR_MODE '${pwr_mode}'. Use 'averaged' or 'time_based'."
+    exit 1
+}
+set lib_dir "${sc_dir}/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set rpt_dir "${proj_dir}/sta/report"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report
+file mkdir $rpt_dir
+set pnr_vcd "${proj_dir}/sim/waves/${design}_pnr.vcd"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+if {[file exists $pnr_vcd]} {
+    set vcd_file $pnr_vcd
+} else {
+    set vcd_file "${proj_dir}/sim/waves/${design}.vcd"
+}
+/home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+if {![file exists $vcd_file]} {
+    puts stderr "\[ERROR\] VCD file not found: ${vcd_file}"
+    exit 1
+}
+puts "\[PT-PX\] Mode: ${pwr_mode}"
+[PT-PX] Mode: time_based
+puts "\[PT-PX\] VCD : ${vcd_file}"
+[PT-PX] VCD : /home/ICer/Hamming15-11-ASIC-Transceiver/sim/waves/hamming_transceiver_pnr.vcd
+set_app_var power_enable_analysis TRUE
+Information: Checked out license 'PrimePower' (PT-019)
+TRUE
+set_app_var power_analysis_mode $pwr_mode
+time_based
+proc parse_pwr_val {txt label} {
+    set pat "${label}\\s*=\\s*(\\S+)"
+    if {[regexp $pat $txt -> val]} {
+        return $val
+    }
+    return "N/A"
+}
+proc pick_spef {proj_dir design corner} {
+    set spef_file "${proj_dir}/pnr/output/${design}.spef"
+    if {[string match "*ss*" $corner]} {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*max*"]]
+    } else {
+        set spef_pref [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*min*"]]
+    }
+    if {[llength $spef_pref] > 0} {
+        set spef_file [lindex $spef_pref 0]
+    } elseif {![file exists $spef_file]} {
+        set spef_candidates [lsort [glob -nocomplain "${proj_dir}/pnr/output/${design}*.spef*"]]
+        if {[llength $spef_candidates] > 0} {
+            set spef_file [lindex $spef_candidates 0]
+        }
+    }
+    return $spef_file
+}
+set summary_path "${rpt_dir}/postlayout_pwr_summary.rpt"
+/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/postlayout_pwr_summary.rpt
+if {$pwr_mode eq "averaged"} {
+    set db_files [lsort [glob -nocomplain -tails -directory $lib_dir "NangateOpenCellLibrary_*.db"]]
+    if {[llength $db_files] == 0} {
+        set db_files [list             "NangateOpenCellLibrary_ff1p25v0c.db"             "NangateOpenCellLibrary_ff1p25vn40c.db"             "NangateOpenCellLibrary_ss0p95v125c.db"             "NangateOpenCellLibrary_ss0p95vn40c.db"             "NangateOpenCellLibrary_tt1p1v25c.db"         ]
+    }
+
+    set sum_fp [open $summary_path w]
+    puts $sum_fp "=== Post-Layout VCD-Based Averaged Power Summary (${design}) ==="
+    puts $sum_fp "VCD File : ${vcd_file}"
+    puts $sum_fp [format "%-38s | %-11s | %-11s | %-11s | %-11s" "Library Corner" "Int (uW)" "Switch (uW)" "Leak (uW)" "Total (uW)"]
+    puts $sum_fp [string repeat "-" 94]
+
+    foreach db $db_files {
+        set corner [file rootname $db]
+        set_app_var search_path $lib_dir
+        set_app_var target_library $db
+        set_app_var link_library "* $db"
+
+        read_verilog ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+        current_design $design
+        link
+        read_sdc ${proj_dir}/syn/output/${design}.sdc
+        set_propagated_clock [all_clocks]
+
+        set spef_file [pick_spef $proj_dir $design $corner]
+        puts "\[PT-PX\] Corner ${corner}: SPEF = ${spef_file}"
+        read_parasitics -format spef $spef_file
+        read_vcd -strip_path tb_hamming_transceiver/dut $vcd_file
+
+        check_power
+        update_power
+
+        redirect -variable pwr_out { report_power }
+        report_power > ${rpt_dir}/post_pwr_${corner}.rpt
+        report_power -hierarchy > ${rpt_dir}/post_pwr_${corner}_hier.rpt
+        if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c"} {
+            report_switching_activity > ${rpt_dir}/post_pwr_activity.rpt
+        }
+
+        set p_int [parse_pwr_val $pwr_out "Cell Internal Power"]
+        set p_sw  [parse_pwr_val $pwr_out "Net Switching Power"]
+        set p_lk  [parse_pwr_val $pwr_out "Cell Leakage Power"]
+        set p_tot [parse_pwr_val $pwr_out "Total Power"]
+
+        if {$p_int ne "N/A"} { set p_int_uw [format "%.3f" [expr {$p_int * 1e6}]] } else { set p_int_uw "N/A" }
+        if {$p_sw  ne "N/A"} { set p_sw_uw  [format "%.3f" [expr {$p_sw  * 1e6}]] } else { set p_sw_uw  "N/A" }
+        if {$p_lk  ne "N/A"} { set p_lk_uw  [format "%.3f" [expr {$p_lk  * 1e6}]] } else { set p_lk_uw  "N/A" }
+        if {$p_tot ne "N/A"} { set p_tot_uw [format "%.3f" [expr {$p_tot * 1e6}]] } else { set p_tot_uw "N/A" }
+
+        puts $sum_fp [format "%-38s | %-11s | %-11s | %-11s | %-11s" $corner $p_int_uw $p_sw_uw $p_lk_uw $p_tot_uw]
+
+        if {[sizeof_collection [get_designs -quiet *]] > 0} {
+            remove_design -all
+        }
+        if {[sizeof_collection [get_libs -quiet *]] > 0} {
+            remove_lib -all
+        }
+    }
+
+    close $sum_fp
+    puts "=== Post-layout averaged power summary written to ${summary_path} ==="
+} else {
+    set tb_dbs [list         "NangateOpenCellLibrary_ss0p95vn40c.db"         "NangateOpenCellLibrary_tt1p1v25c.db"     ]
+
+    if {[file exists $summary_path]} {
+        set sum_fp [open $summary_path a]
+        puts $sum_fp ""
+    } else {
+        set sum_fp [open $summary_path w]
+    }
+    puts $sum_fp "=== Post-Layout Time-Based Power Summary (${design}) ==="
+    puts $sum_fp "VCD File : ${vcd_file}"
+    puts $sum_fp [format "%-38s | %-10s | %-10s | %-10s | %-10s | %-10s | %-11s | %-8s | %-8s"         "Library Corner" "Int (uW)" "Sw (uW)" "Leak (uW)" "Tot (uW)" "Peak (mW)" "Peak T(ns)" "Glitch" "X-Tran"]
+    puts $sum_fp [string repeat "-" 132]
+
+    foreach db $tb_dbs {
+        set corner [file rootname $db]
+        set_app_var search_path $lib_dir
+        set_app_var target_library $db
+        set_app_var link_library "* $db"
+
+        read_verilog ${proj_dir}/pnr/output/${design}_icc2_nopg.v
+        current_design $design
+        link
+        read_sdc ${proj_dir}/syn/output/${design}.sdc
+        set_propagated_clock [all_clocks]
+
+        set spef_file [pick_spef $proj_dir $design $corner]
+        puts "\[PT-PX\] Time-based corner ${corner}: SPEF = ${spef_file}"
+        read_parasitics -format spef $spef_file
+        read_vcd -strip_path tb_hamming_transceiver/dut $vcd_file
+
+        if {$corner eq "NangateOpenCellLibrary_ss0p95vn40c"} {
+            set fsdb_base "${rpt_dir}/${design}_pwr_ss0p95vn40c"
+            set_power_analysis_options -waveform_format fsdb -waveform_output $fsdb_base
+        } else {
+            set_power_analysis_options -waveform_format none
+        }
+
+        update_power
+
+        redirect -variable pwr_out { report_power }
+        report_power > ${rpt_dir}/post_pwr_timebased_${corner}.rpt
+        report_power -hierarchy > ${rpt_dir}/post_pwr_timebased_${corner}_hier.rpt
+
+        set p_int  [parse_pwr_val $pwr_out "Cell Internal Power"]
+        set p_sw   [parse_pwr_val $pwr_out "Net Switching Power"]
+        set p_lk   [parse_pwr_val $pwr_out "Cell Leakage Power"]
+        set p_tot  [parse_pwr_val $pwr_out "Total Power"]
+        set p_peak [parse_pwr_val $pwr_out "Peak Power"]
+        set p_time [parse_pwr_val $pwr_out "Peak Time"]
+        set p_gl   [parse_pwr_val $pwr_out "Glitching Power"]
+        set p_xt   [parse_pwr_val $pwr_out "X Transition Power"]
+
+        if {$p_int  ne "N/A"} { set p_int_uw  [format "%.3f" [expr {$p_int  * 1e6}]] } else { set p_int_uw  "N/A" }
+        if {$p_sw   ne "N/A"} { set p_sw_uw   [format "%.3f" [expr {$p_sw   * 1e6}]] } else { set p_sw_uw   "N/A" }
+        if {$p_lk   ne "N/A"} { set p_lk_uw   [format "%.3f" [expr {$p_lk   * 1e6}]] } else { set p_lk_uw   "N/A" }
+        if {$p_tot  ne "N/A"} { set p_tot_uw  [format "%.3f" [expr {$p_tot  * 1e6}]] } else { set p_tot_uw  "N/A" }
+        if {$p_peak ne "N/A"} { set p_peak_mw [format "%.3f" [expr {$p_peak * 1e3}]] } else { set p_peak_mw "N/A" }
+
+        puts $sum_fp [format "%-38s | %-10s | %-10s | %-10s | %-10s | %-10s | %-11s | %-8s | %-8s"             $corner $p_int_uw $p_sw_uw $p_lk_uw $p_tot_uw $p_peak_mw $p_time $p_gl $p_xt]
+
+        if {[sizeof_collection [get_designs -quiet *]] > 0} {
+            remove_design -all
+        }
+        if {[sizeof_collection [get_libs -quiet *]] > 0} {
+            remove_lib -all
+        }
+    }
+
+    close $sum_fp
+    puts "=== Post-layout time-based power summary appended to ${summary_path} ==="
+}
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Time-based corner NangateOpenCellLibrary_ss0p95vn40c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Running time_based power analysis... (PWR-601)
+Information: The waveform options are:
+		File name:	/home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/hamming_transceiver_pwr_ss0p95vn40c.fsdb
+		File format:	fsdb
+		Time interval:	0.001ns
+		Hierarchical level:	all
+
+Information: Power analysis is running, please wait ...
+
+ Last event time =  1105.29 ns  Last event time =  2145.17 ns  Last event time =  3245.17 ns  Last event time =  4285.18 ns  Last event time =  5255.12 ns  Last event time =  6245.17 ns  Last event time =  7295.13 ns  Last event time =  8295.12 ns  Last event time =  9296.05 ns  Last event time =  10335.1 ns  Last event time =  11335.2 ns  Last event time =  12345.3 ns Information: analysis is done for time window (0ns - 12470ns)
+
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db:NangateOpenCellLibrary_ss0p95vn40c'...
+Information: current_design won't return any data before link (DES-071)
+Loading verilog file '/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v'
+Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design hamming_transceiver...
+Information: Removing 5 unneeded designs..... (LNK-034)
+Information: 121 (90.30%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c..... (LNK-045)
+Information: total 121 library cells are unused (LNK-046)
+Design 'hamming_transceiver' was successfully linked.
+Information: There are 219 leaf cells, ports, hiers and 347 nets in the design (LNK-047)
+
+Reading SDC version 2.1...
+1
+[PT-PX] Time-based corner NangateOpenCellLibrary_tt1p1v25c: SPEF = /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver.max_tlu_-40.spef
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+
+======================================================================
+Summary:
+Total number of nets = 215
+Number of annotated nets = 215 (100.00%)
+Total number of leaf cells = 155
+Number of fully annotated leaf cells = 155 (100.00%)
+======================================================================
+
+Information: Running time_based power analysis... (PWR-601)
+Information: The waveform options are:
+		File name:	
+		File format:	rpt
+		Time interval:	0.001ns
+		Hierarchical level:	all
+
+Information: Power analysis is running, please wait ...
+
+ Last event time =  975.066 ns  Last event time =  2015.22 ns  Last event time =  3095.38 ns  Last event time =  4165.21 ns  Last event time =  5135.13 ns  Last event time =  6095.13 ns  Last event time =  7165.24 ns  Last event time =  8165.33 ns  Last event time =  9175.22 ns  Last event time =    10200 ns  Last event time =  11215.2 ns  Last event time =  12225.1 ns Information: analysis is done for time window (0ns - 12470ns)
+
+Removing design 'hamming_transceiver'...
+Removing library '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db:NangateOpenCellLibrary_tt1p1v25c'...
+=== Post-layout time-based power summary appended to /home/ICer/Hamming15-11-ASIC-Transceiver/sta/report/postlayout_pwr_summary.rpt ===
+exit
+Information: Defining new variable 'summary_path'. (CMD-041)
+Information: Defining new variable 'p_time'. (CMD-041)
+Information: Defining new variable 'proj_dir'. (CMD-041)
+Information: Defining new variable 'vcd_file'. (CMD-041)
+Information: Defining new variable 'sum_fp'. (CMD-041)
+Information: Defining new variable 'p_gl'. (CMD-041)
+Information: Defining new variable 'p_lk'. (CMD-041)
+Information: Defining new variable 'pwr_mode'. (CMD-041)
+Information: Defining new variable 'p_lk_uw'. (CMD-041)
+Information: Defining new variable 'sc_dir'. (CMD-041)
+Information: Defining new variable 'p_sw'. (CMD-041)
+Information: Defining new variable 'p_peak_mw'. (CMD-041)
+Information: Defining new variable 'p_xt'. (CMD-041)
+Information: Defining new variable 'p_tot_uw'. (CMD-041)
+Information: Defining new variable 'pwr_out'. (CMD-041)
+Information: Defining new variable 'p_tot'. (CMD-041)
+Information: Defining new variable 'tb_dbs'. (CMD-041)
+Information: Defining new variable 'p_int'. (CMD-041)
+Information: Defining new variable 'rpt_dir'. (CMD-041)
+Information: Defining new variable 'p_int_uw'. (CMD-041)
+Information: Defining new variable 'lib_dir'. (CMD-041)
+Information: Defining new variable 'p_sw_uw'. (CMD-041)
+Information: Defining new variable 'fsdb_base'. (CMD-041)
+Information: Defining new variable 'spef_file'. (CMD-041)
+Information: Defining new variable 'design'. (CMD-041)
+Information: Defining new variable 'p_peak'. (CMD-041)
+Information: Defining new variable 'pnr_vcd'. (CMD-041)
+Information: Defining new variable 'corner'. (CMD-041)
+Information: Defining new variable 'db'. (CMD-041)
+
+Timing updates: 2 (2 implicit, 0 explicit) (0 incremental, 2 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 890.13 MB
+CPU usage for this session: 2 seconds 
+Elapsed time for this session: 2 seconds
+Diagnostics summary: 1 error, 44 informationals
+
+Thank you for using pt_shell!

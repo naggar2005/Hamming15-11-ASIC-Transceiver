@@ -15,8 +15,8 @@ Reading pref.tcl
 # work_gls_pnr/NangateOpenCellLibrary_gls.v
 [GLS] SDF contains RECREM/REMOVAL checks; compiling with +define+NTC +define+RECREM
 # QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 17 2018
-# Start time: 21:12:01 on Dec 23,2026
-# vlog -work work_gls_pnr -timescale 1ns/1ps "+define+NTC" "+define+RECREM" work_gls_pnr/NangateOpenCellLibrary_gls.v /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v 
+# Start time: 23:38:31 on Dec 28,2026
+# vlog -work work_gls_pnr -timescale 1ns/1ps "+define+NTC" "+define+RECREM" "+define+GLS_PNR" work_gls_pnr/NangateOpenCellLibrary_gls.v /home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2_nopg.v /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v 
 # -- Compiling module AND2_X1
 # -- Compiling module AND2_X2
 # -- Compiling module AND2_X4
@@ -312,10 +312,10 @@ Reading pref.tcl
 # 	XNOR2_X2
 # 	XOR2_X2
 # 	tb_hamming_transceiver
-# End time: 21:12:01 on Dec 23,2026, Elapsed time: 0:00:00
+# End time: 23:38:31 on Dec 28,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # vsim -c -voptargs=""+acc"" -l logs/sim_gls_pnr.log -t 1ps -sdfmax "/tb_hamming_transceiver/dut=/home/ICer/Hamming15-11-ASIC-Transceiver/pnr/output/hamming_transceiver_icc2.sdf" work_gls_pnr.tb_hamming_transceiver 
-# Start time: 21:12:21 on Dec 23,2026
+# Start time: 23:38:51 on Dec 28,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # //  Questa Sim-64
 # //  Version 10.7c linux_x86_64 Aug 17 2018
@@ -379,7 +379,7 @@ Reading pref.tcl
 # ------------------------------------------------------------
 #   tb_hamming_transceiver COMPLETE: directed_errors=0, golden_errors=0, total_errors=0
 # ============================================================
-# ** Note: $finish    : /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v(308)
+# ** Note: $finish    : /home/ICer/Hamming15-11-ASIC-Transceiver/tb/tb_hamming_transceiver.v(314)
 #    Time: 12470 ns  Iteration: 1  Instance: /tb_hamming_transceiver
-# End time: 21:12:22 on Dec 23,2026, Elapsed time: 0:00:01
+# End time: 23:38:52 on Dec 28,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0

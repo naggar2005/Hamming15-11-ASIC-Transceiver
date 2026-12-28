@@ -96,7 +96,8 @@ Hamming15-11-ASIC-Transceiver/
 ├── sta/
 │   ├── pt_prelayout_mc.tcl              # Pre-layout multi-corner PrimeTime STA
 │   ├── pt_postlayout_mc.tcl             # Post-layout multi-corner PrimeTime STA (SPEF + SDF)
-│   └── report/                          # Multi-corner timing summaries & logs (35 files)
+│   ├── pt_postlayout_pwr.tcl            # Post-layout PrimeTime PX VCD power (5-corner avg + 2-corner TB)
+│   └── report/                          # Multi-corner timing/power summaries & logs
 ├── pnr/
 │   ├── scripts/
 │   │   ├── create_ndm.tcl               # ICC2 Library Manager script (builds NanGate45 NDM)
@@ -149,7 +150,7 @@ All requirements from Parts I–IV plus **both** bonus items are implemented:
 - **Part III:** Design Compiler synthesis + Fmax/min-power exploration (`syn/`), Formality (`formality/fm_rtl_vs_syn.tcl`), pre-layout multi-corner PrimeTime STA (`sta/pt_prelayout_mc.tcl`), and SDF-annotated GLS (`sim/run_gls_syn.do`).
 - **Part IV:** IC Compiler II (`icc2_shell`) physical design flow using NDM libraries, tuned for compact area and balanced utilization (`-core_utilization 0.65`, measured `0.6535` post-route pre-fill, `289.41 um²` cell area in `442.89 um²` core; helper `pnr/scripts/create_ndm.tcl`), DRC/LVS/SPEF/GDSII extraction, post-layout STA + SDF 3.0 export (`sta/pt_postlayout_mc.tcl`), post-layout Formality (`formality/fm_syn_vs_pnr.tcl`), and post-layout GLS (`sim/run_gls_pnr.do`).
 - **Bonus 1:** Automated RTL-vs-MATLAB verification (`tb_hamming_transceiver.v` + `matlab/verify_rtl_against_matlab.m`) — **300/300 vectors PASS with 0 errors** in QuestaSim.
-- **Bonus 2:** Both `Makefile` and `run_all.tcl` single-command orchestration supporting `dirs`, `matlab`, `sim_rtl`, `verify_golden`, `syn`, `ppa`, `formality`, `sta_pre`, `gls_syn`, `pnr`, `sta_post`, `formality_pnr`, `gls_pnr`, `package`, and `clean`.
+- **Bonus 2:** Both `Makefile` and `run_all.tcl` single-command orchestration supporting `dirs`, `matlab`, `sim_rtl`, `verify_golden`, `syn`, `ppa`, `formality`, `sta_pre`, `gls_syn`, `pnr`, `sta_post`, `formality_pnr`, `gls_pnr`, `pwr_post`, `package`, and `clean`.
 
 ---
 
@@ -180,7 +181,7 @@ cd sim && vsim -do wave_transceiver.do && cd ..
 # 5. Run full Synopsys RTL-to-GDSII flow on course Linux VM (Bonus 2)
 make syn && make ppa && make formality && make sta_pre && make gls_syn
 make ndm   # Optional manual step; make pnr / make all auto-builds pnr/ndm/nangate45.ndm if missing
-make pnr && make sta_post && make formality_pnr && make gls_pnr
+make pnr && make sta_post && make formality_pnr && make gls_pnr && make pwr_post
 
 # Or execute everything with one command (Makefile or Master TCL):
 make all
@@ -220,6 +221,7 @@ make clean
 | Post-Layout STA & SDF (`make sta_post`) | PrimeTime `O-2018.06-SP1` (VM) | 5/5 corners w/ SPEF; `ss0p95vn40c` Setup `+1.143 ns` / Hold `+0.018 ns`; `tt1p1v25c` `+1.066` / `+0.025 ns`; `ff1p25vn40c` Hold `-0.014 ns`, `ff1p25v0c` `-0.004 ns`, `ss0p95v125c` Setup `-0.503 ns`; SDF `113 KB` | **Verified on VM** |
 | Formality Syn vs PnR (`make formality_pnr`) | Formality `L-2016.03-SP1` (VM) | `Verification SUCCEEDED` (`56/56` compare points passing, `0` failing) | **Verified on VM** |
 | Post-Layout GLS (`make gls_pnr`) | QuestaSim `10.7c` (VM) | SDF 3.0 backannotated; `11/11` directed + `300/300` golden PASS, `total_errors=0`, `Errors: 0, Warnings: 0` | **Functionally Verified** |
+| Post-Layout Power (`make pwr_post`) | PrimeTime PX `O-2018.06-SP1` (VM) | `100.00%` VCD annotation (`215/215` nets, `155/155` cells, `100 MHz` + SPEF); `ss0p95vn40c`: `35.590 uW` avg / `41.470 uW` TB (`14.70 mW` peak @ `430 ns`); `tt1p1v25c`: `54.180 uW` avg / `62.220 uW` TB | **Verified on VM** |
 | MATLAB `.m` scripts | MATLAB | Not installed on course VM | **Not Executed (No MATLAB on VM)** |
 
 ---

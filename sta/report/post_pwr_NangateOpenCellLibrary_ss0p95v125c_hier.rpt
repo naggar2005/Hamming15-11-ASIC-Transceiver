@@ -1,0 +1,23 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Mon Dec 28 23:38:57 2026
+****************************************
+
+
+
+                                      Int      Switch   Leak      Total
+Hierarchy                             Power    Power    Power     Power    %
+--------------------------------------------------------------------------------
+hamming_transceiver                   2.41e-05 1.13e-05 3.84e-06  3.92e-05 100.0
+  u_tx (hamming_tx)                   1.07e-05 5.96e-06 2.01e-06  1.87e-05  47.7
+    u_tx_parity (hamming_parity_gen_0)
+                                      1.77e-06 1.02e-06 4.44e-07  3.24e-06   8.3
+  u_rx (hamming_rx)                   1.34e-05 5.32e-06 1.82e-06  2.05e-05  52.3
+    u_syndrome_chk (hamming_syndrome_chk)
+                                      5.46e-06 2.78e-06 5.49e-07  8.80e-06  22.5
+      u_parity_gen (hamming_parity_gen_1)
+                                      3.59e-06 2.10e-06 4.28e-07  6.12e-06  15.6
+1

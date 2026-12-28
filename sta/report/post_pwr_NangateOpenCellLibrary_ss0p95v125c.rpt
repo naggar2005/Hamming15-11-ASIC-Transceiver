@@ -1,0 +1,32 @@
+****************************************
+Report : Averaged Power
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Mon Dec 28 23:38:57 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           7.703e-06    0.0000    0.0000 7.703e-06 (19.66%)  i
+register                3.823e-06 1.455e-06 1.551e-06 6.828e-06 (17.43%)  
+combinational           1.254e-05 9.828e-06 2.287e-06 2.465e-05 (62.92%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 1.128e-05   (28.79%)
+  Cell Internal Power  = 2.406e-05   (61.41%)
+  Cell Leakage Power   = 3.838e-06   ( 9.79%)
+                         ---------
+Total Power            = 3.918e-05  (100.00%)
+
+1

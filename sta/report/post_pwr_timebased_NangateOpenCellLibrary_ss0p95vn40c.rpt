@@ -1,0 +1,38 @@
+****************************************
+Report : Time Based Power
+Design : hamming_transceiver
+Version: O-2018.06-SP1
+Date   : Mon Dec 28 23:39:01 2026
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network           1.376e-05    0.0000    0.0000 1.376e-05 (33.17%)  i
+register                3.336e-06 1.412e-06 5.325e-07 5.281e-06 (12.74%)  
+combinational           1.199e-05 9.619e-06 8.207e-07 2.243e-05 (54.09%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  = 1.103e-05   (26.60%)
+  Cell Internal Power  = 2.908e-05   (70.13%)
+  Cell Leakage Power   = 1.353e-06   ( 3.26%)
+                         ---------
+Total Power            = 4.147e-05  (100.00%)
+
+X Transition Power     =    0.0000
+Glitching Power        =    0.0000
+
+Peak Power             =    0.0147
+Peak Time              =   430.000
+
+1
