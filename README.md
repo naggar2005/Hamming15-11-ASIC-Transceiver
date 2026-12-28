@@ -110,7 +110,7 @@ Hamming15-11-ASIC-Transceiver/
     ├── Requirement_Traceability_Matrix.md # Complete requirement-by-requirement audit
     ├── ASIC_Project_Report.docx         # Editable Word submission report
     ├── ASIC_Project_Report.pdf          # Final compiled submission report PDF
-    └── screenshots/                     # 11 live VM GUI screenshots (DV, QuestaSim, ICC2)
+    └── screenshots/                     # 19 live VM GUI screenshots (DV, QuestaSim full & zoomed waveforms, ICC2)
 ```
 
 ---
